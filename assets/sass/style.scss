@@ -11,68 +11,112 @@
 | 3. General
 | 4. Spacing
 | 5. Preloader Content
+| 6. Buttons
+| 7. Pagination
+| 8. Section Heading
+| 9. Map
+| 10. Scrollup
+| 11. Video Modal
+| 12. Common Banner Component
+| 13. Sidebar
+| 14. Header
+| 15. Nav Sidebar
+| 16. Footer
+| 17. Hero
+| 18. About Architecture Section
+| 19. Stats Banner Section
+| 20. Architecture Portfolio Section
+| 21. Vision To Structure
+| 22. Video Section
+| 23. Hero Interior
+| 24. Begin A Brief
+| 25. About Us
+| 26. Portfolio
+| 27. Service
+| 28. Our Approach
+| 29. Testimonial
+| 30. How We Work
+| 31. Blog
+| 32. Choose Us
+| 33. Portfolio Architecture
+| 34. Team Architecture
+| 35. Blog Architecture
+| 36. Reach Out
+| 37. Hero Construction
+| 38. About Construction
+| 39. Service Construction
+| 40. Portfolio Construction
+| 41. Choose Us Construction
+| 42. Team Construction
+| 43. FAQ Construction
+| 44. Pricing Construction
+| 45. Booking Construction
+| 46. Blog Construction
+| 47. Service Details
+| 48.  Project Details Section
+| 49. Team Details
+| 50. FAQ Section
+| 51. Blog Standard
+| 52. Blog Details
+| 53. Contact Section
+
 
 |......................................................................
 */
 
 // @use "abstracts" as *;
 
-@use "base/typography";
-@use "base/general";
-@use "base/spacing";
+@use "base/typography"; 
+@use "base/general"; 
+@use "base/spacing"; 
 
-@use "components/preloader-content";
-@use "components/buttons";
-@use "components/accordion";
-@use "components/pagination";
-@use "components/slider";
-@use "components/section-heading";
-@use "components/avatar";
-@use "components/custom-input";
-@use "components/breadcrumbs";
-@use "components/map";
-@use "components/scrollup";
-@use "components/video-modal";
-@use "components/common-banner";
-@use "components/sidebar";
+@use "components/preloader-content"; 
+@use "components/buttons"; 
+@use "components/pagination"; 
+@use "components/section-heading"; 
+@use "components/map"; 
+@use "components/scrollup"; 
+@use "components/video-modal"; 
+@use "components/common-banner"; 
+@use "components/sidebar"; 
 
-@use "layout/header";
-@use "layout/nav-sidebar";
-@use "layout/footer";
-@use "layout/hero-architecture";
-@use "layout/about-architecture";
-@use "layout/stats-banner";
-@use "layout/architect-portfolio";
-@use "layout/vision-to-structure";
-@use "layout/video-section";
-@use "layout/hero-interior";
-@use "layout/begin-a-brief";
-@use "layout/about-us";
-@use "layout/portfolio";
-@use "layout/service";
-@use "layout/our-approach";
-@use "layout/testimonial";
-@use "layout/how-we-work";
-@use "layout/blog";
-@use "layout/choose-us";
-@use "layout/portfolio-architecture";
-@use "layout/team-architecture";
-@use "layout/blog-architecture";
-@use "layout/reach-out";
-@use "layout/hero-construction";
-@use "layout/about-construction";
-@use "layout/service-construction";
-@use "layout/portfolio-construction";
-@use "layout/choose-us-construction";
-@use "layout/team-construction";
-@use "layout/faq-construction";
-@use "layout/pricing-construction";
-@use "layout/booking-construction";
-@use "layout/blog-construction";
-@use "layout/service-details";
-@use "layout/project-details";
-@use "layout/team-details";
-@use "layout/faq";
-@use "layout/blog-standard";
-@use "layout/blog-details";
-@use "layout/contact";
+@use "layout/header"; 
+@use "layout/nav-sidebar"; 
+@use "layout/footer"; 
+@use "layout/hero-architecture"; 
+@use "layout/about-architecture"; 
+@use "layout/stats-banner"; 
+@use "layout/architect-portfolio"; 
+@use "layout/vision-to-structure"; 
+@use "layout/video-section"; 
+@use "layout/hero-interior"; 
+@use "layout/begin-a-brief"; 
+@use "layout/about-us"; 
+@use "layout/portfolio"; 
+@use "layout/service"; 
+@use "layout/our-approach"; 
+@use "layout/testimonial"; 
+@use "layout/how-we-work"; 
+@use "layout/blog"; 
+@use "layout/choose-us"; 
+@use "layout/portfolio-architecture"; 
+@use "layout/team-architecture"; 
+@use "layout/blog-architecture"; 
+@use "layout/reach-out"; 
+@use "layout/hero-construction"; 
+@use "layout/about-construction"; 
+@use "layout/service-construction"; 
+@use "layout/portfolio-construction"; 
+@use "layout/choose-us-construction"; 
+@use "layout/team-construction"; 
+@use "layout/faq-construction"; 
+@use "layout/pricing-construction"; 
+@use "layout/booking-construction"; 
+@use "layout/blog-construction"; 
+@use "layout/service-details"; 
+@use "layout/project-details"; 
+@use "layout/team-details"; 
+@use "layout/faq"; 
+@use "layout/blog-standard"; 
+@use "layout/blog-details"; 
+@use "layout/contact"; 

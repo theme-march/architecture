@@ -1,7 +1,7 @@
 @use "../abstracts" as *;
 
 /*--------------------------------------------------------------
-  Service Construction Section
+  39. Service Construction
 ----------------------------------------------------------------*/
 .service-construction {
   display: flex;
@@ -261,7 +261,6 @@
     transform: translateZ(0);
     will-change: transform, clip-path, opacity;
 
-    // Initial fallback layout before GSAP initializes
     &:first-child {
       top: 0;
       height: 480px;

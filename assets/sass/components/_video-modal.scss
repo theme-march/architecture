@@ -1,5 +1,5 @@
 /*--------------------------------------------------------------
-   16. Video Modal
+   11. Video Modal
 ----------------------------------------------------------------*/
 @use "../abstracts" as *;
 
@@ -176,7 +176,6 @@
   overflow: hidden;
 }
 
-/*End Video Popup*/
 .video-home {
   height: 650px;
   width: 100%;
@@ -198,7 +197,6 @@
     left: 0;
     top: 0;
     opacity: 0;
-    // background-color: rgba(var(--black-color), 0.4);
     transition: all 0.4s ease;
   }
   &:hover {
@@ -215,8 +213,6 @@
   }
 }
 
-/* Start video section startup-agency page*/
-
 .ak-digital-agency.ak-video-block.ak-style1 {
   height: 700px;
 }
@@ -229,8 +225,6 @@
     height: 400px;
   }
 }
-
-/* End video section */
 
 .video-btn-wapper__video-play-btn {
   position: absolute;

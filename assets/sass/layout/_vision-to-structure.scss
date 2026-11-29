@@ -1,5 +1,5 @@
 /*--------------------------------------------------------------
-  Vision To Structure
+  21. Vision To Structure
 ----------------------------------------------------------------*/
 
 @use "../abstracts" as *;
@@ -137,23 +137,19 @@
     }
   }
 
-  // 1st item active by default, but turns dim when user hovers or activates any other line
   &__text-stack:not(:has(.vision-to-structure__text-line:hover)):not(:has(.vision-to-structure__text-line.is-hovered)):not(:has(.vision-to-structure__text-line.is-active)) .vision-to-structure__text-line:first-child {
     color: var(--heading-color);
     z-index: 4;
   }
 
   &__image-wrap {
-    // Floating cursor-follow element — behind the hovered line, on top of other lines
     position: absolute;
     top: 0;
     left: 0;
     width: 420px;
     height: 380px;
-    // Center the image on the hotspot
     transform: translate(-50%, -50%);
     opacity: 1;
-    // Must not intercept mouse events intended for text lines below
     pointer-events: none;
     z-index: 2;
     will-change: transform;
@@ -196,7 +192,6 @@
     }
   }
 
-  // Image-change based on hovered or active text-line
   @for $i from 1 through 4 {
     &:has(.vision-to-structure__text-line[data-image="#{$i}"]:hover),
     &:has(.vision-to-structure__text-line[data-image="#{$i}"].is-hovered),

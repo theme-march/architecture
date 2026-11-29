@@ -1,5 +1,5 @@
 /*--------------------------------------------------------------
-  18. Footer
+  16. Footer
 ----------------------------------------------------------------*/
 @use "../abstracts" as *;
 
@@ -1009,7 +1009,7 @@
   }
 }
 
-//Footer Parallax — Fixed Reveal (Index page only)
+//Footer Parallax (Index page only)
 body.has-footer-parallax {
   .footer-dark {
     position: fixed !important;

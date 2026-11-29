@@ -12,6 +12,55 @@
 | 3. General
 | 4. Spacing
 | 5. Preloader Content
+| 6. Buttons
+| 7. Pagination
+| 8. Section Heading
+| 9. Map
+| 10. Scrollup
+| 11. Video Modal
+| 12. Common Banner Component
+| 13. Sidebar
+| 14. Header
+| 15. Nav Sidebar
+| 16. Footer
+| 17. Hero
+| 18. About Architecture Section
+| 19. Stats Banner Section
+| 20. Architecture Portfolio Section
+| 21. Vision To Structure
+| 22. Video Section
+| 23. Hero Interior
+| 24. Begin A Brief
+| 25. About Us
+| 26. Portfolio
+| 27. Service
+| 28. Our Approach
+| 29. Testimonial
+| 30. How We Work
+| 31. Blog
+| 32. Choose Us
+| 33. Portfolio Architecture
+| 34. Team Architecture
+| 35. Blog Architecture
+| 36. Reach Out
+| 37. Hero Construction
+| 38. About Construction
+| 39. Service Construction
+| 40. Portfolio Construction
+| 41. Choose Us Construction
+| 42. Team Construction
+| 43. FAQ Construction
+| 44. Pricing Construction
+| 45. Booking Construction
+| 46. Blog Construction
+| 47. Service Details
+| 48.  Project Details Section
+| 49. Team Details
+| 50. FAQ Section
+| 51. Blog Standard
+| 52. Blog Details
+| 53. Contact Section
+
 
 |......................................................................
 */
@@ -366,7 +415,8 @@ kbd {
 }
 
 .object-cover {
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .ak-vertical-middle {
@@ -1437,10 +1487,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  7. Accordion
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  8. Pagination
+  7. Pagination
 ----------------------------------------------------------------*/
 .ak-pagination {
   display: inline-flex;
@@ -1578,10 +1625,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  9. Slider
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  10. Section Heading
+  8. Section Heading
 ----------------------------------------------------------------*/
 .section-heading {
   display: flex;
@@ -1857,16 +1901,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  11. Avatar
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  12. Custom Input
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  13. Breadcrumbs
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  14. Map
+  9. Map
 ----------------------------------------------------------------*/
 .ak-google-map {
   height: 740px;
@@ -1890,7 +1925,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  15. Scrollup
+  10. Scrollup
 ----------------------------------------------------------------*/
 .ak-scrollup {
   --scroll-progress: 0;
@@ -1908,7 +1943,9 @@ kbd {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   box-shadow: 0 8px 24px color-mix(in srgb, var(--heading-color) 22%, transparent);
   opacity: 0;
   visibility: hidden;
@@ -1981,7 +2018,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-   16. Video Modal
+   11. Video Modal
 ----------------------------------------------------------------*/
 .ak-pd-video .ak-video-open,
 .ak-sample-img .ak-video-open {
@@ -2155,7 +2192,6 @@ kbd {
   overflow: hidden;
 }
 
-/*End Video Popup*/
 .video-home {
   height: 650px;
   width: 100%;
@@ -2192,7 +2228,6 @@ kbd {
   width: 75px;
 }
 
-/* Start video section startup-agency page*/
 .ak-digital-agency.ak-video-block.ak-style1 {
   height: 700px;
 }
@@ -2205,7 +2240,6 @@ kbd {
     height: 400px;
   }
 }
-/* End video section */
 .video-btn-wapper__video-play-btn {
   position: absolute;
   top: 50%;
@@ -2335,7 +2369,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  Common Banner Component
+  12. Common Banner Component
 ----------------------------------------------------------------*/
 .common-banner {
   position: relative;
@@ -2359,7 +2393,8 @@ kbd {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 1;
 }
 .common-banner__overlay {
@@ -2376,8 +2411,10 @@ kbd {
   width: 100%;
   height: auto;
   min-height: 25px;
-  object-fit: cover;
-  object-position: bottom center;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: bottom center;
+     object-position: bottom center;
   z-index: 3;
   pointer-events: none;
 }
@@ -2542,13 +2579,12 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  Sidebar — Global Component
+  13. Sidebar
 ----------------------------------------------------------------*/
 .sidebar {
   display: flex;
   flex-direction: column;
   gap: 30px;
-  position: -webkit-sticky;
   position: sticky;
   top: 60px;
   align-self: flex-start;
@@ -2714,6 +2750,9 @@ kbd {
   color: var(--title-color);
   font-size: 14px;
 }
+.sidebar__newsletter-input::-moz-placeholder {
+  color: var(--body-color);
+}
 .sidebar__newsletter-input::placeholder {
   color: var(--body-color);
 }
@@ -2757,6 +2796,9 @@ kbd {
   background-color: var(--white-color);
   color: var(--title-color);
   font-size: 16px;
+}
+.sidebar__search-input::-moz-placeholder {
+  color: var(--heading-color-three);
 }
 .sidebar__search-input::placeholder {
   color: var(--heading-color-three);
@@ -2804,7 +2846,8 @@ kbd {
 .sidebar__news-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   transition: all 0.3s ease;
 }
@@ -2851,7 +2894,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  17. Header
+  14. Header
 ----------------------------------------------------------------*/
 .container-customizes {
   max-width: 1720px;
@@ -3338,7 +3381,6 @@ kbd {
   }
   .tm-sticky_header.style-2 {
     background-color: transparent;
-    -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(1px);
   }
   .tm-sticky_header.style-2 .tm-nav > .tm-nav_list li a {
@@ -3517,7 +3559,6 @@ kbd {
   margin-right: auto;
   padding: 0 40px;
   background-color: color-mix(in srgb, var(--white-color), transparent 80%);
-  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
@@ -3535,7 +3576,6 @@ kbd {
 }
 .tm-site_header.header-floating.tm-gescout_sticky.tm-gescout_show .header-floating__box {
   background-color: var(--black-color);
-  -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: 0 10px 30px color-mix(in srgb, var(--black-color), transparent 50%);
 }
@@ -3969,8 +4009,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  Nav Sidebar — Mobile / Tablet Drawer
-  Shared across all three header variants (floating, architecture, construction)
+  15. Nav Sidebar
 ----------------------------------------------------------------*/
 /*--------------------------------------------------------------
   Overlay
@@ -3985,9 +4024,6 @@ kbd {
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-/*--------------------------------------------------------------
-  Panel
-----------------------------------------------------------------*/
 .nav-sidebar__panel {
   position: fixed;
   top: 0;
@@ -4009,22 +4045,12 @@ kbd {
     right: calc(-85vw - 20px);
   }
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Open state
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar--open .nav-sidebar__overlay {
   opacity: 1;
   visibility: visible;
 }
 .nav-sidebar--open .nav-sidebar__panel {
   right: 0;
-}
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Header row (logo + close)
-  ----------------------------------------------------------------*/
 }
 .nav-sidebar__header {
   display: flex;
@@ -4057,11 +4083,6 @@ kbd {
 .nav-sidebar__close:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-}
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Navigation list
-  ----------------------------------------------------------------*/
 }
 .nav-sidebar__nav {
   flex: 1;
@@ -4096,11 +4117,6 @@ kbd {
 .nav-sidebar__link:hover {
   color: var(--primary-color);
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Submenu arrow button
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar__arrow {
   display: inline-flex;
   align-items: center;
@@ -4118,11 +4134,6 @@ kbd {
 .nav-sidebar__arrow:hover {
   color: var(--primary-color);
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Expanded item — rotate arrow
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar__item--expanded .nav-sidebar__arrow, .nav-sidebar__item:has(.active) .nav-sidebar__arrow {
   transform: rotate(180deg);
   color: var(--primary-color);
@@ -4136,11 +4147,6 @@ kbd {
 .nav-sidebar__item.active > .nav-sidebar__link,
 .nav-sidebar__item.active > .nav-sidebar__item-row > .nav-sidebar__link {
   color: var(--primary-color);
-}
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Sub list
-  ----------------------------------------------------------------*/
 }
 .nav-sidebar__sub {
   display: none;
@@ -4169,26 +4175,18 @@ kbd {
 .nav-sidebar__sub-item.active > .nav-sidebar__sub-link {
   color: var(--primary-color);
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    CTA button row at the bottom of the sidebar
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar__footer {
   padding: 20px;
   border-top: 1px solid color-mix(in srgb, var(--white-color), transparent 88%);
   flex-shrink: 0;
 }
 
-/*--------------------------------------------------------------
-  Body lock when sidebar is open
-----------------------------------------------------------------*/
 .nav-sidebar-open {
   overflow: hidden;
 }
 
 /*--------------------------------------------------------------
-  18. Footer
+  16. Footer
 ----------------------------------------------------------------*/
 /*--------------------------------------------------------------
   Footer Dark (Interior Theme)
@@ -4215,7 +4213,9 @@ kbd {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   z-index: 1;
   white-space: nowrap;
 }
@@ -4378,7 +4378,8 @@ kbd {
 .footer-dark__gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -4450,6 +4451,9 @@ kbd {
   font-size: 15px;
   padding: 16px 20px;
   height: 52px;
+}
+.footer-dark__newsletter-input::-moz-placeholder {
+  color: var(--white-color);
 }
 .footer-dark__newsletter-input::placeholder {
   color: var(--white-color);
@@ -4699,7 +4703,8 @@ kbd {
 .footer-architecture__post-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -4778,7 +4783,8 @@ kbd {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .footer-architecture__watermark {
   font-family: var(--display-font-family-two);
@@ -4829,7 +4835,8 @@ kbd {
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 1;
 }
 .footer-construction__inner {
@@ -4920,6 +4927,9 @@ kbd {
     padding: 15px 0 15px 20px;
     font-size: 14px;
   }
+}
+.footer-construction__newsletter-input::-moz-placeholder {
+  color: var(--white-color);
 }
 .footer-construction__newsletter-input::placeholder {
   color: var(--white-color);
@@ -5253,7 +5263,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  19. Hero
+  17. Hero
 ----------------------------------------------------------------*/
 .hero-architecture {
   position: relative;
@@ -5289,7 +5299,8 @@ body.has-footer-parallax .page-reveal-wrap {
   position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   top: 0;
   left: 0;
   z-index: 0;
@@ -5391,6 +5402,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 .hero-architecture__line {
   display: block;
+  width: -moz-fit-content;
   width: fit-content;
   max-width: 100%;
   clip-path: inset(0 100% 0 0);
@@ -5592,7 +5604,7 @@ body.has-footer-parallax .page-reveal-wrap {
   }
 }
 /*--------------------------------------------------------------
-  About Architecture Section
+  18. About Architecture Section
 ----------------------------------------------------------------*/
 .about-architecture {
   position: relative;
@@ -5671,6 +5683,7 @@ body.has-footer-parallax .page-reveal-wrap {
   }
 }
 .about-architecture__icon {
+  width: -moz-fit-content;
   width: fit-content;
   perspective: 600px;
 }
@@ -5884,6 +5897,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 .about-architecture__description .about-architecture__line {
   display: block;
+  width: -moz-fit-content;
   width: fit-content;
   max-width: 100%;
   clip-path: inset(0 100% 0 0);
@@ -5952,7 +5966,8 @@ body.has-footer-parallax .page-reveal-wrap {
   height: 55px;
   border-radius: 50%;
   border: 2px solid var(--Bg-dark);
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   margin-left: -15px;
 }
 .avatars img:first-child {
@@ -5960,7 +5975,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Stats Banner Section
+  19. Stats Banner Section
 ----------------------------------------------------------------*/
 .stats-banner {
   position: relative;
@@ -6078,7 +6093,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Architecture Portfolio Section
+  20. Architecture Portfolio Section
 ----------------------------------------------------------------*/
 .architect-portfolio {
   width: 100%;
@@ -6138,7 +6153,8 @@ body.has-footer-parallax .page-reveal-wrap {
 .architect-card__image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   transition: transform 0.5s ease;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -6291,7 +6307,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Vision To Structure
+  21. Vision To Structure
 ----------------------------------------------------------------*/
 .vision-to-structure__subtitle {
   margin-bottom: 0;
@@ -6478,7 +6494,8 @@ body.has-footer-parallax .page-reveal-wrap {
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   opacity: 0;
   transition: opacity 0.35s ease, transform 0.35s ease;
   transform: scale(0.96);
@@ -6521,7 +6538,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Video Section
+  22. Video Section
 ----------------------------------------------------------------*/
 .video-section {
   width: 100%;
@@ -6555,7 +6572,8 @@ body.has-footer-parallax .page-reveal-wrap {
 .video-section__video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
 }
 .video-section__overlay {
@@ -6633,7 +6651,8 @@ body.has-footer-parallax .page-reveal-wrap {
 .video-section__icon {
   width: 100%;
   max-width: 65px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 @media (max-width: 768px) {
   .video-section__icon {
@@ -6746,7 +6765,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Hero Interior (Index Page)
+  23. Hero Interior
 ----------------------------------------------------------------*/
 .hero-interior {
   position: relative;
@@ -6794,7 +6813,8 @@ body.has-footer-parallax .page-reveal-wrap {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 1;
   pointer-events: none;
 }
@@ -6883,7 +6903,9 @@ body.has-footer-parallax .page-reveal-wrap {
   line-height: 1;
   animation: typingCursorBlink 0.85s infinite ease-in-out;
   vertical-align: baseline;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 
 @keyframes typingCursorBlink {
@@ -6895,7 +6917,7 @@ body.has-footer-parallax .page-reveal-wrap {
   }
 }
 /*--------------------------------------------------------------
-Begin A Brief
+24. Begin A Brief
 ----------------------------------------------------------------*/
 .begin-a-brief {
   padding: 0 15px 15px 15px;
@@ -6919,7 +6941,8 @@ Begin A Brief
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 1;
   pointer-events: none;
 }
@@ -7106,6 +7129,7 @@ Begin A Brief
 .begin-a-brief__marquee-track {
   display: flex;
   align-items: center;
+  width: -moz-max-content;
   width: max-content;
   gap: 100px;
   animation: marquee-scroll 25s linear infinite;
@@ -7134,7 +7158,8 @@ Begin A Brief
   height: 100%;
   max-height: 35px;
   width: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   display: block;
   opacity: 0.8;
   transition: opacity 0.3s ease;
@@ -7157,7 +7182,7 @@ Begin A Brief
   }
 }
 /*--------------------------------------------------------------
-About Us
+25. About Us
 ----------------------------------------------------------------*/
 .about-us {
   padding: 0 15px;
@@ -7232,6 +7257,7 @@ About Us
 }
 .about-us__description .about-us__line {
   display: block;
+  width: -moz-fit-content;
   width: fit-content;
   max-width: 100%;
   clip-path: inset(0 100% 0 0);
@@ -7315,7 +7341,8 @@ About Us
   width: 50px;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 @media (max-width: 768px) {
   .about-us__card-icon-img {
@@ -7375,7 +7402,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Portfolio
+  26. Portfolio
 ----------------------------------------------------------------*/
 .portfolio__grid {
   display: grid;
@@ -7405,7 +7432,8 @@ About Us
 .portfolio__item-img {
   width: 100%;
   height: 125%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   will-change: transform;
 }
@@ -7463,7 +7491,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Service
+ 27. Service
 ----------------------------------------------------------------*/
 .service {
   background-color: var(--smoke-bg-color-one);
@@ -7690,7 +7718,8 @@ About Us
   width: 100%;
   max-width: 470px;
   height: auto;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   flex-shrink: 0;
 }
 @media (max-width: 768px) {
@@ -7701,7 +7730,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Our Approach
+  28. Our Approach
 ----------------------------------------------------------------*/
 .our-approach {
   position: relative;
@@ -7719,7 +7748,8 @@ About Us
   left: 0;
   width: 100%;
   height: 120%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 1;
   will-change: transform;
   pointer-events: none;
@@ -7822,7 +7852,6 @@ About Us
 .our-approach__card {
   background: color-mix(in srgb, var(--white-color), transparent 85%);
   border: 1px solid color-mix(in srgb, var(--white-color), transparent 82%);
-  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   padding: 40px;
   opacity: 0;
@@ -7883,7 +7912,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Testimonial
+  29. Testimonial
 ----------------------------------------------------------------*/
 .testimonial {
   background-color: var(--smoke-bg-color-one);
@@ -8094,9 +8123,13 @@ About Us
   max-height: 50px;
   width: auto;
   height: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
+/*--------------------------------------------------------------
+ 30. How We Work
+----------------------------------------------------------------*/
 .how-we-work {
   overflow: hidden;
   position: relative;
@@ -8117,7 +8150,8 @@ About Us
 
 .how-we-work__track-wrap {
   padding-left: max(15px, (100vw - 1320px) / 2 + 15px);
-  user-select: none;
+  -moz-user-select: none;
+       user-select: none;
   -webkit-user-select: none;
 }
 @media (max-width: 768px) {
@@ -8136,6 +8170,7 @@ About Us
 .how-we-work__track {
   display: flex;
   gap: 15px;
+  width: -moz-max-content;
   width: max-content;
   will-change: transform;
 }
@@ -8145,7 +8180,8 @@ About Us
   display: flex;
   flex-direction: column;
   background-color: var(--smoke-bg-color-one);
-  user-select: none;
+  -moz-user-select: none;
+       user-select: none;
   -webkit-user-select: none;
 }
 @media (max-width: 992px) {
@@ -8231,9 +8267,12 @@ About Us
   max-height: 150px;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   -webkit-user-drag: none;
 }
 
@@ -8274,6 +8313,9 @@ About Us
   transition: all 0.3s ease;
 }
 
+/*--------------------------------------------------------------
+ 31. Blog
+----------------------------------------------------------------*/
 .blog {
   background-color: var(--smoke-bg-color-one);
   margin: 0 15px 15px;
@@ -8326,7 +8368,8 @@ About Us
   top: -12%;
   width: 100%;
   height: 124%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   will-change: transform;
 }
@@ -8513,7 +8556,8 @@ About Us
   top: -12%;
   width: 100%;
   height: 124%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   will-change: transform;
 }
@@ -8607,7 +8651,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Choose Us Section
+  32. Choose Us
 ----------------------------------------------------------------*/
 .choose-us {
   position: relative;
@@ -8641,7 +8685,8 @@ About Us
   left: 0;
   width: 100%;
   height: 116%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 0;
   will-change: transform;
   transform: translateZ(0);
@@ -8774,6 +8819,9 @@ About Us
   font-weight: 500;
 }
 
+/*--------------------------------------------------------------
+ 33. Portfolio Architecture
+----------------------------------------------------------------*/
 .portfolio-architecture {
   padding: 0 30px;
 }
@@ -8906,7 +8954,8 @@ About Us
   min-width: 100cqi;
   max-width: none;
   height: 130%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   flex-shrink: 0;
   will-change: transform;
@@ -8981,6 +9030,9 @@ About Us
   font-weight: 500;
 }
 
+/*--------------------------------------------------------------
+ 34. Team Architecture
+----------------------------------------------------------------*/
 .team-architecture__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -9064,7 +9116,8 @@ About Us
 .team-architecture__image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -9176,6 +9229,9 @@ About Us
   pointer-events: auto;
 }
 
+/*--------------------------------------------------------------
+  35. Blog Architecture
+----------------------------------------------------------------*/
 .blog-architecture {
   background-color: var(--smoke-bg-color-one);
 }
@@ -9284,7 +9340,8 @@ About Us
 .blog-architecture__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   scale: 1.48;
   will-change: transform;
@@ -9343,6 +9400,9 @@ About Us
   color: var(--primary-color);
 }
 
+/*--------------------------------------------------------------
+  36. Reach Out
+----------------------------------------------------------------*/
 .reach-out {
   background-color: var(--smoke-bg-color-one);
   position: relative;
@@ -9462,12 +9522,13 @@ About Us
   height: 130%;
   min-height: 130%;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   will-change: transform;
 }
 
 /*--------------------------------------------------------------
-  Hero Construction Section
+37. Hero Construction
 ----------------------------------------------------------------*/
 .hero-construction {
   position: relative;
@@ -9500,7 +9561,8 @@ About Us
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 1;
 }
 .hero-construction__row {
@@ -9683,6 +9745,7 @@ About Us
 }
 .hero-construction--animated .hero-construction__line {
   display: block;
+  width: -moz-fit-content;
   width: fit-content;
   max-width: 100%;
   clip-path: inset(0 100% 0 0);
@@ -9781,7 +9844,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  About Construction Section
+38. About Construction
 ----------------------------------------------------------------*/
 .about-construction {
   position: relative;
@@ -9824,7 +9887,8 @@ About Us
   width: 55px;
   height: 55px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   margin-left: -25px;
   flex-shrink: 0;
 }
@@ -10007,7 +10071,8 @@ About Us
 .about-construction__title-badge-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
 }
 .about-construction__desc {
@@ -10020,6 +10085,7 @@ About Us
 }
 .about-construction__desc .about-construction__line {
   display: block;
+  width: -moz-fit-content;
   width: fit-content;
   max-width: 100%;
   clip-path: inset(0 100% 0 0);
@@ -10059,7 +10125,8 @@ About Us
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   border: 2px solid var(--primary-color);
   flex-shrink: 0;
 }
@@ -10188,11 +10255,14 @@ About Us
 .about-construction__circle-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   border-radius: 50%;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 .about-construction__circle-number {
   font-family: var(--heading-font-family);
@@ -10281,7 +10351,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Service Construction Section
+  39. Service Construction
 ----------------------------------------------------------------*/
 .service-construction {
   display: flex;
@@ -10325,7 +10395,9 @@ About Us
   white-space: nowrap;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   line-height: 0.8;
 }
 @media (max-width: 992px) {
@@ -10581,11 +10653,12 @@ About Us
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 /*--------------------------------------------------------------
-  Portfolio Construction Section
+40. Portfolio Construction
 ----------------------------------------------------------------*/
 .portfolio-construction {
   padding: 0 120px;
@@ -10798,13 +10871,14 @@ About Us
   left: 0;
   width: 100%;
   height: 150%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   will-change: transform;
 }
 
 /*--------------------------------------------------------------
-  Choose Us Construction Section
+  41. Choose Us Construction
 ----------------------------------------------------------------*/
 .choose-us-construction {
   position: relative;
@@ -10869,7 +10943,8 @@ About Us
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   will-change: transform, opacity;
 }
@@ -10986,7 +11061,9 @@ About Us
 .choose-us-construction__feature-body {
   flex: 1;
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 .choose-us-construction__feature-title {
   font-size: 30px;
@@ -11056,7 +11133,8 @@ About Us
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 0;
   pointer-events: none;
 }
@@ -11118,6 +11196,9 @@ About Us
     transform: rotate(360deg);
   }
 }
+/*--------------------------------------------------------------
+  42. Team Construction
+----------------------------------------------------------------*/
 .team-construction {
   position: relative;
   overflow: hidden;
@@ -11212,7 +11293,8 @@ About Us
   height: auto;
   display: block;
   aspect-ratio: 79/86;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   transition: transform 0.3s ease;
 }
 .team-construction__social-wrap {
@@ -11346,8 +11428,8 @@ About Us
   line-height: 26px;
 }
 
-/*--------------------------------------------------------------
-  FAQ Construction Section
+/*--------------------------------------------------------------43. 
+43. FAQ Construction
 ----------------------------------------------------------------*/
 .faq-construction {
   position: relative;
@@ -11394,7 +11476,8 @@ About Us
 .faq-construction__image {
   width: 100%;
   flex: 1;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   min-height: 0;
 }
@@ -11444,7 +11527,8 @@ About Us
   pointer-events: none;
   max-height: 90%;
   width: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 @media (max-width: 768px) {
   .faq-construction__element {
@@ -11507,7 +11591,9 @@ About Us
   background-color: var(--white-color);
   border-right: 1px solid var(--border-color);
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   transition: background-color 0.25s ease, border-radius 0.25s ease, border-right-color 0.25s ease;
 }
 @media (max-width: 576px) {
@@ -11610,7 +11696,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Pricing Construction Section
+44. Pricing Construction
 ----------------------------------------------------------------*/
 .pricing-construction {
   position: relative;
@@ -11871,8 +11957,8 @@ About Us
   transform: translateX(-50%) scale(1.08);
 }
 
-/*--------------------------------------------------------------
-  Booking Construction Section
+/*--------------------------------------------------------------46. 
+45. Booking Construction
 ----------------------------------------------------------------*/
 .booking-construction {
   position: relative;
@@ -11897,7 +11983,8 @@ About Us
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 0;
 }
 .booking-construction__wrapper {
@@ -11983,7 +12070,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Blog Construction Section
+46. Blog Construction
 ----------------------------------------------------------------*/
 .blog-construction {
   background-color: var(--white-color);
@@ -12095,7 +12182,8 @@ About Us
 }
 .blog-construction__img {
   width: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
 }
 .blog-construction__date-badge {
@@ -12121,7 +12209,8 @@ About Us
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  -o-object-fit: fill;
+     object-fit: fill;
 }
 .blog-construction__date-text {
   position: relative;
@@ -12248,7 +12337,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Service Details
+  47. Service Details
 ----------------------------------------------------------------*/
 .service-details__row {
   display: flex;
@@ -12360,7 +12449,8 @@ About Us
   width: 50%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 @media (max-width: 768px) {
   .service-details__sub-img {
@@ -12411,7 +12501,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Project Details Section
+48.  Project Details Section
 ----------------------------------------------------------------*/
 .project-details__hero {
   position: relative;
@@ -12576,7 +12666,8 @@ About Us
 .project-details__gallery-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
 }
 @media (max-width: 768px) {
@@ -12636,7 +12727,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Team Details Section
+  49. Team Details
 ----------------------------------------------------------------*/
 .team-details-section__row {
   display: flex;
@@ -12843,6 +12934,10 @@ About Us
   outline: none;
   transition: border-color 0.3s ease;
 }
+.team-details-section__input::-moz-placeholder, .team-details-section__textarea::-moz-placeholder {
+  color: var(--heading-color);
+  opacity: 0.8;
+}
 .team-details-section__input::placeholder, .team-details-section__textarea::placeholder {
   color: var(--heading-color);
   opacity: 0.8;
@@ -12886,7 +12981,6 @@ About Us
 .team-details-section__card {
   background-color: var(--smoke-bg-color-one);
   padding: 30px;
-  position: -webkit-sticky;
   position: sticky;
   top: 110px;
   align-self: flex-start;
@@ -12906,7 +13000,8 @@ About Us
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .team-details-section__card-body {
   padding-top: 30px;
@@ -12995,7 +13090,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  FAQ Section
+  50. FAQ Section
 ----------------------------------------------------------------*/
 .faq-section__wrap {
   max-width: 1100px;
@@ -13112,7 +13207,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Blog Standard Section
+  51. Blog Standard
 ----------------------------------------------------------------*/
 .blog-standard__row {
   display: flex;
@@ -13407,7 +13502,8 @@ About Us
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   transition: all 0.3s ease;
 }
 .blog-standard__card-date {
@@ -13467,7 +13563,8 @@ About Us
   width: 18px;
   height: 18px;
   display: inline-block;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   transition: filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 @media (max-width: 576px) {
@@ -13550,7 +13647,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Blog Details Section
+  52. Blog Details
 ----------------------------------------------------------------*/
 .blog-details__row {
   display: flex;
@@ -13588,7 +13685,8 @@ About Us
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .blog-details__category-badge {
   position: absolute;
@@ -13653,7 +13751,8 @@ About Us
 .blog-details__meta-icon {
   width: 23px;
   display: inline-block;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .blog-details__meta-icon--white {
   filter: brightness(0) invert(1);
@@ -13721,7 +13820,8 @@ About Us
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .blog-details__video-btn-wrap {
   position: absolute;
@@ -13815,7 +13915,8 @@ About Us
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .blog-details__tag-share {
   display: flex;
@@ -13973,7 +14074,8 @@ About Us
 .blog-details__comment-avatar-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
 }
 .blog-details__comment-body {
@@ -14062,6 +14164,9 @@ About Us
   color: var(--title-color);
   transition: all 0.3s ease;
 }
+.blog-details__input::-moz-placeholder, .blog-details__textarea::-moz-placeholder {
+  color: var(--heading-color-three);
+}
 .blog-details__input::placeholder, .blog-details__textarea::placeholder {
   color: var(--heading-color-three);
 }
@@ -14080,7 +14185,8 @@ About Us
   cursor: pointer;
 }
 .blog-details__checkbox {
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   width: 20px;
   height: 20px;
@@ -14113,7 +14219,9 @@ About Us
   font-size: 14px;
   color: var(--body-color);
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 .blog-details__submit-btn {
   align-self: flex-start;
@@ -14138,7 +14246,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Contact Section
+53. Contact Section
 ----------------------------------------------------------------*/
 .contact-section__cards {
   display: flex;
@@ -14319,7 +14427,8 @@ About Us
   width: 20px;
   height: 20px;
   display: block;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .contact-section__pill-text {
   font-family: var(--heading-font-family);
@@ -14400,6 +14509,9 @@ About Us
 .contact-section__input:focus {
   border-color: var(--primary-color);
 }
+.contact-section__input::-moz-placeholder {
+  color: var(--heading-color-three);
+}
 .contact-section__input::placeholder {
   color: var(--heading-color-three);
 }
@@ -14459,6 +14571,4 @@ About Us
 }
 .contact-section__submit-btn:hover {
   background-color: var(--heading-color);
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
