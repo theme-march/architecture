@@ -12,6 +12,55 @@
 | 3. General
 | 4. Spacing
 | 5. Preloader Content
+| 6. Buttons
+| 7. Pagination
+| 8. Section Heading
+| 9. Map
+| 10. Scrollup
+| 11. Video Modal
+| 12. Common Banner Component
+| 13. Sidebar
+| 14. Header
+| 15. Nav Sidebar
+| 16. Footer
+| 17. Hero
+| 18. About Architecture Section
+| 19. Stats Banner Section
+| 20. Architecture Portfolio Section
+| 21. Vision To Structure
+| 22. Video Section
+| 23. Hero Interior
+| 24. Begin A Brief
+| 25. About Us
+| 26. Portfolio
+| 27. Service
+| 28. Our Approach
+| 29. Testimonial
+| 30. How We Work
+| 31. Blog
+| 32. Choose Us
+| 33. Portfolio Architecture
+| 34. Team Architecture
+| 35. Blog Architecture
+| 36. Reach Out
+| 37. Hero Construction
+| 38. About Construction
+| 39. Service Construction
+| 40. Portfolio Construction
+| 41. Choose Us Construction
+| 42. Team Construction
+| 43. FAQ Construction
+| 44. Pricing Construction
+| 45. Booking Construction
+| 46. Blog Construction
+| 47. Service Details
+| 48.  Project Details Section
+| 49. Team Details
+| 50. FAQ Section
+| 51. Blog Standard
+| 52. Blog Details
+| 53. Contact Section
+
 
 |......................................................................
 */
@@ -1437,10 +1486,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  7. Accordion
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  8. Pagination
+  7. Pagination
 ----------------------------------------------------------------*/
 .ak-pagination {
   display: inline-flex;
@@ -1578,10 +1624,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  9. Slider
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  10. Section Heading
+  8. Section Heading
 ----------------------------------------------------------------*/
 .section-heading {
   display: flex;
@@ -1857,16 +1900,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  11. Avatar
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  12. Custom Input
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  13. Breadcrumbs
-----------------------------------------------------------------*/
-/*--------------------------------------------------------------
-  14. Map
+  9. Map
 ----------------------------------------------------------------*/
 .ak-google-map {
   height: 740px;
@@ -1890,7 +1924,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  15. Scrollup
+  10. Scrollup
 ----------------------------------------------------------------*/
 .ak-scrollup {
   --scroll-progress: 0;
@@ -1981,7 +2015,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-   16. Video Modal
+   11. Video Modal
 ----------------------------------------------------------------*/
 .ak-pd-video .ak-video-open,
 .ak-sample-img .ak-video-open {
@@ -2155,7 +2189,6 @@ kbd {
   overflow: hidden;
 }
 
-/*End Video Popup*/
 .video-home {
   height: 650px;
   width: 100%;
@@ -2192,7 +2225,6 @@ kbd {
   width: 75px;
 }
 
-/* Start video section startup-agency page*/
 .ak-digital-agency.ak-video-block.ak-style1 {
   height: 700px;
 }
@@ -2205,7 +2237,6 @@ kbd {
     height: 400px;
   }
 }
-/* End video section */
 .video-btn-wapper__video-play-btn {
   position: absolute;
   top: 50%;
@@ -2335,7 +2366,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  Common Banner Component
+  12. Common Banner Component
 ----------------------------------------------------------------*/
 .common-banner {
   position: relative;
@@ -2542,7 +2573,7 @@ kbd {
   }
 }
 /*--------------------------------------------------------------
-  Sidebar — Global Component
+  13. Sidebar
 ----------------------------------------------------------------*/
 .sidebar {
   display: flex;
@@ -2851,7 +2882,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  17. Header
+  14. Header
 ----------------------------------------------------------------*/
 .container-customizes {
   max-width: 1720px;
@@ -3969,8 +4000,7 @@ kbd {
 }
 
 /*--------------------------------------------------------------
-  Nav Sidebar — Mobile / Tablet Drawer
-  Shared across all three header variants (floating, architecture, construction)
+  15. Nav Sidebar
 ----------------------------------------------------------------*/
 /*--------------------------------------------------------------
   Overlay
@@ -3985,9 +4015,6 @@ kbd {
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-/*--------------------------------------------------------------
-  Panel
-----------------------------------------------------------------*/
 .nav-sidebar__panel {
   position: fixed;
   top: 0;
@@ -4009,22 +4036,12 @@ kbd {
     right: calc(-85vw - 20px);
   }
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Open state
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar--open .nav-sidebar__overlay {
   opacity: 1;
   visibility: visible;
 }
 .nav-sidebar--open .nav-sidebar__panel {
   right: 0;
-}
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Header row (logo + close)
-  ----------------------------------------------------------------*/
 }
 .nav-sidebar__header {
   display: flex;
@@ -4057,11 +4074,6 @@ kbd {
 .nav-sidebar__close:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-}
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Navigation list
-  ----------------------------------------------------------------*/
 }
 .nav-sidebar__nav {
   flex: 1;
@@ -4096,11 +4108,6 @@ kbd {
 .nav-sidebar__link:hover {
   color: var(--primary-color);
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Submenu arrow button
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar__arrow {
   display: inline-flex;
   align-items: center;
@@ -4118,11 +4125,6 @@ kbd {
 .nav-sidebar__arrow:hover {
   color: var(--primary-color);
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Expanded item — rotate arrow
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar__item--expanded .nav-sidebar__arrow, .nav-sidebar__item:has(.active) .nav-sidebar__arrow {
   transform: rotate(180deg);
   color: var(--primary-color);
@@ -4136,11 +4138,6 @@ kbd {
 .nav-sidebar__item.active > .nav-sidebar__link,
 .nav-sidebar__item.active > .nav-sidebar__item-row > .nav-sidebar__link {
   color: var(--primary-color);
-}
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    Sub list
-  ----------------------------------------------------------------*/
 }
 .nav-sidebar__sub {
   display: none;
@@ -4169,26 +4166,18 @@ kbd {
 .nav-sidebar__sub-item.active > .nav-sidebar__sub-link {
   color: var(--primary-color);
 }
-.nav-sidebar {
-  /*--------------------------------------------------------------
-    CTA button row at the bottom of the sidebar
-  ----------------------------------------------------------------*/
-}
 .nav-sidebar__footer {
   padding: 20px;
   border-top: 1px solid color-mix(in srgb, var(--white-color), transparent 88%);
   flex-shrink: 0;
 }
 
-/*--------------------------------------------------------------
-  Body lock when sidebar is open
-----------------------------------------------------------------*/
 .nav-sidebar-open {
   overflow: hidden;
 }
 
 /*--------------------------------------------------------------
-  18. Footer
+  16. Footer
 ----------------------------------------------------------------*/
 /*--------------------------------------------------------------
   Footer Dark (Interior Theme)
@@ -5253,7 +5242,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  19. Hero
+  17. Hero
 ----------------------------------------------------------------*/
 .hero-architecture {
   position: relative;
@@ -5592,7 +5581,7 @@ body.has-footer-parallax .page-reveal-wrap {
   }
 }
 /*--------------------------------------------------------------
-  About Architecture Section
+  18. About Architecture Section
 ----------------------------------------------------------------*/
 .about-architecture {
   position: relative;
@@ -5960,7 +5949,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Stats Banner Section
+  19. Stats Banner Section
 ----------------------------------------------------------------*/
 .stats-banner {
   position: relative;
@@ -6078,7 +6067,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Architecture Portfolio Section
+  20. Architecture Portfolio Section
 ----------------------------------------------------------------*/
 .architect-portfolio {
   width: 100%;
@@ -6096,7 +6085,8 @@ body.has-footer-parallax .page-reveal-wrap {
 .architect-portfolio__container:hover .architect-card.active:not(:hover) .architect-card__overlay {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px);
+  transform: translateY(16px);
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.45s;
 }
 .architect-portfolio__container:hover .architect-card.active:not(:hover) .architect-card__image {
   transform: scale(1) translateZ(0);
@@ -6125,7 +6115,7 @@ body.has-footer-parallax .page-reveal-wrap {
     max-width: none;
     min-width: 0;
     height: 550px;
-    transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: flex 0.55s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: flex;
   }
   .architect-portfolio__container:hover .architect-card {
@@ -6139,7 +6129,7 @@ body.has-footer-parallax .page-reveal-wrap {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transform: translateZ(0) scale(1);
@@ -6157,10 +6147,11 @@ body.has-footer-parallax .page-reveal-wrap {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  opacity: 1;
+  opacity: 0;
   visibility: hidden;
-  transform: translateY(20px);
-  transition: all 0.4s ease-in-out;
+  transform: translateY(16px);
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.45s;
+  will-change: opacity, transform;
 }
 @media (max-width: 992px) {
   .architect-card__overlay {
@@ -6285,13 +6276,14 @@ body.has-footer-parallax .page-reveal-wrap {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s;
 }
 .architect-card:hover .architect-card__image, .architect-card.active .architect-card__image {
   transform: translateZ(0) scale(1.05);
 }
 
 /*--------------------------------------------------------------
-  Vision To Structure
+  21. Vision To Structure
 ----------------------------------------------------------------*/
 .vision-to-structure__subtitle {
   margin-bottom: 0;
@@ -6521,7 +6513,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Video Section
+  22. Video Section
 ----------------------------------------------------------------*/
 .video-section {
   width: 100%;
@@ -6746,7 +6738,7 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 
 /*--------------------------------------------------------------
-  Hero Interior (Index Page)
+  23. Hero Interior
 ----------------------------------------------------------------*/
 .hero-interior {
   position: relative;
@@ -6895,7 +6887,7 @@ body.has-footer-parallax .page-reveal-wrap {
   }
 }
 /*--------------------------------------------------------------
-Begin A Brief
+24. Begin A Brief
 ----------------------------------------------------------------*/
 .begin-a-brief {
   padding: 0 15px 15px 15px;
@@ -7157,7 +7149,7 @@ Begin A Brief
   }
 }
 /*--------------------------------------------------------------
-About Us
+25. About Us
 ----------------------------------------------------------------*/
 .about-us {
   padding: 0 15px;
@@ -7375,7 +7367,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Portfolio
+  26. Portfolio
 ----------------------------------------------------------------*/
 .portfolio__grid {
   display: grid;
@@ -7463,7 +7455,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Service
+ 27. Service
 ----------------------------------------------------------------*/
 .service {
   background-color: var(--smoke-bg-color-one);
@@ -7701,7 +7693,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Our Approach
+  28. Our Approach
 ----------------------------------------------------------------*/
 .our-approach {
   position: relative;
@@ -7883,7 +7875,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Testimonial
+  29. Testimonial
 ----------------------------------------------------------------*/
 .testimonial {
   background-color: var(--smoke-bg-color-one);
@@ -8097,6 +8089,9 @@ About Us
   object-fit: contain;
 }
 
+/*--------------------------------------------------------------
+ 30. How We Work
+----------------------------------------------------------------*/
 .how-we-work {
   overflow: hidden;
   position: relative;
@@ -8274,6 +8269,9 @@ About Us
   transition: all 0.3s ease;
 }
 
+/*--------------------------------------------------------------
+ 31. Blog
+----------------------------------------------------------------*/
 .blog {
   background-color: var(--smoke-bg-color-one);
   margin: 0 15px 15px;
@@ -8607,7 +8605,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Choose Us Section
+  32. Choose Us
 ----------------------------------------------------------------*/
 .choose-us {
   position: relative;
@@ -8774,6 +8772,9 @@ About Us
   font-weight: 500;
 }
 
+/*--------------------------------------------------------------
+ 33. Portfolio Architecture
+----------------------------------------------------------------*/
 .portfolio-architecture {
   padding: 0 30px;
 }
@@ -8981,6 +8982,9 @@ About Us
   font-weight: 500;
 }
 
+/*--------------------------------------------------------------
+ 34. Team Architecture
+----------------------------------------------------------------*/
 .team-architecture__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -9176,6 +9180,9 @@ About Us
   pointer-events: auto;
 }
 
+/*--------------------------------------------------------------
+  35. Blog Architecture
+----------------------------------------------------------------*/
 .blog-architecture {
   background-color: var(--smoke-bg-color-one);
 }
@@ -9343,6 +9350,9 @@ About Us
   color: var(--primary-color);
 }
 
+/*--------------------------------------------------------------
+  36. Reach Out
+----------------------------------------------------------------*/
 .reach-out {
   background-color: var(--smoke-bg-color-one);
   position: relative;
@@ -9467,7 +9477,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Hero Construction Section
+37. Hero Construction
 ----------------------------------------------------------------*/
 .hero-construction {
   position: relative;
@@ -9781,7 +9791,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  About Construction Section
+38. About Construction
 ----------------------------------------------------------------*/
 .about-construction {
   position: relative;
@@ -10281,7 +10291,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Service Construction Section
+  39. Service Construction
 ----------------------------------------------------------------*/
 .service-construction {
   display: flex;
@@ -10585,7 +10595,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Portfolio Construction Section
+40. Portfolio Construction
 ----------------------------------------------------------------*/
 .portfolio-construction {
   padding: 0 120px;
@@ -10804,7 +10814,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Choose Us Construction Section
+  41. Choose Us Construction
 ----------------------------------------------------------------*/
 .choose-us-construction {
   position: relative;
@@ -11118,6 +11128,9 @@ About Us
     transform: rotate(360deg);
   }
 }
+/*--------------------------------------------------------------
+  42. Team Construction
+----------------------------------------------------------------*/
 .team-construction {
   position: relative;
   overflow: hidden;
@@ -11346,8 +11359,8 @@ About Us
   line-height: 26px;
 }
 
-/*--------------------------------------------------------------
-  FAQ Construction Section
+/*--------------------------------------------------------------43. 
+43. FAQ Construction
 ----------------------------------------------------------------*/
 .faq-construction {
   position: relative;
@@ -11610,7 +11623,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Pricing Construction Section
+44. Pricing Construction
 ----------------------------------------------------------------*/
 .pricing-construction {
   position: relative;
@@ -11871,8 +11884,8 @@ About Us
   transform: translateX(-50%) scale(1.08);
 }
 
-/*--------------------------------------------------------------
-  Booking Construction Section
+/*--------------------------------------------------------------46. 
+45. Booking Construction
 ----------------------------------------------------------------*/
 .booking-construction {
   position: relative;
@@ -11983,7 +11996,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Blog Construction Section
+46. Blog Construction
 ----------------------------------------------------------------*/
 .blog-construction {
   background-color: var(--white-color);
@@ -12248,7 +12261,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Service Details
+  47. Service Details
 ----------------------------------------------------------------*/
 .service-details__row {
   display: flex;
@@ -12411,7 +12424,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Project Details Section
+48.  Project Details Section
 ----------------------------------------------------------------*/
 .project-details__hero {
   position: relative;
@@ -12636,7 +12649,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Team Details Section
+  49. Team Details
 ----------------------------------------------------------------*/
 .team-details-section__row {
   display: flex;
@@ -12995,7 +13008,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  FAQ Section
+  50. FAQ Section
 ----------------------------------------------------------------*/
 .faq-section__wrap {
   max-width: 1100px;
@@ -13112,7 +13125,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Blog Standard Section
+  51. Blog Standard
 ----------------------------------------------------------------*/
 .blog-standard__row {
   display: flex;
@@ -13550,7 +13563,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Blog Details Section
+  52. Blog Details
 ----------------------------------------------------------------*/
 .blog-details__row {
   display: flex;
@@ -14138,7 +14151,7 @@ About Us
 }
 
 /*--------------------------------------------------------------
-  Contact Section
+53. Contact Section
 ----------------------------------------------------------------*/
 .contact-section__cards {
   display: flex;
