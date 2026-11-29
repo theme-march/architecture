@@ -1918,7 +1918,9 @@
 
     syncLayoutMode();
 
-    $document.on("click", ".vision-to-structure__text-line", function () {
+    $document.on("click keydown", ".vision-to-structure__text-line", function (e) {
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      if (e.type === "keydown") e.preventDefault();
       if (!mobileQuery.matches) return;
       activateLineOnMobile($(this), true);
     });
@@ -2123,8 +2125,8 @@
   --------------------------------------------------------------*/
   function createRollTextNode(text) {
     var $wrapper = $('<span class="roll-text"></span>').attr(
-      "aria-label",
-      text,
+      "aria-hidden",
+      "true",
     );
     $.each(text.split(""), function (i, ch) {
       var $charWrap = $("<span></span>").css("--char-i", i);
@@ -2161,6 +2163,9 @@
       if ($labelSpan.length) {
         var spanText = $.trim($labelSpan.text());
         if (!spanText) return;
+        if (!$link.attr("aria-label")) {
+          $link.attr("aria-label", spanText);
+        }
         $labelSpan.empty().append(createRollTextNode(spanText));
         return;
       }
@@ -2171,6 +2176,9 @@
       if (!$textNodes.length) return;
 
       var nodeText = $.trim($textNodes.first()[0].nodeValue);
+      if (!$link.attr("aria-label")) {
+        $link.attr("aria-label", nodeText);
+      }
       $textNodes.first().replaceWith(createRollTextNode(nodeText));
     });
   }
