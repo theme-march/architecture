@@ -243,6 +243,10 @@
     font-weight: 600;
     line-height: 32px;
     margin-bottom: 5px;
+    @include respond(md) {
+      font-size: 22px;
+      line-height: 26px;
+    }
 
     a {
       color: inherit;

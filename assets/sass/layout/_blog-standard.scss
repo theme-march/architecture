@@ -8,7 +8,7 @@
     display: flex;
     justify-content: center;
     gap: 30px;
-    
+
     @include respond(lg) {
       flex-direction: column;
       gap: 60px;
@@ -136,10 +136,10 @@
           }
         }
       }
-      
+
       .blog-standard__card-desc {
-          color: var(--white-color);
-        }
+        color: var(--white-color);
+      }
     }
   }
 
@@ -454,8 +454,8 @@
       transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 
       @include respond(md) {
-        font-size: 24px;
-        line-height: 32px;
+        font-size: 22px;
+        line-height: 28px;
       }
     }
   }

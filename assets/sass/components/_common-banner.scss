@@ -77,10 +77,11 @@
       padding-left: 30px;
       transform: translateY(50px);
     }
-
+    
     @include respond(md) {
       padding-left: 20px;
       padding-right: 20px;
+      transform: translateY(40px);
     }
   }
 
@@ -104,7 +105,7 @@
     }
 
     @include respond(md) {
-      font-size: 32px;
+      font-size: 28px;
       line-height: 40px;
     }
   }
@@ -147,9 +148,6 @@
   }
 }
 
-/*--------------------------------------------------------------
-  Common Banner Entrance & Scroll Animations
-----------------------------------------------------------------*/
 
 .common-banner--animated {
   .common-banner__bg {

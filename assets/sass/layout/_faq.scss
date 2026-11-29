@@ -59,10 +59,6 @@
     font-weight: 600;
     line-height: 26px;
     transition: color 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-
-    @include respond(md) {
-      font-size: 18px;
-    }
   }
 
   &__icon {

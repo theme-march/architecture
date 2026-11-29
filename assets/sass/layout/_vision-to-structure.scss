@@ -19,8 +19,8 @@
   &__composition {
     width: 100%;
     margin-top: 50px;
-    position: relative;      // anchor for the floating image-wrap
-    overflow: visible;       // let the image-wrap bleed outside bounds
+    position: relative;
+    overflow: visible;
     display: flex;
     flex-direction: row;
     align-items: flex-start;

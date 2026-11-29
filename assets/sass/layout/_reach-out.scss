@@ -22,6 +22,10 @@
     font-size: 30px;
     font-weight: 600;
     line-height: 40px;
+    @include respond(lg) {
+      font-size: 28px;
+      line-height: 32px;
+    }
   }
 
   &__contact-card {

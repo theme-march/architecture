@@ -16,6 +16,9 @@
     gap: 30px;
     margin-bottom: 40px;
   }
+  @include respond(md) {
+    margin-bottom: 30px;
+  }
 
   &__subtitle {
     display: inline-flex;

@@ -19,11 +19,10 @@
 
     @include respond(lg) {
       grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
     }
     @include respond(md) {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 60px;
     }
   }
 
@@ -178,6 +177,9 @@
     line-height: 32px;
     color: var(--heading-color);
     margin: 0;
+    @include respond(md) {
+      font-size: 20px;
+    }
   }
 
   &__save-label {

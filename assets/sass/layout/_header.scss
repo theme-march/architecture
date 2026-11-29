@@ -230,7 +230,15 @@
 
       &:hover {
         color: var(--primary-color);
+        -webkit-text-stroke: 0.35px currentColor;
       }
+    }
+
+    li.active > a,
+    li:has(li.active) > a {
+      color: var(--primary-color);
+      font-weight: 600;
+      -webkit-text-stroke: 0.35px currentColor;
     }
 
     > li {
@@ -304,6 +312,11 @@
             &:hover::after {
               width: 100%;
             }
+          }
+
+          &.active > a::after,
+          &:has(li.active) > a::after {
+            width: 100%;
           }
 
           &.cs_changes_color_1 {
@@ -538,7 +551,15 @@
 
           &:hover {
             color: var(--primary-color);
+            -webkit-text-stroke: 0.35px currentColor;
           }
+        }
+
+        li.active > a,
+        li:has(li.active) > a {
+          color: var(--primary-color);
+          font-weight: 600;
+          -webkit-text-stroke: 0.35px currentColor;
         }
 
         .menu-item-has-children > ul {
@@ -552,6 +573,10 @@
             &:hover {
               color: var(--primary-color);
             }
+          }
+
+          li.active > a {
+            color: var(--primary-color);
           }
         }
       }
@@ -813,7 +838,15 @@
 
         &:hover {
           color: var(--primary-color);
+          -webkit-text-stroke: 0.35px currentColor;
         }
+      }
+
+      &.active > a,
+      &:has(li.active) > a {
+        color: var(--primary-color);
+        font-weight: 700;
+        -webkit-text-stroke: 0.35px currentColor;
       }
 
       &.menu-item-has-children {
@@ -846,6 +879,10 @@
             &:hover {
               color: var(--primary-color);
             }
+          }
+
+          li.active > a {
+            color: var(--primary-color);
           }
         }
 
@@ -1130,7 +1167,15 @@
 
             &:hover {
               color: var(--primary-color) !important;
+              -webkit-text-stroke: 0.35px currentColor;
             }
+          }
+
+          &.active > a,
+          &:has(li.active) > a {
+            color: var(--primary-color) !important;
+            font-weight: 600;
+            -webkit-text-stroke: 0.35px currentColor;
           }
 
           &.menu-item-has-children {
@@ -1164,6 +1209,10 @@
                 &:hover {
                   color: var(--primary-color);
                 }
+              }
+
+              li.active > a {
+                color: var(--primary-color);
               }
             }
 

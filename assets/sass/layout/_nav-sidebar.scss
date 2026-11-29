@@ -170,13 +170,25 @@
   /*--------------------------------------------------------------
     Expanded item — rotate arrow
   ----------------------------------------------------------------*/
-  &__item--expanded {
+  &__item--expanded,
+  &__item:has(.active) {
     .nav-sidebar__arrow {
       transform: rotate(180deg);
       color: var(--primary-color);
     }
 
     .nav-sidebar__link {
+      color: var(--primary-color);
+    }
+
+    > .nav-sidebar__sub {
+      display: block;
+    }
+  }
+
+  &__item.active {
+    > .nav-sidebar__link,
+    > .nav-sidebar__item-row > .nav-sidebar__link {
       color: var(--primary-color);
     }
   }
@@ -210,6 +222,10 @@
     &:hover {
       color: var(--primary-color);
     }
+  }
+
+  &__sub-item.active > &__sub-link {
+    color: var(--primary-color);
   }
 
   /*--------------------------------------------------------------

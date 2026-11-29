@@ -30,15 +30,41 @@
   "use strict";
 
   /*--------------------------------------------------------------
-  0. Smooth Scroll (Lenis)
+  0. Smooth Scroll (Lenis) & Initialization
   --------------------------------------------------------------*/
+  var $window = $(window);
+  var $document = $(document);
+  var $body = $("body");
   var lenisInstance = null;
+  var scrollTicking = false;
+  var reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  $.exists = function (selector) {
+    return $(selector).length > 0;
+  };
+
+  function registerGsapPlugins() {
+    if (typeof gsap === "undefined") return;
+
+    var plugins = [];
+    if (typeof ScrollTrigger !== "undefined") {
+      plugins.push(ScrollTrigger);
+    }
+    if (typeof ScrollToPlugin !== "undefined") {
+      plugins.push(ScrollToPlugin);
+    }
+    if (typeof SplitText !== "undefined") {
+      plugins.push(SplitText);
+    }
+    if (plugins.length) {
+      gsap.registerPlugin.apply(gsap, plugins);
+    }
+  }
 
   function initLenis() {
-    if (typeof Lenis === "undefined") return;
-
-    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    if (typeof Lenis === "undefined" || reduceMotion) return;
 
     lenisInstance = new Lenis({
       lerp: 0.08,
@@ -50,49 +76,7 @@
       infinite: false,
     });
 
-    if (typeof gsap === "undefined") {
-      function raf(time) {
-        lenisInstance.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    }
-  }
-
-  initLenis();
-
-
-  /*--------------------------------------------------------------
-  Scripts initialization
-  --------------------------------------------------------------*/
-  var $window = $(window);
-  var $document = $(document);
-  var $body = $("body");
-
-  $.exists = function (selector) {
-    return $(selector).length > 0;
-  };
-
-  if (typeof gsap !== "undefined") {
-    const plugins = [];
-
-    if (typeof ScrollTrigger !== "undefined") {
-      plugins.push(ScrollTrigger);
-    }
-
-    if (typeof ScrollToPlugin !== "undefined") {
-      plugins.push(ScrollToPlugin);
-    }
-
-    if (typeof SplitText !== "undefined") {
-      plugins.push(SplitText);
-    }
-
-    if (plugins.length) {
-      gsap.registerPlugin(...plugins);
-    }
-
-    if (lenisInstance) {
+    if (typeof gsap !== "undefined") {
       if (typeof ScrollTrigger !== "undefined") {
         lenisInstance.on("scroll", ScrollTrigger.update);
       }
@@ -100,12 +84,20 @@
         lenisInstance.raf(time * 1000);
       });
       gsap.ticker.lagSmoothing(0);
+      return;
     }
+
+    function raf(time) {
+      lenisInstance.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
   }
 
-  $(function () {
+  function initScripts() {
     mainNav();
     navSidebar();
+    initActiveNav();
     stickyHeader();
     constructionStickyHeader();
     dynamicBackground();
@@ -138,38 +130,67 @@
     typewriterAnimation();
     navRollingText();
     teamSkillsAnimation();
+  }
+
+  registerGsapPlugins();
+  initLenis();
+
+  if (document.readyState === "loading") {
+    $document.on("DOMContentLoaded", initScripts);
+  } else {
+    initScripts();
+  }
+
+  $window.on("scroll.akest", function () {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      showScrollUp();
+      scrollTicking = false;
+    });
   });
 
-  $window.on("scroll", function () {
-    showScrollUp();
-  });
-
-  $window.on("load", function () {
+  $window.on("load.akest", function () {
     $window.trigger("scroll");
     $window.trigger("resize");
     preloader();
   });
 
-  /*-------------------------------------------------
-  1. Preloader  
+  /*--------------------------------------------------------------
+  1. Preloader
   --------------------------------------------------------------*/
   function revealAboveFoldHero() {
+    var $heroDesc = $(".hero-construction__desc").first();
+    var heroSplit = null;
+
+    if (
+      typeof SplitText !== "undefined" &&
+      $heroDesc.length &&
+      !$heroDesc.find(".hero-construction__line").length
+    ) {
+      heroSplit = new SplitText($heroDesc[0], {
+        type: "lines",
+        linesClass: "hero-construction__line",
+      });
+    }
+
     requestAnimationFrame(function () {
-      document
-        .querySelectorAll(".hero-architecture--animated, .hero-construction--animated, .common-banner--animated")
-        .forEach(function (el) {
-          el.classList.add("is-visible");
-        });
+      $(
+        ".hero-architecture--animated, .hero-construction--animated, .common-banner--animated",
+      ).addClass("is-visible");
+
+      if (heroSplit) {
+        setTimeout(function () {
+          heroSplit.revert();
+        }, 2500);
+      }
     });
   }
 
   function preloader() {
-    const $preloader = $("#preloader");
+    var $preloader = $("#preloader");
 
     if (!$preloader.length) {
-      if (typeof initHeroAnimations === "function") {
-        initHeroAnimations();
-      }
       if (typeof ScrollTrigger !== "undefined") {
         ScrollTrigger.refresh();
       }
@@ -177,30 +198,31 @@
       return;
     }
 
-    const percentEl = $preloader[0].querySelector(".ak-preloader__percent");
-    const duration = 1100;
-    const startTime = performance.now();
+    var $percent = $preloader.find(".ak-preloader__percent");
+    var duration = reduceMotion ? 0 : 1100;
+    var startTime = performance.now();
 
     function finishPreloader() {
-      $preloader.addClass("loaded");
+      $preloader.addClass("loaded").attr("aria-hidden", "true");
       if (typeof ScrollTrigger !== "undefined") {
         ScrollTrigger.refresh();
       }
-      setTimeout(function () {
-        if (typeof initHeroAnimations === "function") {
-          initHeroAnimations();
-        }
-        revealAboveFoldHero();
-      }, 200);
+      setTimeout(revealAboveFoldHero, 200);
       setTimeout(function () {
         $preloader.remove();
       }, 750);
     }
 
+    if (duration === 0) {
+      $percent.text("100%");
+      finishPreloader();
+      return;
+    }
+
     function updateCounter(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      if (percentEl) {
-        percentEl.textContent = Math.round(progress * 100) + "%";
+      var progress = Math.max(0, Math.min((now - startTime) / duration, 1));
+      if ($percent.length) {
+        $percent.text(Math.round(progress * 100) + "%");
       }
       if (progress < 1) {
         requestAnimationFrame(updateCounter);
@@ -260,7 +282,6 @@
       $(".tm-side_header").removeClass("active");
     });
 
-    // Construction Mobile toggle — now handled by navSidebar()
   }
   /*--------------------------------------------------------------
   2b. Nav Sidebar (Mobile Drawer)
@@ -314,6 +335,26 @@
       // Toggle current
       $item.toggleClass("nav-sidebar__item--expanded", !isExpanded);
       $item.find("> .nav-sidebar__sub").slideToggle(220);
+    });
+  }
+
+  /*--------------------------------------------------------------
+  2c. Active Nav & Sidebar State
+  --------------------------------------------------------------*/
+  function initActiveNav() {
+    var $navs = $(".tm-nav_list, .nav-sidebar__list");
+    var current = window.location.pathname.split("/").pop() || "index.html";
+
+    $navs.find("a").each(function () {
+      var href = ($(this).attr("href") || "").split(/[?#]/)[0].split("/").pop();
+      if (href && href === current) {
+        $(this).closest("li").addClass("active");
+      }
+    });
+
+    $document.on("click", ".tm-nav_list a, .nav-sidebar__list a", function () {
+      $navs.find("li").removeClass("active");
+      $(this).closest("li").addClass("active");
     });
   }
 
@@ -437,7 +478,7 @@
   }
 
   /*--------------------------------------------------------------    
-  5. Swiper Slider
+  4. Swiper Slider
   --------------------------------------------------------------*/
   function swiperInit() {
     if (typeof Swiper === "undefined") return;
@@ -447,7 +488,7 @@
   }
 
   /*--------------------------------------------------------------
-  6. Modal Video
+  5. Modal Video
   --------------------------------------------------------------*/
   function modalVideo() {
     $document.on("click", ".ak-video-open", function (e) {
@@ -491,7 +532,7 @@
   }
 
   /*--------------------------------------------------------------
-  7. Scroll Up
+  6. Scroll Up
   --------------------------------------------------------------*/
   var scrollUpEl = null;
 
@@ -537,11 +578,7 @@
   }
 
   /*--------------------------------------------------------------
-  8. Hero Animation
-  --------------------------------------------------------------*/
-
-  /*--------------------------------------------------------------
-  9. Title Animation
+  7. Title Animation
   --------------------------------------------------------------*/
   function titleAnimation() {
     var lineSplits = [];
@@ -607,7 +644,7 @@
   }
 
   /*--------------------------------------------------------------
-  11. Funfact Counter
+  8. Funfact Counter
   --------------------------------------------------------------*/
   function funfactCounter() {
     var $counters = $(".elementor-counter-number");
@@ -654,7 +691,7 @@
   }
 
   /*--------------------------------------------------------------
-  13. Service Accordion
+  9. Service Accordion
   --------------------------------------------------------------*/
   function serviceAccordion() {
     $document.on("click", ".service__item-header", function () {
@@ -668,7 +705,7 @@
   }
 
   /*--------------------------------------------------------------
-  13a. FAQ Accordion
+  10. FAQ Accordion
   --------------------------------------------------------------*/
   function faqAccordion() {
     $document.on("click", ".faq-item__header", function () {
@@ -692,7 +729,7 @@
   }
 
   /*--------------------------------------------------------------
-  13b. FAQ Construction Accordion
+  10a. FAQ Construction Accordion
   --------------------------------------------------------------*/
   function faqConstructionAccordion() {
     $document.on("click", ".faq-construction__trigger-icon", function () {
@@ -711,7 +748,7 @@
   }
 
   /*--------------------------------------------------------------
-  14. Service Construction Tab Switcher & Pinned Scroll
+  11. Service Construction Tab Switcher & Pinned Scroll
   --------------------------------------------------------------*/
   function serviceConstructionTabs() {
     var $section = $(".service-construction");
@@ -1212,7 +1249,7 @@
   }
 
   /*--------------------------------------------------------------
-  15. Choose Us Construction Features & Image Slider
+  12. Choose Us Construction Features & Image Slider
   --------------------------------------------------------------*/
   function chooseUsConstructionTabs() {
     var $section = $(".choose-us-construction");
@@ -1291,7 +1328,7 @@
   }
 
   /*--------------------------------------------------------------
-  16. Portfolio Parallax
+  13. Portfolio Parallax
   --------------------------------------------------------------*/
   function portfolioParallax() {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
@@ -1324,7 +1361,7 @@
   }
 
   /*--------------------------------------------------------------
-  16a. Portfolio Architecture Expand On Scroll
+  13a. Portfolio Architecture Expand On Scroll
   --------------------------------------------------------------*/
   function portfolioArchitectureExpandOnScroll() {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
@@ -1385,7 +1422,7 @@
   }
 
   /*--------------------------------------------------------------
-  16b. Portfolio Construction Parallax
+  13b. Portfolio Construction Parallax
   --------------------------------------------------------------*/
   function portfolioConstructionParallax() {
     var items = [].slice.call(document.querySelectorAll(".portfolio-construction__item"));
@@ -1440,7 +1477,7 @@
   }
 
   /*--------------------------------------------------------------
-  17. Our Approach Parallax
+  14. Our Approach Parallax
   --------------------------------------------------------------*/
   function ourApproachParallax() {
     var $section = $(".our-approach");
@@ -1466,7 +1503,7 @@
   }
 
   /*--------------------------------------------------------------
-  17b. Hero Architecture Curtain / Stacking Effect
+  14b. Hero Architecture Curtain / Stacking Effect
   --------------------------------------------------------------*/
   function heroArchitectureCurtain() {
     var $hero = $(".hero-architecture");
@@ -1522,7 +1559,7 @@
   }
 
   /*--------------------------------------------------------------
-  17c. Hero Construction Parallax
+  14c. Hero Construction Parallax
   --------------------------------------------------------------*/
   function heroConstructionParallax() {
     var $hero = $(".hero-construction");
@@ -1554,7 +1591,7 @@
   }
 
   /*--------------------------------------------------------------
-  18. Choose Us Parallax
+  15. Choose Us Parallax
   --------------------------------------------------------------*/
   function chooseUsParallax() {
     var $section = $(".choose-us");
@@ -1606,7 +1643,7 @@
   }
 
   /*--------------------------------------------------------------
-  18. Video Section Overlay Parallax
+  16. Video Section Overlay Parallax
   --------------------------------------------------------------*/
   function videoSectionParallax() {
     var section = document.querySelector(".video-section");
@@ -1642,7 +1679,7 @@
   }
 
   /*--------------------------------------------------------------
-  19. Blog Parallax
+  17. Blog Parallax
   --------------------------------------------------------------*/
   function blogParallax() {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
@@ -1666,24 +1703,45 @@
     }
 
     scrubParallax(
-      ".blog__featured-img, .blog__card-img, .blog-architecture__img",
-      ".blog__featured-card, .blog__card-img-wrap, .blog-architecture__img-wrap",
+      ".blog__featured-img, .blog__card-img",
+      ".blog__featured-card, .blog__card-img-wrap",
       { yPercent: -10 },
       { yPercent: 10 },
       "bottom top"
     );
 
     scrubParallax(
-      ".blog-architecture__content",
-      ".blog-architecture__card",
-      { y: 100 },
-      { y: 0 },
-      "center 40%"
+      ".blog-architecture__img",
+      ".blog-architecture__img-wrap",
+      { yPercent: -22 },
+      { yPercent: 22 },
+      "bottom top"
     );
+
+    ScrollTrigger.matchMedia({
+      "(min-width: 769px)": function () {
+        scrubParallax(
+          ".blog-architecture__content",
+          ".blog-architecture__card",
+          { y: 100 },
+          { y: 0 },
+          "center 40%"
+        );
+      },
+      "(max-width: 768px)": function () {
+        scrubParallax(
+          ".blog-architecture__content",
+          ".blog-architecture__card",
+          { y: 35 },
+          { y: 0 },
+          "center 40%"
+        );
+      },
+    });
   }
 
   /*--------------------------------------------------------------
-  15. Testimonial Slider
+  18. Testimonial Slider
   --------------------------------------------------------------*/
   function testimonialSlider() {
     if (!$.exists(".testimonial__slider")) return;
@@ -1799,7 +1857,7 @@
   }
 
   /*--------------------------------------------------------------
-  16. How We Work Pinned Horizontal Scroll
+  19. How We Work Pinned Horizontal Scroll
   --------------------------------------------------------------*/
   function howWeWorkHorizontalScroll() {
     var $section = $(".how-we-work");
@@ -1853,7 +1911,7 @@
   }
 
   /*--------------------------------------------------------------
-  17. Vision To Structure — Cursor-follow & Mobile Tap Animation
+  20. Vision To Structure — Cursor-follow & Mobile Tap Animation
   --------------------------------------------------------------*/
   function visionToStructureHover() {
     if (typeof gsap === "undefined") return;

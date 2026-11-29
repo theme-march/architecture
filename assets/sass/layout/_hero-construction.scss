@@ -220,6 +220,18 @@
       &:nth-child(3) {
         transition-delay: 1s;
       }
+      &:nth-child(4) {
+        transition-delay: 1.2s;
+      }
+      &:nth-child(5) {
+        transition-delay: 1.4s;
+      }
+      &:nth-child(6) {
+        transition-delay: 1.6s;
+      }
+      &:nth-child(7) {
+        transition-delay: 1.8s;
+      }
 
       @include respond(lg) {
         margin-left: auto;
