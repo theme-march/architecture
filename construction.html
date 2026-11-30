@@ -20,7 +20,7 @@
 
   <body>
     <!-- Start Preloader -->
-    <div id="preloader" class="ak-preloader" aria-label="Loading">
+    <div id="preloader" class="ak-preloader" role="status" aria-label="Loading">
       <div class="ak-preloader__inner">
         <div class="ak-preloader__circle">
           <span class="ak-preloader__spinner"></span>
@@ -36,367 +36,420 @@
       </div>
     </div>
     <!-- End Preloader -->
-    <div class="page-reveal-wrap">
-      <div class="page-reveal-wrap">
-        <!-- Start Topbar -->
-        <div class="construction-topbar" id="constructionTopbar">
-          <div class="construction-topbar__inner">
-            <div class="construction-topbar__left">
-              <span class="construction-topbar__item">
-                <i
-                  class="fa-solid fa-location-dot construction-topbar__icon"
-                ></i>
-                <span>4517 Washington Ave Kentucky</span>
-              </span>
-              <span class="construction-topbar__divider">|</span>
-              <span class="construction-topbar__item">
-                <i class="fa-solid fa-envelope construction-topbar__icon"></i>
-                <a href="mailto:Info@Example.Com">Info@Example.Com</a>
-              </span>
-            </div>
-            <div class="construction-topbar__right">
-              <a
-                href="#"
-                class="construction-topbar__social-link"
-                aria-label="Facebook"
-              >
-                <i class="fa-brands fa-facebook-f"></i>
-              </a>
-              <a
-                href="#"
-                class="construction-topbar__social-link"
-                aria-label="Twitter"
-              >
-                <i class="fa-brands fa-twitter"></i>
-              </a>
-              <a
-                href="#"
-                class="construction-topbar__social-link"
-                aria-label="Instagram"
-              >
-                <i class="fa-brands fa-instagram"></i>
-              </a>
-              <a
-                href="#"
-                class="construction-topbar__social-link"
-                aria-label="Behance"
-              >
-                <i class="fa-brands fa-behance"></i>
-              </a>
-            </div>
+    <main class="page-reveal-wrap">
+      <!-- Start Topbar -->
+      <div class="construction-topbar" id="constructionTopbar">
+        <div class="construction-topbar__inner">
+          <div class="construction-topbar__left">
+            <span class="construction-topbar__item">
+              <i
+                class="fa-solid fa-location-dot construction-topbar__icon"
+                aria-hidden="true"
+              ></i>
+              <span>4517 Washington Ave Kentucky</span>
+            </span>
+            <span class="construction-topbar__divider" aria-hidden="true">|</span>
+            <span class="construction-topbar__item">
+              <i class="fa-solid fa-envelope construction-topbar__icon" aria-hidden="true"></i>
+              <a href="mailto:info@example.com">Info@Example.Com</a>
+            </span>
+          </div>
+          <div class="construction-topbar__right">
+            <a
+              href="#"
+              class="construction-topbar__social-link"
+              aria-label="Facebook"
+            >
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a
+              href="#"
+              class="construction-topbar__social-link"
+              aria-label="Twitter"
+            >
+              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+            </a>
+            <a
+              href="#"
+              class="construction-topbar__social-link"
+              aria-label="Instagram"
+            >
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a
+              href="#"
+              class="construction-topbar__social-link"
+              aria-label="Behance"
+            >
+              <i class="fa-brands fa-behance" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
-        <!-- End Topbar -->
+      </div>
+      <!-- End Topbar -->
 
-        <!-- Start Header -->
-        <header
-          class="header-construction header-construction--below-topbar"
-          id="constructionHeader"
-        >
-          <div class="header-construction__inner">
-            <div class="header-construction__logo">
-              <a href="index.html">
-                <img
-                  src="assets/img/logo.svg"
-                  alt="Akest"
-                  class="header-construction__logo-img"
-                />
-              </a>
-            </div>
-
-            <div class="tm-main-header-center">
-              <div class="tm-nav tm-medium">
-                <ul class="tm-nav_list">
-                  <li class="menu-item-has-children">
-                    <a href="index.html">
-                      <span class="roll-text" aria-label="Home +">
-                        <span class="roll-char" style="--char-i: 0;"><span class="char-top">H</span><span class="char-bottom">H</span></span>
-                        <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span class="char-bottom">o</span></span>
-                        <span class="roll-char" style="--char-i: 2;"><span class="char-top">m</span><span class="char-bottom">m</span></span>
-                        <span class="roll-char" style="--char-i: 3;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
-                        <span class="roll-char roll-char--space" style="--char-i: 4;">&nbsp;</span>
-                        <span class="roll-char roll-char--plus" style="--char-i: 5;"><span class="char-top">+</span><span class="char-bottom">+</span></span>
-                      </span>
-                    </a>
-                    <ul>
-                      <li>
-                        <a href="index.html">Interior Design</a>
-                      </li>
-                      <li>
-                        <a href="architecture.html">Architecture</a>
-                      </li>
-                      <li>
-                        <a href="construction.html">Construction</a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li>
-                    <a href="about-us.html">
-                      <span class="roll-text" aria-label="About">
-                        <span class="roll-char" style="--char-i: 0;"><span class="char-top">A</span><span class="char-bottom">A</span></span>
-                        <span class="roll-char" style="--char-i: 1;"><span class="char-top">b</span><span class="char-bottom">b</span></span>
-                        <span class="roll-char" style="--char-i: 2;"><span class="char-top">o</span><span class="char-bottom">o</span></span>
-                        <span class="roll-char" style="--char-i: 3;"><span class="char-top">u</span><span class="char-bottom">u</span></span>
-                        <span class="roll-char" style="--char-i: 4;"><span class="char-top">t</span><span class="char-bottom">t</span></span>
-                      </span>
-                    </a>
-                  </li>
-                  <li class="menu-item-has-children">
-                    <a href="service.html">
-                      <span class="roll-text" aria-label="Services +">
-                        <span class="roll-char" style="--char-i: 0;"><span class="char-top">S</span><span class="char-bottom">S</span></span>
-                        <span class="roll-char" style="--char-i: 1;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
-                        <span class="roll-char" style="--char-i: 2;"><span class="char-top">r</span><span class="char-bottom">r</span></span>
-                        <span class="roll-char" style="--char-i: 3;"><span class="char-top">v</span><span class="char-bottom">v</span></span>
-                        <span class="roll-char" style="--char-i: 4;"><span class="char-top">i</span><span class="char-bottom">i</span></span>
-                        <span class="roll-char" style="--char-i: 5;"><span class="char-top">c</span><span class="char-bottom">c</span></span>
-                        <span class="roll-char" style="--char-i: 6;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
-                        <span class="roll-char" style="--char-i: 7;"><span class="char-top">s</span><span class="char-bottom">s</span></span>
-                        <span class="roll-char roll-char--space" style="--char-i: 8;">&nbsp;</span>
-                        <span class="roll-char roll-char--plus" style="--char-i: 9;"><span class="char-top">+</span><span class="char-bottom">+</span></span>
-                      </span>
-                    </a>
-                    <ul>
-                      <li>
-                        <a href="service.html">Services</a>
-                      </li>
-                      <li>
-                        <a href="service-details.html">Services Details</a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="menu-item-has-children">
-                    <a href="project.html">
-                      <span class="roll-text" aria-label="Pages +">
-                        <span class="roll-char" style="--char-i: 0;"><span class="char-top">P</span><span class="char-bottom">P</span></span>
-                        <span class="roll-char" style="--char-i: 1;"><span class="char-top">a</span><span class="char-bottom">a</span></span>
-                        <span class="roll-char" style="--char-i: 2;"><span class="char-top">g</span><span class="char-bottom">g</span></span>
-                        <span class="roll-char" style="--char-i: 3;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
-                        <span class="roll-char" style="--char-i: 4;"><span class="char-top">s</span><span class="char-bottom">s</span></span>
-                        <span class="roll-char roll-char--space" style="--char-i: 5;">&nbsp;</span>
-                        <span class="roll-char roll-char--plus" style="--char-i: 6;"><span class="char-top">+</span><span class="char-bottom">+</span></span>
-                      </span>
-                    </a>
-                    <ul>
-                      <li>
-                        <a href="project.html">Projects</a>
-                      </li>
-                      <li>
-                        <a href="project-details.html">Project Details</a>
-                      </li>
-                      <li>
-                        <a href="team.html">Our Team</a>
-                      </li>
-                      <li>
-                        <a href="team-details.html">Team Details</a>
-                      </li>
-                      <li>
-                        <a href="pricing.html">Pricing</a>
-                      </li>
-                      <li>
-                        <a href="faq.html">FAQ</a>
-                      </li>
-                      <li>
-                        <a href="blog.html">Blog</a>
-                      </li>
-                      <li>
-                        <a href="blog-standard.html">Blog Standard</a>
-                      </li>
-                      <li>
-                        <a href="blog-details.html">Blog Details</a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li>
-                    <a href="contact.html">
-                      <span class="roll-text" aria-label="Contact">
-                        <span class="roll-char" style="--char-i: 0;"><span class="char-top">C</span><span class="char-bottom">C</span></span>
-                        <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span class="char-bottom">o</span></span>
-                        <span class="roll-char" style="--char-i: 2;"><span class="char-top">n</span><span class="char-bottom">n</span></span>
-                        <span class="roll-char" style="--char-i: 3;"><span class="char-top">t</span><span class="char-bottom">t</span></span>
-                        <span class="roll-char" style="--char-i: 4;"><span class="char-top">a</span><span class="char-bottom">a</span></span>
-                        <span class="roll-char" style="--char-i: 5;"><span class="char-top">c</span><span class="char-bottom">c</span></span>
-                        <span class="roll-char" style="--char-i: 6;"><span class="char-top">t</span><span class="char-bottom">t</span></span>
-                      </span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="header-construction__actions">
-              <button class="primary-btn">
-                <span class="text">Get a quite</span>
-                <span class="icon-wrapper">
-                  <svg
-                    width="15"
-                    height="13"
-                    viewBox="0 0 15 13"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
-                      fill="#DF5A21"
-                    />
-                  </svg>
-                </span>
-              </button>
-              <button
-                class="header-construction__toggle"
-                id="constructionNavToggle"
-                aria-label="Toggle navigation"
-              >
-                <i class="fa-solid fa-bars"></i>
-              </button>
-            </div>
+      <!-- Start Header -->
+      <header
+        class="header-construction header-construction--below-topbar"
+        id="constructionHeader"
+      >
+        <div class="header-construction__inner">
+          <div class="header-construction__logo">
+            <a href="index.html">
+              <img
+                src="assets/img/logo.svg"
+                alt="Akest"
+                class="header-construction__logo-img"
+              />
+            </a>
           </div>
-        </header>
-        <!-- End Header -->
 
-        <!-- Start Nav Sidebar -->
-        <div class="nav-sidebar" id="navSidebar">
-          <div class="nav-sidebar__overlay"></div>
-          <div class="nav-sidebar__panel">
-            <div class="nav-sidebar__header">
-              <a href="index.html" class="nav-sidebar__logo">
-                <img
-                  src="assets/img/logo.svg"
-                  alt="Akest"
-                  class="nav-sidebar__logo-img"
-                />
-              </a>
-              <button
-                class="nav-sidebar__close"
-                id="navSidebarClose"
-                aria-label="Close navigation menu"
-              >
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <nav class="nav-sidebar__nav">
-              <ul class="nav-sidebar__list">
-                <li class="nav-sidebar__item nav-sidebar__item--has-children">
-                  <div class="nav-sidebar__item-row">
-                    <a class="nav-sidebar__link" href="index.html">Home</a>
-                    <button
-                      class="nav-sidebar__arrow"
-                      aria-label="Toggle submenu"
-                    >
-                      <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                  </div>
-                  <ul class="nav-sidebar__sub">
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="index.html"
-                        >Interior Design</a
-                      >
+          <div class="tm-main-header-center">
+            <nav class="tm-nav tm-medium" aria-label="Primary navigation">
+              <ul class="tm-nav_list">
+                <li class="menu-item-has-children">
+                  <a href="index.html" aria-label="Home">
+                    <span class="roll-text" aria-hidden="true">
+                      <span class="roll-char" style="--char-i: 0;"><span class="char-top">H</span><span class="char-bottom">H</span></span>
+                      <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span class="char-bottom">o</span></span>
+                      <span class="roll-char" style="--char-i: 2;"><span class="char-top">m</span><span class="char-bottom">m</span></span>
+                      <span class="roll-char" style="--char-i: 3;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
+                      <span class="roll-char roll-char--space" style="--char-i: 4;">&nbsp;</span>
+                      <span class="roll-char roll-char--plus" style="--char-i: 5;"><span class="char-top">+</span><span class="char-bottom">+</span></span>
+                    </span>
+                  </a>
+                  <ul>
+                    <li>
+                      <a href="index.html">Interior Design</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="architecture.html"
-                        >Architecture</a
-                      >
+                    <li>
+                      <a href="architecture.html">Architecture</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="construction.html"
-                        >Construction</a
-                      >
+                    <li>
+                      <a href="construction.html">Construction</a>
                     </li>
                   </ul>
                 </li>
-                <li class="nav-sidebar__item">
-                  <a class="nav-sidebar__link" href="about-us.html">About</a>
+                <li>
+                  <a href="about-us.html" aria-label="About">
+                    <span class="roll-text" aria-hidden="true">
+                      <span class="roll-char" style="--char-i: 0;"><span class="char-top">A</span><span class="char-bottom">A</span></span>
+                      <span class="roll-char" style="--char-i: 1;"><span class="char-top">b</span><span class="char-bottom">b</span></span>
+                      <span class="roll-char" style="--char-i: 2;"><span class="char-top">o</span><span class="char-bottom">o</span></span>
+                      <span class="roll-char" style="--char-i: 3;"><span class="char-top">u</span><span class="char-bottom">u</span></span>
+                      <span class="roll-char" style="--char-i: 4;"><span class="char-top">t</span><span class="char-bottom">t</span></span>
+                    </span>
+                  </a>
                 </li>
-                <li class="nav-sidebar__item nav-sidebar__item--has-children">
-                  <div class="nav-sidebar__item-row">
-                    <a class="nav-sidebar__link" href="service.html"
-                      >Services</a
-                    >
-                    <button
-                      class="nav-sidebar__arrow"
-                      aria-label="Toggle submenu"
-                    >
-                      <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                  </div>
-                  <ul class="nav-sidebar__sub">
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="service.html"
-                        >Services</a
-                      >
+                <li class="menu-item-has-children">
+                  <a href="service.html" aria-label="Services">
+                    <span class="roll-text" aria-hidden="true">
+                      <span class="roll-char" style="--char-i: 0;"><span class="char-top">S</span><span class="char-bottom">S</span></span>
+                      <span class="roll-char" style="--char-i: 1;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
+                      <span class="roll-char" style="--char-i: 2;"><span class="char-top">r</span><span class="char-bottom">r</span></span>
+                      <span class="roll-char" style="--char-i: 3;"><span class="char-top">v</span><span class="char-bottom">v</span></span>
+                      <span class="roll-char" style="--char-i: 4;"><span class="char-top">i</span><span class="char-bottom">i</span></span>
+                      <span class="roll-char" style="--char-i: 5;"><span class="char-top">c</span><span class="char-bottom">c</span></span>
+                      <span class="roll-char" style="--char-i: 6;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
+                      <span class="roll-char" style="--char-i: 7;"><span class="char-top">s</span><span class="char-bottom">s</span></span>
+                      <span class="roll-char roll-char--space" style="--char-i: 8;">&nbsp;</span>
+                      <span class="roll-char roll-char--plus" style="--char-i: 9;"><span class="char-top">+</span><span class="char-bottom">+</span></span>
+                    </span>
+                  </a>
+                  <ul>
+                    <li>
+                      <a href="service.html">Services</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a
-                        class="nav-sidebar__sub-link"
-                        href="service-details.html"
-                        >Service Details</a
-                      >
+                    <li>
+                      <a href="service-details.html">Services Details</a>
                     </li>
                   </ul>
                 </li>
-                <li class="nav-sidebar__item nav-sidebar__item--has-children">
-                  <div class="nav-sidebar__item-row">
-                    <a class="nav-sidebar__link" href="project.html">Pages</a>
-                    <button
-                      class="nav-sidebar__arrow"
-                      aria-label="Toggle submenu"
-                    >
-                      <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                  </div>
-                  <ul class="nav-sidebar__sub">
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="project.html"
-                        >Projects</a
-                      >
+                <li class="menu-item-has-children">
+                  <a href="project.html" aria-label="Pages">
+                    <span class="roll-text" aria-hidden="true">
+                      <span class="roll-char" style="--char-i: 0;"><span class="char-top">P</span><span class="char-bottom">P</span></span>
+                      <span class="roll-char" style="--char-i: 1;"><span class="char-top">a</span><span class="char-bottom">a</span></span>
+                      <span class="roll-char" style="--char-i: 2;"><span class="char-top">g</span><span class="char-bottom">g</span></span>
+                      <span class="roll-char" style="--char-i: 3;"><span class="char-top">e</span><span class="char-bottom">e</span></span>
+                      <span class="roll-char" style="--char-i: 4;"><span class="char-top">s</span><span class="char-bottom">s</span></span>
+                      <span class="roll-char roll-char--space" style="--char-i: 5;">&nbsp;</span>
+                      <span class="roll-char roll-char--plus" style="--char-i: 6;"><span class="char-top">+</span><span class="char-bottom">+</span></span>
+                    </span>
+                  </a>
+                  <ul>
+                    <li>
+                      <a href="project.html">Projects</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a
-                        class="nav-sidebar__sub-link"
-                        href="project-details.html"
-                        >Project Details</a
-                      >
+                    <li>
+                      <a href="project-details.html">Project Details</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="team.html"
-                        >Our Team</a
-                      >
+                    <li>
+                      <a href="team.html">Our Team</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="team-details.html"
-                        >Team Details</a
-                      >
+                    <li>
+                      <a href="team-details.html">Team Details</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="pricing.html"
-                        >Pricing</a
-                      >
+                    <li>
+                      <a href="pricing.html">Pricing</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="faq.html">FAQ</a>
+                    <li>
+                      <a href="faq.html">FAQ</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="blog.html">Blog</a>
+                    <li>
+                      <a href="blog.html">Blog</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="blog-standard.html"
-                        >Blog Standard</a
-                      >
+                    <li>
+                      <a href="blog-standard.html">Blog Standard</a>
                     </li>
-                    <li class="nav-sidebar__sub-item">
-                      <a class="nav-sidebar__sub-link" href="blog-details.html"
-                        >Blog Details</a
-                      >
+                    <li>
+                      <a href="blog-details.html">Blog Details</a>
                     </li>
                   </ul>
                 </li>
-                <li class="nav-sidebar__item">
-                  <a class="nav-sidebar__link" href="contact.html">Contact</a>
+                <li>
+                  <a href="contact.html" aria-label="Contact">
+                    <span class="roll-text" aria-hidden="true">
+                      <span class="roll-char" style="--char-i: 0;"><span class="char-top">C</span><span class="char-bottom">C</span></span>
+                      <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span class="char-bottom">o</span></span>
+                      <span class="roll-char" style="--char-i: 2;"><span class="char-top">n</span><span class="char-bottom">n</span></span>
+                      <span class="roll-char" style="--char-i: 3;"><span class="char-top">t</span><span class="char-bottom">t</span></span>
+                      <span class="roll-char" style="--char-i: 4;"><span class="char-top">a</span><span class="char-bottom">a</span></span>
+                      <span class="roll-char" style="--char-i: 5;"><span class="char-top">c</span><span class="char-bottom">c</span></span>
+                      <span class="roll-char" style="--char-i: 6;"><span class="char-top">t</span><span class="char-bottom">t</span></span>
+                    </span>
+                  </a>
                 </li>
               </ul>
             </nav>
-            <div class="nav-sidebar__footer">
-              <a href="contact.html" class="primary-btn">
+          </div>
+
+          <div class="header-construction__actions">
+            <a href="contact.html" class="primary-btn">
+              <span class="text">Get A Quote</span>
+              <span class="icon-wrapper">
+                <svg
+                  width="15"
+                  height="13"
+                  viewBox="0 0 15 13"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
+                    fill="#DF5A21"
+                  />
+                </svg>
+              </span>
+            </a>
+            <button
+              type="button"
+              class="header-construction__toggle"
+              id="constructionNavToggle"
+              aria-label="Toggle navigation"
+            >
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- End Header -->
+
+      <!-- Start Nav Sidebar -->
+      <div class="nav-sidebar" id="navSidebar">
+        <div class="nav-sidebar__overlay"></div>
+        <div class="nav-sidebar__panel">
+          <div class="nav-sidebar__header">
+            <a href="index.html" class="nav-sidebar__logo">
+              <img
+                src="assets/img/logo.svg"
+                alt="Akest"
+                class="nav-sidebar__logo-img"
+              />
+            </a>
+            <button
+              type="button"
+              class="nav-sidebar__close"
+              id="navSidebarClose"
+              aria-label="Close navigation menu"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <nav class="nav-sidebar__nav" aria-label="Mobile navigation">
+            <ul class="nav-sidebar__list">
+              <li class="nav-sidebar__item nav-sidebar__item--has-children">
+                <div class="nav-sidebar__item-row">
+                  <a class="nav-sidebar__link" href="index.html">Home</a>
+                  <button
+                    type="button"
+                    class="nav-sidebar__arrow"
+                    aria-label="Toggle submenu"
+                  >
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <ul class="nav-sidebar__sub">
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="index.html"
+                      >Interior Design</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="architecture.html"
+                      >Architecture</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="construction.html"
+                      >Construction</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-sidebar__item">
+                <a class="nav-sidebar__link" href="about-us.html">About</a>
+              </li>
+              <li class="nav-sidebar__item nav-sidebar__item--has-children">
+                <div class="nav-sidebar__item-row">
+                  <a class="nav-sidebar__link" href="service.html"
+                    >Services</a
+                  >
+                  <button
+                    type="button"
+                    class="nav-sidebar__arrow"
+                    aria-label="Toggle submenu"
+                  >
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <ul class="nav-sidebar__sub">
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="service.html"
+                      >Services</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a
+                      class="nav-sidebar__sub-link"
+                      href="service-details.html"
+                      >Service Details</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-sidebar__item nav-sidebar__item--has-children">
+                <div class="nav-sidebar__item-row">
+                  <a class="nav-sidebar__link" href="project.html">Pages</a>
+                  <button
+                    type="button"
+                    class="nav-sidebar__arrow"
+                    aria-label="Toggle submenu"
+                  >
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <ul class="nav-sidebar__sub">
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="project.html"
+                      >Projects</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a
+                      class="nav-sidebar__sub-link"
+                      href="project-details.html"
+                      >Project Details</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="team.html"
+                      >Our Team</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="team-details.html"
+                      >Team Details</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="pricing.html"
+                      >Pricing</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="faq.html">FAQ</a>
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="blog.html">Blog</a>
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="blog-standard.html"
+                      >Blog Standard</a
+                    >
+                  </li>
+                  <li class="nav-sidebar__sub-item">
+                    <a class="nav-sidebar__sub-link" href="blog-details.html"
+                      >Blog Details</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-sidebar__item">
+                <a class="nav-sidebar__link" href="contact.html">Contact</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="nav-sidebar__footer">
+            <a href="contact.html" class="primary-btn">
+              <span class="text">Get A Quote</span>
+              <span class="icon-wrapper">
+                <svg
+                  width="15"
+                  height="13"
+                  viewBox="0 0 15 13"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
+                    fill="#DF5A21"
+                  />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- End Nav Sidebar -->
+
+      <!-- Start Hero Construction -->
+      <section class="hero-construction hero-construction--animated">
+        <img
+          class="hero-construction__bg"
+          src="assets/img/bg/construction-hero-bg.png"
+          alt="Construction Hero Background"
+        />
+        <div class="container">
+          <div class="hero-construction__row">
+            <div class="hero-construction__content">
+              <span class="hero-construction__badge"
+                >Awards Winning Company</span
+              >
+              <h1
+                class="hero-construction__title section-heading__title--white"
+              >
+                Turning Vision Into Reality Through
+                <span class="hero-construction__title-highlight"
+                  >Quality Construction</span
+                >
+              </h1>
+              <p class="hero-construction__desc">
+                We provide end-to-end construction and architectural solutions, delivering innovative design, expert craftsmanship, and seamless execution from concept to successful completion.
+              </p>
+              <a href="contact.html" class="primary-btn hero-construction__btn">
                 <span class="text">Get A Quote</span>
                 <span class="icon-wrapper">
                   <svg
@@ -405,6 +458,7 @@
                     viewBox="0 0 15 13"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
                   >
                     <path
                       d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
@@ -415,325 +469,281 @@
               </a>
             </div>
           </div>
+          <div class="hero-construction__visual">
+            <img
+              class="hero-construction__person-bg"
+              src="assets/img/hero/person-bg.png"
+              alt="Arch Design Background"
+            />
+            <img
+              class="hero-construction__person"
+              src="assets/img/hero/person.png"
+              alt="Construction Engineer"
+            />
+          </div>
         </div>
-        <!-- End Nav Sidebar -->
+      </section>
+      <!-- End Hero Construction -->
 
-        <!-- Start Hero Construction -->
-        <section class="hero-construction hero-construction--animated">
-          <img
-            class="hero-construction__bg"
-            src="assets/img/bg/construction-hero-bg.png"
-            alt="Construction Hero Background"
-          />
-          <div class="container">
-            <div class="hero-construction__row">
-              <div class="hero-construction__content">
-                <span class="hero-construction__badge"
-                  >Awards Winning Company</span
-                >
-                <h1
-                  class="hero-construction__title section-heading__title--white"
-                >
-                  Turning Vision Into Reality Through
-                  <span class="hero-construction__title-highlight"
-                    >Quality Construction</span
+      <!-- Start About Construction -->
+      <section class="about-construction">
+        <div class="ak-height-120 ak-height-lg-60"></div>
+        <div class="container">
+          <div class="about-construction__inner">
+            <div class="about-construction__info-row">
+              <div class="about-construction__left">
+                <div class="section-heading__subtitle section-heading__subtitle--animated">
+                  <span class="section-heading__subtitle-line"></span>
+                  <span class="section-heading__subtitle-text"
+                    >About Our Company</span
                   >
-                </h1>
-                <p class="hero-construction__desc">
-                  We provide end-to-end construction and architectural solutions, delivering innovative designs craftsmanship, and seamless from concept to successful completion.
-                </p>
-                <button class="primary-btn hero-construction__btn">
-                  <span class="text">Get a quite</span>
-                  <span class="icon-wrapper">
-                    <svg
-                      width="15"
-                      height="13"
-                      viewBox="0 0 15 13"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
-                        fill="#DF5A21"
-                      />
-                    </svg>
-                  </span>
-                </button>
-              </div>
-            </div>
-            <div class="hero-construction__visual">
-              <img
-                class="hero-construction__person-bg"
-                src="assets/img/hero/person-bg.png"
-                alt="Arch Design Background"
-              />
-              <img
-                class="hero-construction__person"
-                src="assets/img/hero/person.png"
-                alt="Construction Engineer"
-              />
-            </div>
-          </div>
-        </section>
-        <!-- End Hero Construction -->
-
-        <!-- Start About Construction -->
-        <section class="about-construction">
-          <div class="ak-height-120 ak-height-lg-60"></div>
-          <div class="container">
-            <div class="about-construction__inner">
-              <div class="about-construction__info-row">
-                <div class="about-construction__left">
-                  <div class="section-heading__subtitle section-heading__subtitle--animated">
-                    <span class="section-heading__subtitle-line"></span>
-                    <span class="section-heading__subtitle-text"
-                      >About Our Company</span
-                    >
-                  </div>
-                  <div class="about-construction__avatars-wrap">
-                    <div class="about-construction__avatars">
-                      <img
-                        class="about-construction__avatar"
-                        src="assets/img/avatars/about-avatar-1.png"
-                        alt="Team member 1"
-                      />
-                      <img
-                        class="about-construction__avatar"
-                        src="assets/img/avatars/about-avatar-2.png"
-                        alt="Team member 2"
-                      />
-                      <img
-                        class="about-construction__avatar"
-                        src="assets/img/avatars/about-avatar-3.png"
-                        alt="Team member 3"
-                      />
-                      <img
-                        class="about-construction__avatar"
-                        src="assets/img/avatars/about-avatar-4.png"
-                        alt="Team member 4"
-                      />
-                      <img
-                        class="about-construction__avatar"
-                        src="assets/img/avatars/about-avatar-5.png"
-                        alt="Team member 5"
-                      />
-                      <span class="about-construction__avatar-count">10+</span>
-                    </div>
-                    <p class="about-construction__team-label">
-                      Team Of passionate professionals
-                    </p>
-                  </div>
                 </div>
-
-                <div class="about-construction__right">
-                  <h2 class="about-construction__title">
-                    <span>We</span> <span>Deliver</span> <span>Reliable</span> <span>Construction</span> <span>Solutions</span> <span>For</span> <span>Residential,</span>
-                    <span>Commercial</span> <span>&amp;</span> <span>Industrial</span> <span>Projects,</span> <span>Helping</span> <span>Clients</span> <span>Build</span>
-                    <span class="about-construction__title-badge">
-                      <img
-                        class="about-construction__title-badge-img"
-                        src="assets/img/about-construction/about-construction-1.png"
-                        alt="Construction Work"
-                      />
-                    </span>
-                    <span>Strong,</span> <span>Safe,</span> <span>And</span> <span>Sustainable</span> <span>Structures</span>
-                  </h2>
-                  <p class="about-construction__desc">
-                    <span class="about-construction__line">We provide comprehensive construction services, from planning and design</span>
-                    <span class="about-construction__line">to project execution and completion. Our experienced team ensures quality</span>
-                    <span class="about-construction__line">workmanship, timely delivery solutions for every project.</span>
+                <div class="about-construction__avatars-wrap">
+                  <div class="about-construction__avatars">
+                    <img
+                      class="about-construction__avatar"
+                      src="assets/img/avatars/about-avatar-1.png"
+                      alt="Team member 1"
+                    />
+                    <img
+                      class="about-construction__avatar"
+                      src="assets/img/avatars/about-avatar-2.png"
+                      alt="Team member 2"
+                    />
+                    <img
+                      class="about-construction__avatar"
+                      src="assets/img/avatars/about-avatar-3.png"
+                      alt="Team member 3"
+                    />
+                    <img
+                      class="about-construction__avatar"
+                      src="assets/img/avatars/about-avatar-4.png"
+                      alt="Team member 4"
+                    />
+                    <img
+                      class="about-construction__avatar"
+                      src="assets/img/avatars/about-avatar-5.png"
+                      alt="Team member 5"
+                    />
+                    <span class="about-construction__avatar-count">10+</span>
+                  </div>
+                  <p class="about-construction__team-label">
+                    Team of Passionate Professionals
                   </p>
-                  <div class="about-construction__action-row">
-                    <button class="primary-btn">
-                      <span class="text">About More</span>
-                      <span class="icon-wrapper">
-                        <svg
-                          width="15"
-                          height="13"
-                          viewBox="0 0 15 13"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
-                            fill="#DF5A21"
-                          />
-                        </svg>
-                      </span>
-                    </button>
-                    <div class="about-construction__ceo-card">
-                      <img
-                        class="about-construction__ceo-img"
-                        src="assets/img/avatars/about-avatar-1.png"
-                        alt="Roberto Ramon"
-                      />
-                      <div class="about-construction__ceo-content">
-                        <span class="about-construction__ceo-name"
-                          >Roberto Ramon</span
-                        >
-                        <span class="about-construction__ceo-role"
-                          >Founder of CEO</span
-                        >
-                      </div>
+                </div>
+              </div>
+
+              <div class="about-construction__right">
+                <h2 class="about-construction__title">
+                  <span>We</span> <span>Deliver</span> <span>Reliable</span> <span>Construction</span> <span>Solutions</span> <span>For</span> <span>Residential,</span>
+                  <span>Commercial</span> <span>&amp;</span> <span>Industrial</span> <span>Projects,</span> <span>Helping</span> <span>Clients</span> <span>Build</span>
+                  <span class="about-construction__title-badge">
+                    <img
+                      class="about-construction__title-badge-img"
+                      src="assets/img/about-construction/about-construction-1.png"
+                      alt="Construction Work"
+                    />
+                  </span>
+                  <span>Strong,</span> <span>Safe,</span> <span>And</span> <span>Sustainable</span> <span>Structures</span>
+                </h2>
+                <p class="about-construction__desc">
+                  <span class="about-construction__line">We provide comprehensive construction services, from planning and design</span>
+                  <span class="about-construction__line">to project execution and completion. Our experienced team ensures quality</span>
+                  <span class="about-construction__line">workmanship, timely delivery solutions for every project.</span>
+                </p>
+                <div class="about-construction__action-row">
+                  <a href="about-us.html" class="primary-btn">
+                    <span class="text">About More</span>
+                    <span class="icon-wrapper">
+                      <svg
+                        width="15"
+                        height="13"
+                        viewBox="0 0 15 13"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
+                          fill="#DF5A21"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                  <div class="about-construction__ceo-card">
+                    <img
+                      class="about-construction__ceo-img"
+                      src="assets/img/avatars/about-avatar-1.png"
+                      alt="Roberto Ramon"
+                    />
+                    <div class="about-construction__ceo-content">
+                      <span class="about-construction__ceo-name"
+                        >Roberto Ramon</span
+                      >
+                      <span class="about-construction__ceo-role"
+                        >Founder &amp; CEO</span
+                      >
                     </div>
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div class="about-construction__circles-row about-construction__circles-row--animated">
-                <div
-                  class="about-construction__circle about-construction__circle--white"
-                >
-                  <div class="about-construction__circle-inner">
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--front about-construction__circle-face--white"
+            <div class="about-construction__circles-row about-construction__circles-row--animated">
+              <div
+                class="about-construction__circle about-construction__circle--white"
+              >
+                <div class="about-construction__circle-inner">
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--front about-construction__circle-face--white"
+                  >
+                    <span
+                      class="about-construction__circle-number elementor-counter-number"
+                      data-duration="1500"
+                      data-to-value="20"
+                      data-from-value="0"
+                      data-suffix="+"
+                      >20+</span
                     >
-                      <span
-                        class="about-construction__circle-number elementor-counter-number"
-                        data-duration="1500"
-                        data-to-value="20"
-                        data-from-value="0"
-                        data-suffix="+"
-                        >20+</span
-                      >
-                      <span class="about-construction__circle-text"
-                        >Years Of Construction Excellence</span
-                      >
-                      <span class="about-construction__circle-subtext"
-                        >// Since 2005//</span
-                      >
-                    </div>
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--back"
+                    <span class="about-construction__circle-text"
+                      >Years Of Construction Excellence</span
                     >
-                      <img
-                        class="about-construction__circle-img"
-                        src="assets/img/about-construction/about-construction-2.png"
-                        alt="Construction site team"
-                      />
-                    </div>
+                    <span class="about-construction__circle-subtext"
+                      >// Since 2005 //</span
+                    >
+                  </div>
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--back"
+                  >
+                    <img
+                      class="about-construction__circle-img"
+                      src="assets/img/about-construction/about-construction-2.png"
+                      alt="Construction site team"
+                    />
                   </div>
                 </div>
+              </div>
 
-                <div
-                  class="about-construction__circle about-construction__circle--image"
-                >
-                  <div class="about-construction__circle-inner">
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--front"
+              <div
+                class="about-construction__circle about-construction__circle--image"
+              >
+                <div class="about-construction__circle-inner">
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--front"
+                  >
+                    <img
+                      class="about-construction__circle-img"
+                      src="assets/img/about-construction/about-construction-1.png"
+                      alt="Construction site team"
+                    />
+                  </div>
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--back about-construction__circle-face--white"
+                  >
+                    <span
+                      class="about-construction__circle-number elementor-counter-number"
+                      data-duration="1500"
+                      data-to-value="80"
+                      data-from-value="0"
+                      data-suffix="+"
+                      >80+</span
                     >
-                      <img
-                        class="about-construction__circle-img"
-                        src="assets/img/about-construction/about-construction-1.png"
-                        alt="Construction site team"
-                      />
-                    </div>
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--back about-construction__circle-face--white"
+                    <span class="about-construction__circle-text"
+                      >Years Of Architecture Excellence</span
                     >
-                      <span
-                        class="about-construction__circle-number elementor-counter-number"
-                        data-duration="1500"
-                        data-to-value="80"
-                        data-from-value="0"
-                        data-suffix="+"
-                        >80+</span
-                      >
-                      <span class="about-construction__circle-text"
-                        >Years Of Architecture Excellence</span
-                      >
-                    </div>
                   </div>
                 </div>
+              </div>
 
-                <div
-                  class="about-construction__circle about-construction__circle--white"
-                >
-                  <div class="about-construction__circle-inner">
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--front about-construction__circle-face--white"
+              <div
+                class="about-construction__circle about-construction__circle--white"
+              >
+                <div class="about-construction__circle-inner">
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--front about-construction__circle-face--white"
+                  >
+                    <span
+                      class="about-construction__circle-number elementor-counter-number"
+                      data-duration="1500"
+                      data-to-value="120"
+                      data-from-value="0"
+                      data-suffix="+"
+                      >120+</span
                     >
-                      <span
-                        class="about-construction__circle-number elementor-counter-number"
-                        data-duration="1500"
-                        data-to-value="120"
-                        data-from-value="0"
-                        data-suffix="+"
-                        >120+</span
+                    <span class="about-construction__circle-text"
+                      >Trusted By Industrial Clients</span
+                    >
+                    <div class="about-construction__rating-wrap">
+                      <span class="about-construction__rating-score"
+                        >4.9 / 5.0</span
                       >
-                      <span class="about-construction__circle-text"
-                        >Trusted By Industrial Clients</span
-                      >
-                      <div class="about-construction__rating-wrap">
-                        <span class="about-construction__rating-score"
-                          >4.9 / 5.0</span
-                        >
-                        <div class="about-construction__rating-stars">
-                          <i class="fa-solid fa-star"></i>
-                          <i class="fa-solid fa-star"></i>
-                          <i class="fa-solid fa-star"></i>
-                          <i class="fa-solid fa-star"></i>
-                          <i class="fa-solid fa-star"></i>
-                        </div>
+                      <div class="about-construction__rating-stars" aria-hidden="true">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
                       </div>
                     </div>
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--back"
-                    >
-                      <img
-                        class="about-construction__circle-img"
-                        src="assets/img/service/service-construction-2.jpg"
-                        alt="Architectural and construction blueprints with safety helmet"
-                      />
-                    </div>
+                  </div>
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--back"
+                  >
+                    <img
+                      class="about-construction__circle-img"
+                      src="assets/img/service/service-construction-2.jpg"
+                      alt="Architectural and construction blueprints with safety helmet"
+                    />
                   </div>
                 </div>
+              </div>
 
-                <div
-                  class="about-construction__circle about-construction__circle--image"
-                >
-                  <div class="about-construction__circle-inner">
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--front"
+              <div
+                class="about-construction__circle about-construction__circle--image"
+              >
+                <div class="about-construction__circle-inner">
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--front"
+                  >
+                    <img
+                      class="about-construction__circle-img"
+                      src="assets/img/about-construction/about-construction-2.png"
+                      alt="Architectural and construction blueprints with safety helmet"
+                    />
+                  </div>
+                  <div
+                    class="about-construction__circle-face about-construction__circle-face--back about-construction__circle-face--white"
+                  >
+                    <span
+                      class="about-construction__circle-number elementor-counter-number"
+                      data-duration="1500"
+                      data-to-value="100"
+                      data-from-value="0"
+                      data-suffix="+"
+                      >100+</span
                     >
-                      <img
-                        class="about-construction__circle-img"
-                        src="assets/img/about-construction/about-construction-2.png"
-                        alt="Architectural and construction blueprints with safety helmet"
-                      />
-                    </div>
-                    <div
-                      class="about-construction__circle-face about-construction__circle-face--back about-construction__circle-face--white"
+                    <span class="about-construction__circle-text"
+                      >Trusted By Industrial Engineers</span
                     >
-                      <span
-                        class="about-construction__circle-number elementor-counter-number"
-                        data-duration="1500"
-                        data-to-value="100"
-                        data-from-value="0"
-                        data-suffix="+"
-                        >100+</span
+                    <div class="about-construction__rating-wrap">
+                      <span class="about-construction__rating-score"
+                        >4.6 / 5.0</span
                       >
-                      <span class="about-construction__circle-text"
-                        >Trusted By Industrial Engineers</span
-                      >
-                      <div class="about-construction__rating-wrap">
-                        <span class="about-construction__rating-score"
-                          >4.6 / 5.0</span
-                        >
-                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="ak-height-120 ak-height-lg-60"></div>
-        </section>
-        <!-- End About Construction -->
+        </div>
+        <div class="ak-height-120 ak-height-lg-60"></div>
+      </section>
+      <!-- End About Construction -->
 
         <!-- Start Service Construction -->
         <section class="service-construction">
-          <div class="service-construction__watermark-col">
+          <h2 class="visually-hidden">Our Construction Services</h2>
+          <div class="service-construction__watermark-col" aria-hidden="true">
             <span class="service-construction__watermark">Services</span>
           </div>
 
@@ -858,21 +868,21 @@
                     </div>
                   </div>
 
-                  <button class="read-more-btn">
+                  <a href="service-details.html" class="read-more-btn">
                     <span class="read-more-btn__icon">
                       <img
                         class="read-more-btn__bg"
                         src="assets/img/icon/btn-background.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <img
                         class="read-more-btn__arrow"
                         src="assets/img/icon/btn-arrow.svg"
-                        alt=""
+                        alt="Icon"
                       />
                     </span>
                     <span class="read-more-btn__label">Read More</span>
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -940,6 +950,7 @@
 
         <!-- Start Portfolio Construction -->
         <section class="portfolio-construction">
+          <h2 class="visually-hidden">Construction Project Gallery</h2>
           <div class="ak-height-120 ak-height-lg-60"></div>
           <div class="portfolio-construction__inner">
             <div
@@ -1063,7 +1074,7 @@
           <img
             class="choose-us-construction__bg-element"
             src="assets/img/choose-us/choose-us-element.png"
-            alt=""
+            alt="Decorative Element"
           />
 
           <div class="choose-us-construction__image-side">
@@ -1091,6 +1102,7 @@
               <svg
                 class="choose-us-construction__circle-svg"
                 viewBox="0 0 100 100"
+                aria-hidden="true"
               >
                 <path
                   id="chooseUsCirclePath"
@@ -1107,7 +1119,7 @@
                 <img
                   class="choose-us-construction__circle-icon"
                   src="assets/img/choose-us/logo-icon.svg"
-                  alt="Company Logo"
+                  alt="Icon"
                 />
               </div>
             </div>
@@ -1190,7 +1202,7 @@
                 <img
                   class="choose-us-construction__cta-bg"
                   src="assets/img/choose-us/cta-bg.png"
-                  alt=""
+                  alt="Construction CTA Background"
                 />
                 <h3 class="choose-us-construction__cta-title">
                   Want To Start Your Construction Project?
@@ -1207,6 +1219,7 @@
                       viewBox="0 0 22 22"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
                     >
                       <path
                         d="M13.75 4.58334L20.1667 11M20.1667 11L13.75 17.4167M20.1667 11H1.83334"
@@ -1229,12 +1242,12 @@
           <img
             class="team-construction__element-top-right"
             src="assets/img/team/element-top-right.svg"
-            alt=""
+            alt="Icon"
           />
           <img
             class="team-construction__element-bottom-left"
             src="assets/img/team/element-bottom-left.svg"
-            alt=""
+            alt="Icon"
           />
           <div class="ak-height-200 ak-height-lg-60"></div>
           <div class="container">
@@ -1248,203 +1261,235 @@
                   <span class="section-heading__subtitle-line"></span>
                 </div>
                 <h2 class="section-heading__title">
-                  Our Expert & Qualified Team
+                  Our Expert &amp; Qualified Team
                 </h2>
               </div>
               <div class="team-construction__grid">
-                <a href="team-details.html" class="team-construction__card">
+                <div class="team-construction__card">
                   <div class="team-construction__image-wrap">
-                    <img
-                      class="team-construction__image"
-                      src="assets/img/team/team-5.png"
-                      alt="Thomas Mingle"
-                    />
+                    <a href="team-details.html">
+                      <img
+                        class="team-construction__image"
+                        src="assets/img/team/team-5.png"
+                        alt="Thomas Mingle"
+                      />
+                    </a>
                     <div class="team-construction__social-wrap">
                       <div class="team-construction__social-pill">
                         <div class="team-construction__social-list">
-                          <span
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Facebook"
-                            ><i class="fa-brands fa-facebook-f"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Twitter"
-                            ><i class="fa-brands fa-twitter"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-twitter" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Instagram"
-                            ><i class="fa-brands fa-instagram"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Behance"
-                            ><i class="fa-brands fa-behance"></i
-                          ></span>
+                            ><i class="fa-brands fa-behance" aria-hidden="true"></i
+                          ></a>
                         </div>
                         <button
                           type="button"
                           class="team-construction__share-btn"
                           aria-label="Share"
                         >
-                          <i class="fa-solid fa-share-nodes"></i>
+                          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
                         </button>
                       </div>
                     </div>
                   </div>
                   <div class="team-construction__info">
-                    <h3 class="team-construction__name">Thomas Mingle</h3>
+                    <h3 class="team-construction__name">
+                      <a href="team-details.html">Thomas Mingle</a>
+                    </h3>
                     <p class="team-construction__designation">
                       Expert Engineer
                     </p>
                   </div>
-                </a>
+                </div>
 
-                <a href="team-details.html" class="team-construction__card">
+                <div class="team-construction__card">
                   <div class="team-construction__image-wrap">
-                    <img
-                      class="team-construction__image"
-                      src="assets/img/team/team-6.png"
-                      alt="Lisa Herndon"
-                    />
+                    <a href="team-details.html">
+                      <img
+                        class="team-construction__image"
+                        src="assets/img/team/team-6.png"
+                        alt="Lisa Herndon"
+                      />
+                    </a>
                     <div class="team-construction__social-wrap">
                       <div class="team-construction__social-pill">
                         <div class="team-construction__social-list">
-                          <span
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Facebook"
-                            ><i class="fa-brands fa-facebook-f"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Twitter"
-                            ><i class="fa-brands fa-twitter"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-twitter" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Instagram"
-                            ><i class="fa-brands fa-instagram"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Behance"
-                            ><i class="fa-brands fa-behance"></i
-                          ></span>
+                            ><i class="fa-brands fa-behance" aria-hidden="true"></i
+                          ></a>
                         </div>
                         <button
                           type="button"
                           class="team-construction__share-btn"
                           aria-label="Share"
                         >
-                          <i class="fa-solid fa-share-nodes"></i>
+                          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
                         </button>
                       </div>
                     </div>
                   </div>
                   <div class="team-construction__info">
-                    <h3 class="team-construction__name">Lisa Herndon</h3>
+                    <h3 class="team-construction__name">
+                      <a href="team-details.html">Lisa Herndon</a>
+                    </h3>
                     <p class="team-construction__designation">
                       Mechanical Engineer
                     </p>
                   </div>
-                </a>
+                </div>
 
-                <a href="team-details.html" class="team-construction__card">
+                <div class="team-construction__card">
                   <div class="team-construction__image-wrap">
-                    <img
-                      class="team-construction__image"
-                      src="assets/img/team/team-7.png"
-                      alt="James Turner"
-                    />
+                    <a href="team-details.html">
+                      <img
+                        class="team-construction__image"
+                        src="assets/img/team/team-7.png"
+                        alt="James Turner"
+                      />
+                    </a>
                     <div class="team-construction__social-wrap">
                       <div class="team-construction__social-pill">
                         <div class="team-construction__social-list">
-                          <span
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Facebook"
-                            ><i class="fa-brands fa-facebook-f"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Twitter"
-                            ><i class="fa-brands fa-twitter"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-twitter" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Instagram"
-                            ><i class="fa-brands fa-instagram"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Behance"
-                            ><i class="fa-brands fa-behance"></i
-                          ></span>
+                            ><i class="fa-brands fa-behance" aria-hidden="true"></i
+                          ></a>
                         </div>
                         <button
                           type="button"
                           class="team-construction__share-btn"
                           aria-label="Share"
                         >
-                          <i class="fa-solid fa-share-nodes"></i>
+                          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
                         </button>
                       </div>
                     </div>
                   </div>
                   <div class="team-construction__info">
-                    <h3 class="team-construction__name">James Turner</h3>
+                    <h3 class="team-construction__name">
+                      <a href="team-details.html">James Turner</a>
+                    </h3>
                     <p class="team-construction__designation">
                       Robotics Engineer
                     </p>
                   </div>
-                </a>
+                </div>
 
-                <a href="team-details.html" class="team-construction__card">
+                <div class="team-construction__card">
                   <div class="team-construction__image-wrap">
-                    <img
-                      class="team-construction__image"
-                      src="assets/img/team/team-8.png"
-                      alt="Sylvia Sanchez"
-                    />
+                    <a href="team-details.html">
+                      <img
+                        class="team-construction__image"
+                        src="assets/img/team/team-8.png"
+                        alt="Sylvia Sanchez"
+                      />
+                    </a>
                     <div class="team-construction__social-wrap">
                       <div class="team-construction__social-pill">
                         <div class="team-construction__social-list">
-                          <span
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Facebook"
-                            ><i class="fa-brands fa-facebook-f"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Twitter"
-                            ><i class="fa-brands fa-twitter"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-twitter" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Instagram"
-                            ><i class="fa-brands fa-instagram"></i
-                          ></span>
-                          <span
+                            ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                          ></a>
+                          <a
+                            href="#"
                             class="team-construction__social-link"
                             aria-label="Behance"
-                            ><i class="fa-brands fa-behance"></i
-                          ></span>
+                            ><i class="fa-brands fa-behance" aria-hidden="true"></i
+                          ></a>
                         </div>
                         <button
                           type="button"
                           class="team-construction__share-btn"
                           aria-label="Share"
                         >
-                          <i class="fa-solid fa-share-nodes"></i>
+                          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
                         </button>
                       </div>
                     </div>
                   </div>
                   <div class="team-construction__info">
-                    <h3 class="team-construction__name">Sylvia Sanchez</h3>
+                    <h3 class="team-construction__name">
+                      <a href="team-details.html">Sylvia Sanchez</a>
+                    </h3>
                     <p class="team-construction__designation">Civil Engineer</p>
                   </div>
-                </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1468,8 +1513,8 @@
                   aria-label="Watch Our Story"
                 >
                   <span class="play-story-btn__icon">
-                    <span class="play-story-btn__ripple"></span>
-                    <svg viewBox="0 0 16 18">
+                    <span class="play-story-btn__ripple" aria-hidden="true"></span>
+                    <svg viewBox="0 0 16 18" aria-hidden="true">
                       <path
                         d="M15 7.26795C16.3333 8.03775 16.3333 9.96225 15 10.7321L3 17.6603C1.66667 18.4301 0 17.4678 0 15.9282L0 2.0718C0 0.532196 1.66667 -0.430054 3 0.339746L15 7.26795Z"
                       />
@@ -1484,7 +1529,7 @@
               <img
                 class="faq-construction__element"
                 src="assets/img/faq/faq-element.png"
-                alt=""
+                alt="Decorative Element"
               />
 
               <div class="section-heading section-heading--light section-heading--animated">
@@ -1524,7 +1569,7 @@
                     </span>
                   </span>
                   <div class="faq-construction__content-wrap">
-                    <div class="faq-construction__item-header">
+                    <h3 class="faq-construction__item-header mb-0">
                       <button
                         class="faq-construction__trigger accordion-button"
                         type="button"
@@ -1534,12 +1579,12 @@
                         aria-controls="faqCollapseOne"
                       >
                         <span class="faq-construction__question-wrap">
-                          <h3 class="faq-construction__question">
+                          <span class="faq-construction__question">
                             How Do You Ensure Project Quality And Safety?
-                          </h3>
+                          </span>
                         </span>
                       </button>
-                    </div>
+                    </h3>
                     <div
                       id="faqCollapseOne"
                       class="faq-construction__collapse accordion-collapse collapse show"
@@ -1547,10 +1592,10 @@
                     >
                       <div class="faq-construction__body accordion-body">
                         <p class="faq-construction__answer">
-                          We comply with International Industrial Improves your
-                          website's visibility in search engines a driving more
-                          organic traffic and kind qualified leads specialize in
-                          optimizing
+                          We adhere to strict international building codes,
+                          conduct regular site safety audits, and use certified
+                          structural materials inspected at every phase of
+                          construction.
                         </p>
                       </div>
                     </div>
@@ -1574,7 +1619,7 @@
                     </span>
                   </span>
                   <div class="faq-construction__content-wrap">
-                    <div class="faq-construction__item-header">
+                    <h3 class="faq-construction__item-header mb-0">
                       <button
                         class="faq-construction__trigger accordion-button collapsed"
                         type="button"
@@ -1584,12 +1629,12 @@
                         aria-controls="faqCollapseTwo"
                       >
                         <span class="faq-construction__question-wrap">
-                          <h3 class="faq-construction__question">
+                          <span class="faq-construction__question">
                             How Is The Project Timeline And Cost Estimated?
-                          </h3>
+                          </span>
                         </span>
                       </button>
-                    </div>
+                    </h3>
                     <div
                       id="faqCollapseTwo"
                       class="faq-construction__collapse accordion-collapse collapse"
@@ -1626,7 +1671,7 @@
                     </span>
                   </span>
                   <div class="faq-construction__content-wrap">
-                    <div class="faq-construction__item-header">
+                    <h3 class="faq-construction__item-header mb-0">
                       <button
                         class="faq-construction__trigger accordion-button collapsed"
                         type="button"
@@ -1636,12 +1681,12 @@
                         aria-controls="faqCollapseThree"
                       >
                         <span class="faq-construction__question-wrap">
-                          <h3 class="faq-construction__question">
-                            How Can I Track The Progress Of My Buildi
-                          </h3>
+                          <span class="faq-construction__question">
+                            How Can I Track The Progress Of My Building Project?
+                          </span>
                         </span>
                       </button>
-                    </div>
+                    </h3>
                     <div
                       id="faqCollapseThree"
                       class="faq-construction__collapse accordion-collapse collapse"
@@ -1700,7 +1745,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Full project management</span
@@ -1710,7 +1755,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Intermediate project design</span
@@ -1720,7 +1765,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Fully tailored to your project</span
@@ -1732,7 +1777,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Material sourcing assistance</span
@@ -1744,7 +1789,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >24/7 Construction Service</span
@@ -1759,21 +1804,22 @@
                     </p>
                     <div
                       class="pricing-construction__stars"
-                      aria-label="5 stars"
+                      role="img"
+                      aria-label="5 out of 5 stars"
                     >
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
                     </div>
@@ -1784,12 +1830,12 @@
                   <a
                     href="contact.html"
                     class="pricing-construction__cta-icon"
-                    aria-label="Choose Your Plan"
+                    aria-label="Choose Basic Plan"
                   >
                     <img
                       class="pricing-construction__cta-arrow"
                       src="assets/img/icon/arrow-plan.svg"
-                      alt=""
+                      alt="Icon"
                     />
                   </a>
                   <a href="contact.html" class="pricing-construction__cta-label"
@@ -1819,7 +1865,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Full project management</span
@@ -1829,29 +1875,27 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
-                        >Intermediate project design</span
+                        >Complete architectural design</span
                       >
                     </li>
                     <li class="pricing-construction__feature">
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Fully tailored to your project</span
                       >
                     </li>
-                    <li
-                      class="pricing-construction__feature pricing-construction__feature--inactive"
-                    >
+                    <li class="pricing-construction__feature">
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Material sourcing assistance</span
@@ -1863,7 +1907,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >24/7 Construction Service</span
@@ -1874,25 +1918,26 @@
                   <div class="pricing-construction__meta">
                     <p class="pricing-construction__save">
                       <span class="pricing-construction__save-label">Save</span>
-                      <span class="pricing-construction__save-amount">$20</span>
+                      <span class="pricing-construction__save-amount">$35</span>
                     </p>
                     <div
                       class="pricing-construction__stars"
-                      aria-label="5 stars"
+                      role="img"
+                      aria-label="5 out of 5 stars"
                     >
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
                     </div>
@@ -1905,12 +1950,12 @@
                   <a
                     href="contact.html"
                     class="pricing-construction__cta-icon"
-                    aria-label="Choose Your Plan"
+                    aria-label="Choose Standard Plan"
                   >
                     <img
                       class="pricing-construction__cta-arrow"
                       src="assets/img/icon/arrow-plan.svg"
-                      alt=""
+                      alt="Icon"
                     />
                   </a>
                   <a href="contact.html" class="pricing-construction__cta-label"
@@ -1938,7 +1983,7 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Full project management</span
@@ -1948,41 +1993,37 @@
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
-                        >Intermediate project design</span
+                        >Turnkey design &amp; engineering</span
                       >
                     </li>
                     <li class="pricing-construction__feature">
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Fully tailored to your project</span
                       >
                     </li>
-                    <li
-                      class="pricing-construction__feature pricing-construction__feature--inactive"
-                    >
+                    <li class="pricing-construction__feature">
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >Material sourcing assistance</span
                       >
                     </li>
-                    <li
-                      class="pricing-construction__feature pricing-construction__feature--inactive"
-                    >
+                    <li class="pricing-construction__feature">
                       <img
                         class="pricing-construction__check"
                         src="assets/img/icon/check.svg"
-                        alt=""
+                        alt="Icon"
                       />
                       <span class="pricing-construction__feature-text"
                         >24/7 Construction Service</span
@@ -1993,25 +2034,26 @@
                   <div class="pricing-construction__meta">
                     <p class="pricing-construction__save">
                       <span class="pricing-construction__save-label">Save</span>
-                      <span class="pricing-construction__save-amount">$20</span>
+                      <span class="pricing-construction__save-amount">$50</span>
                     </p>
                     <div
                       class="pricing-construction__stars"
-                      aria-label="5 stars"
+                      role="img"
+                      aria-label="5 out of 5 stars"
                     >
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
-                      <span class="pricing-construction__star"
+                      <span class="pricing-construction__star" aria-hidden="true"
                         ><i class="fa-solid fa-star"></i
                       ></span>
                     </div>
@@ -2022,12 +2064,12 @@
                   <a
                     href="contact.html"
                     class="pricing-construction__cta-icon"
-                    aria-label="Choose Your Plan"
+                    aria-label="Choose Premium Plan"
                   >
                     <img
                       class="pricing-construction__cta-arrow"
                       src="assets/img/icon/arrow-plan.svg"
-                      alt=""
+                      alt="Icon"
                     />
                   </a>
                   <a href="contact.html" class="pricing-construction__cta-label"
@@ -2050,6 +2092,7 @@
             muted
             loop
             playsinline
+            aria-hidden="true"
           ></video>
 
           <div class="container">
@@ -2076,7 +2119,7 @@
                   Services That Combine Structural Strength, Modern Innovation,
                   And Exceptional Craftsmanship.
                 </p>
-                <a href="#" class="primary-btn">
+                <a href="contact.html" class="primary-btn">
                   <span class="text">BOOK A CONSULTATION</span>
                   <span class="icon-wrapper">
                     <svg
@@ -2085,6 +2128,7 @@
                       viewBox="0 0 15 13"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
                     >
                       <path
                         d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
@@ -2106,10 +2150,10 @@
             <div class="section-heading section-heading--center section-heading--animated">
               <div class="section-heading__subtitle">
                 <span class="section-heading__subtitle-line"></span>
-                <span class="section-heading__subtitle-text">BLOG & NEWS</span>
+                <span class="section-heading__subtitle-text">BLOG &amp; NEWS</span>
                 <span class="section-heading__subtitle-line"></span>
               </div>
-              <h2 class="section-heading__title">Latest News & Articles</h2>
+              <h2 class="section-heading__title">Latest News &amp; Articles</h2>
             </div>
 
             <div class="blog-construction__grid">
@@ -2120,11 +2164,11 @@
                     src="assets/img/blog/blog-architecture-1.png"
                     alt="A Complete Commercial Structural Renovation"
                   />
-                  <div class="blog-construction__curl-wrap">
+                  <div class="blog-construction__curl-wrap" aria-hidden="true">
                     <span class="blog-construction__curl-arrow">
                       <img
                         src="assets/img/icon/btn-arrow.svg"
-                        alt="arrow"
+                        alt="Icon"
                       />
                     </span>
                     <div class="blog-construction__curl"></div>
@@ -2133,7 +2177,7 @@
                     <img
                       class="blog-construction__date-bg"
                       src="assets/img/icon/date-card.svg"
-                      alt=""
+                      alt="Icon"
                     />
                     <span class="blog-construction__date-text"
                       >10 July, 2025</span
@@ -2148,7 +2192,7 @@
                         <img
                           class="blog-construction__meta-icon-img--user"
                           src="assets/img/icon/user.svg"
-                          alt="Author"
+                          alt="Icon"
                         />
                       </span>
                       Rivanur R. Rafi
@@ -2158,7 +2202,7 @@
                         <img
                           class="blog-construction__meta-icon-img--comment"
                           src="assets/img/icon/comment.svg"
-                          alt="Comments"
+                          alt="Icon"
                         />
                       </span>
                       (03) Comments
@@ -2177,26 +2221,26 @@
                         <img
                           class="read-more-btn__bg"
                           src="assets/img/icon/btn-background.svg"
-                          alt=""
+                          alt="Icon"
                         />
                         <img
                           class="read-more-btn__arrow"
                           src="assets/img/icon/btn-arrow.svg"
-                          alt=""
+                          alt="Icon"
                         />
                       </span>
                       <span class="read-more-btn__label">READ MORE</span>
                     </a>
                     <span class="blog-construction__actions-divider"></span>
                     <a
-                      href="#"
+                      href="blog-details.html"
                       class="blog-construction__share"
                       aria-label="Share"
                     >
                       <img
                         class="blog-construction__share-icon"
                         src="assets/img/icon/share.svg"
-                        alt="Share"
+                        alt="Icon"
                       />
                     </a>
                   </div>
@@ -2208,13 +2252,13 @@
                   <img
                     class="blog-construction__img"
                     src="assets/img/blog/blog-architecture-2.png"
-                    alt="How To Choose The Right Contractor For Build"
+                    alt="How To Choose The Right Contractor For Your Build"
                   />
-                  <div class="blog-construction__curl-wrap">
+                  <div class="blog-construction__curl-wrap" aria-hidden="true">
                     <span class="blog-construction__curl-arrow">
                       <img
                         src="assets/img/icon/btn-arrow.svg"
-                        alt="arrow"
+                        alt="Icon"
                       />
                     </span>
                     <div class="blog-construction__curl"></div>
@@ -2223,7 +2267,7 @@
                     <img
                       class="blog-construction__date-bg"
                       src="assets/img/icon/date-card.svg"
-                      alt=""
+                      alt="Icon"
                     />
                     <span class="blog-construction__date-text"
                       >10 July, 2025</span
@@ -2238,7 +2282,7 @@
                         <img
                           class="blog-construction__meta-icon-img--user"
                           src="assets/img/icon/user.svg"
-                          alt="Author"
+                          alt="Icon"
                         />
                       </span>
                       Rivanur R. Rafi
@@ -2248,7 +2292,7 @@
                         <img
                           class="blog-construction__meta-icon-img--comment"
                           src="assets/img/icon/comment.svg"
-                          alt="Comments"
+                          alt="Icon"
                         />
                       </span>
                       (03) Comments
@@ -2257,7 +2301,7 @@
 
                   <h3 class="blog-construction__title">
                     <a href="blog-details.html"
-                      >How To Choose The Right Contractor For Build</a
+                      >How To Choose The Right Contractor For Your Build</a
                     >
                   </h3>
 
@@ -2267,26 +2311,26 @@
                         <img
                           class="read-more-btn__bg"
                           src="assets/img/icon/btn-background.svg"
-                          alt=""
+                          alt="Icon"
                         />
                         <img
                           class="read-more-btn__arrow"
                           src="assets/img/icon/btn-arrow.svg"
-                          alt=""
+                          alt="Icon"
                         />
                       </span>
                       <span class="read-more-btn__label">READ MORE</span>
                     </a>
                     <span class="blog-construction__actions-divider"></span>
                     <a
-                      href="#"
+                      href="blog-details.html"
                       class="blog-construction__share"
                       aria-label="Share"
                     >
                       <img
                         class="blog-construction__share-icon"
                         src="assets/img/icon/share.svg"
-                        alt="Share"
+                        alt="Icon"
                       />
                     </a>
                   </div>
@@ -2298,13 +2342,13 @@
                   <img
                     class="blog-construction__img"
                     src="assets/img/blog/blog-architecture-3.png"
-                    alt="Choosing Quality Materials Lasting Builds"
+                    alt="Choosing Quality Materials For Lasting Builds"
                   />
-                  <div class="blog-construction__curl-wrap">
+                  <div class="blog-construction__curl-wrap" aria-hidden="true">
                     <span class="blog-construction__curl-arrow">
                       <img
                         src="assets/img/icon/btn-arrow.svg"
-                        alt="arrow"
+                        alt="Icon"
                       />
                     </span>
                     <div class="blog-construction__curl"></div>
@@ -2313,7 +2357,7 @@
                     <img
                       class="blog-construction__date-bg"
                       src="assets/img/icon/date-card.svg"
-                      alt=""
+                      alt="Icon"
                     />
                     <span class="blog-construction__date-text"
                       >10 July, 2025</span
@@ -2328,7 +2372,7 @@
                         <img
                           class="blog-construction__meta-icon-img--user"
                           src="assets/img/icon/user.svg"
-                          alt="Author"
+                          alt="Icon"
                         />
                       </span>
                       Rivanur R. Rafi
@@ -2338,7 +2382,7 @@
                         <img
                           class="blog-construction__meta-icon-img--comment"
                           src="assets/img/icon/comment.svg"
-                          alt="Comments"
+                          alt="Icon"
                         />
                       </span>
                       (03) Comments
@@ -2347,7 +2391,7 @@
 
                   <h3 class="blog-construction__title">
                     <a href="blog-details.html"
-                      >Choosing Quality Materials Lasting Builds</a
+                      >Choosing Quality Materials For Lasting Builds</a
                     >
                   </h3>
 
@@ -2357,26 +2401,26 @@
                         <img
                           class="read-more-btn__bg"
                           src="assets/img/icon/btn-background.svg"
-                          alt=""
+                          alt="Icon"
                         />
                         <img
                           class="read-more-btn__arrow"
                           src="assets/img/icon/btn-arrow.svg"
-                          alt=""
+                          alt="Icon"
                         />
                       </span>
                       <span class="read-more-btn__label">READ MORE</span>
                     </a>
                     <span class="blog-construction__actions-divider"></span>
                     <a
-                      href="#"
+                      href="blog-details.html"
                       class="blog-construction__share"
                       aria-label="Share"
                     >
                       <img
                         class="blog-construction__share-icon"
                         src="assets/img/icon/share.svg"
-                        alt="Share"
+                        alt="Icon"
                       />
                     </a>
                   </div>
@@ -2387,8 +2431,7 @@
           <div class="ak-height-120 ak-height-lg-60"></div>
         </section>
         <!-- End Blog Construction Section -->
-      </div>
-    </div>
+    </main>
 
     <!-- Start Footer -->
     <footer class="footer-construction">
@@ -2409,12 +2452,14 @@
               </h3>
               <form
                 class="footer-construction__newsletter-form"
-                onsubmit="event.preventDefault()"
+                action="#"
+                method="post"
               >
                 <input
                   type="email"
                   class="footer-construction__newsletter-input"
                   placeholder="Your Email Address"
+                  aria-label="Email address"
                   required
                 />
                 <button
@@ -2425,17 +2470,17 @@
                 </button>
               </form>
               <p class="footer-construction__newsletter-note">
-                Subscribe our newsletter to get the latest news &amp; updates
+                Subscribe to our newsletter to get the latest news &amp; updates
               </p>
             </div>
 
             <div class="footer-construction__widget">
               <h3 class="footer-construction__widget-title">Quick Links</h3>
-              <span class="footer-construction__title-bar">
+              <span class="footer-construction__title-bar" aria-hidden="true">
                 <img
                   class="footer-construction__title-bar-img"
                   src="assets/img/icon/footer-line.svg"
-                  alt="Line"
+                  alt="Icon"
                 />
               </span>
               <ul class="footer-construction__list">
@@ -2443,6 +2488,7 @@
                   <a href="index.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Home</a
                   >
@@ -2451,14 +2497,16 @@
                   <a href="project.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Our Projects</a
                   >
                 </li>
                 <li>
-                  <a href="#" class="footer-construction__list-link"
+                  <a href="about-us.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Construction Process</a
                   >
@@ -2467,6 +2515,7 @@
                   <a href="team.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Our Team</a
                   >
@@ -2475,6 +2524,7 @@
                   <a href="contact.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Contact Us</a
                   >
@@ -2484,20 +2534,21 @@
 
             <div class="footer-construction__widget">
               <h3 class="footer-construction__widget-title">Services</h3>
-              <span class="footer-construction__title-bar">
+              <span class="footer-construction__title-bar" aria-hidden="true">
                 <img
                   class="footer-construction__title-bar-img"
                   src="assets/img/icon/footer-line.svg"
-                  alt="Line"
+                  alt="Icon"
                 />
               </span>
               <ul class="footer-construction__list">
                 <li>
                   <a
                     href="service-details.html"
-                    class="footer-construction__list-link footer-construction__list-link"
+                    class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Residential Construction</a
                   >
@@ -2506,6 +2557,7 @@
                   <a href="service.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Commercial Building</a
                   >
@@ -2514,6 +2566,7 @@
                   <a href="service.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Architectural Planning</a
                   >
@@ -2522,6 +2575,7 @@
                   <a href="service.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Renovation &amp; Remodeling</a
                   >
@@ -2530,6 +2584,7 @@
                   <a href="service.html" class="footer-construction__list-link"
                     ><i
                       class="fa-solid fa-angle-right footer-construction__link-icon"
+                      aria-hidden="true"
                     ></i
                     >Structural Engineering</a
                   >
@@ -2538,17 +2593,17 @@
             </div>
 
             <div class="footer-construction__widget">
-              <h3 class="footer-construction__widget-title">Quick Links</h3>
-              <span class="footer-construction__title-bar">
+              <h3 class="footer-construction__widget-title">Contact Info</h3>
+              <span class="footer-construction__title-bar" aria-hidden="true">
                 <img
                   class="footer-construction__title-bar-img"
                   src="assets/img/icon/footer-line.svg"
-                  alt="Line"
+                  alt="Icon"
                 />
               </span>
               <div class="footer-construction__contacts">
                 <div class="footer-construction__contact-item">
-                  <span class="footer-construction__contact-badge">
+                  <span class="footer-construction__contact-badge" aria-hidden="true">
                     <i class="fa-solid fa-location-dot"></i>
                   </span>
                   <div class="footer-construction__contact-info">
@@ -2556,7 +2611,7 @@
                   </div>
                 </div>
                 <div class="footer-construction__contact-item">
-                  <span class="footer-construction__contact-badge">
+                  <span class="footer-construction__contact-badge" aria-hidden="true">
                     <i class="fa-solid fa-phone"></i>
                   </span>
                   <div class="footer-construction__contact-info">
@@ -2565,7 +2620,7 @@
                   </div>
                 </div>
                 <div class="footer-construction__contact-item">
-                  <span class="footer-construction__contact-badge">
+                  <span class="footer-construction__contact-badge" aria-hidden="true">
                     <i class="fa-solid fa-envelope"></i>
                   </span>
                   <div class="footer-construction__contact-info">
@@ -2592,7 +2647,7 @@
                 />
               </a>
               <div class="footer-construction__banner-links">
-                <a href="#" class="footer-construction__banner-link"
+                <a href="contact.html" class="footer-construction__banner-link"
                   >Setting &amp; Privacy</a
                 >
                 <span class="footer-construction__banner-dot">&bull;</span>
@@ -2620,28 +2675,28 @@
                   class="footer-construction__social-btn footer-construction__social-btn--facebook"
                   aria-label="Facebook"
                 >
-                  <i class="fa-brands fa-facebook-f"></i>
+                  <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                 </a>
                 <a
                   href="#"
                   class="footer-construction__social-btn footer-construction__social-btn--twitter"
                   aria-label="Twitter"
                 >
-                  <i class="fa-brands fa-twitter"></i>
+                  <i class="fa-brands fa-twitter" aria-hidden="true"></i>
                 </a>
                 <a
                   href="#"
                   class="footer-construction__social-btn footer-construction__social-btn--instagram"
                   aria-label="Instagram"
                 >
-                  <i class="fa-brands fa-instagram"></i>
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                 </a>
                 <a
                   href="#"
                   class="footer-construction__social-btn footer-construction__social-btn--pinterest"
                   aria-label="Pinterest"
                 >
-                  <i class="fa-brands fa-pinterest-p"></i>
+                  <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -2652,7 +2707,7 @@
     <!-- End Footer -->
 
     <!-- Start Scrollup -->
-    <span class="ak-scrollup" role="button" tabindex="0" aria-label="Scroll to top">
+    <button type="button" class="ak-scrollup" aria-label="Scroll to top">
       <svg class="ak-scrollup__progress" viewBox="0 0 52 52" aria-hidden="true">
         <circle class="ak-scrollup__track" cx="26" cy="26" r="24" />
         <circle class="ak-scrollup__bar" cx="26" cy="26" r="24" />
@@ -2660,7 +2715,7 @@
       <svg class="ak-scrollup__icon" width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M0 10L1.7625 11.7625L8.75 4.7875V20H11.25V4.7875L18.225 11.775L20 10L10 0L0 10Z" fill="currentColor" />
       </svg>
-    </span>
+    </button>
     <!-- End Scrollup -->
 
     <!-- Start Video Popup -->
@@ -2671,10 +2726,10 @@
         <div class="ak-video-popup-container">
           <div class="ak-video-popup-align">
             <div class="embed-responsive embed-responsive-16by9">
-              <iframe class="embed-responsive-item" src="about:blank"></iframe>
+              <iframe class="embed-responsive-item" src="about:blank" title="Video player"></iframe>
             </div>
           </div>
-          <div class="ak-video-popup-close"></div>
+          <button type="button" class="ak-video-popup-close" aria-label="Close video modal"></button>
         </div>
       </div>
     </div>

@@ -20,7 +20,7 @@
 
   <body>
     <!-- Start Preloader -->
-    <div id="preloader" class="ak-preloader" aria-label="Loading">
+    <div id="preloader" class="ak-preloader" role="status" aria-label="Loading">
       <div class="ak-preloader__inner">
         <div class="ak-preloader__circle">
           <span class="ak-preloader__spinner"></span>
@@ -36,19 +36,19 @@
       </div>
     </div>
     <!-- End Preloader -->
-    <div class="page-reveal-wrap">
+    <main class="page-reveal-wrap">
       <!-- Start Topbar -->
       <div class="construction-topbar" id="constructionTopbar">
         <div class="construction-topbar__inner">
           <div class="construction-topbar__left">
             <span class="construction-topbar__item">
-              <i class="fa-solid fa-location-dot construction-topbar__icon"></i>
+              <i class="fa-solid fa-location-dot construction-topbar__icon" aria-hidden="true"></i>
               <span>4517 Washington Ave Kentucky</span>
             </span>
-            <span class="construction-topbar__divider">|</span>
+            <span class="construction-topbar__divider" aria-hidden="true">|</span>
             <span class="construction-topbar__item">
-              <i class="fa-solid fa-envelope construction-topbar__icon"></i>
-              <a href="mailto:Info@Example.Com">Info@Example.Com</a>
+              <i class="fa-solid fa-envelope construction-topbar__icon" aria-hidden="true"></i>
+              <a href="mailto:info@example.com">info@example.com</a>
             </span>
           </div>
           <div class="construction-topbar__right">
@@ -57,28 +57,28 @@
               class="construction-topbar__social-link"
               aria-label="Facebook"
             >
-              <i class="fa-brands fa-facebook-f"></i>
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
             <a
               href="#"
               class="construction-topbar__social-link"
               aria-label="Twitter"
             >
-              <i class="fa-brands fa-twitter"></i>
+              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
             </a>
             <a
               href="#"
               class="construction-topbar__social-link"
               aria-label="Instagram"
             >
-              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
             <a
               href="#"
               class="construction-topbar__social-link"
               aria-label="Behance"
             >
-              <i class="fa-brands fa-behance"></i>
+              <i class="fa-brands fa-behance" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -95,11 +95,11 @@
             </div>
         
             <div class="tm-main-header-center">
-              <div class="tm-nav tm-medium">
+              <nav class="tm-nav tm-medium" aria-label="Primary navigation">
                 <ul class="tm-nav_list">
                   <li class="menu-item-has-children">
-                    <a href="index.html">
-                      <span class="roll-text" aria-label="Home +">
+                    <a href="index.html" aria-label="Home">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">H</span><span
                             class="char-bottom">H</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span
@@ -126,8 +126,8 @@
                     </ul>
                   </li>
                   <li>
-                    <a href="about-us.html">
-                      <span class="roll-text" aria-label="About">
+                    <a href="about-us.html" aria-label="About">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">A</span><span
                             class="char-bottom">A</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">b</span><span
@@ -142,8 +142,8 @@
                     </a>
                   </li>
                   <li class="menu-item-has-children">
-                    <a href="service.html">
-                      <span class="roll-text" aria-label="Services +">
+                    <a href="service.html" aria-label="Services">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">S</span><span
                             class="char-bottom">S</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">e</span><span
@@ -175,8 +175,8 @@
                     </ul>
                   </li>
                   <li class="menu-item-has-children">
-                    <a href="project.html">
-                      <span class="roll-text" aria-label="Pages +">
+                    <a href="project.html" aria-label="Pages">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">P</span><span
                             class="char-bottom">P</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">a</span><span
@@ -223,8 +223,8 @@
                     </ul>
                   </li>
                   <li>
-                    <a href="contact.html">
-                      <span class="roll-text" aria-label="Contact">
+                    <a href="contact.html" aria-label="Contact">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">C</span><span
                             class="char-bottom">C</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span
@@ -243,22 +243,22 @@
                     </a>
                   </li>
                 </ul>
-              </div>
+              </nav>
             </div>
         
             <div class="header-construction__actions">
-              <button class="primary-btn">
-                <span class="text">Get a quite</span>
+              <a href="contact.html" class="primary-btn">
+                <span class="text">Get A Quote</span>
                 <span class="icon-wrapper">
-                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                       d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
                       fill="#DF5A21" />
                   </svg>
                 </span>
-              </button>
-              <button class="header-construction__toggle" id="constructionNavToggle" aria-label="Toggle navigation">
-                <i class="fa-solid fa-bars"></i>
+              </a>
+              <button type="button" class="header-construction__toggle" id="constructionNavToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -278,23 +278,25 @@
               />
             </a>
             <button
+              type="button"
               class="nav-sidebar__close"
               id="navSidebarClose"
               aria-label="Close navigation menu"
             >
-              <i class="fa-solid fa-xmark"></i>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
-          <nav class="nav-sidebar__nav">
+          <nav class="nav-sidebar__nav" aria-label="Mobile navigation">
             <ul class="nav-sidebar__list">
               <li class="nav-sidebar__item nav-sidebar__item--has-children">
                 <div class="nav-sidebar__item-row">
                   <a class="nav-sidebar__link" href="index.html">Home</a>
                   <button
+                    type="button"
                     class="nav-sidebar__arrow"
                     aria-label="Toggle submenu"
                   >
-                    <i class="fa-solid fa-chevron-down"></i>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                   </button>
                 </div>
                 <ul class="nav-sidebar__sub">
@@ -322,10 +324,11 @@
                 <div class="nav-sidebar__item-row">
                   <a class="nav-sidebar__link" href="service.html">Services</a>
                   <button
+                    type="button"
                     class="nav-sidebar__arrow"
                     aria-label="Toggle submenu"
                   >
-                    <i class="fa-solid fa-chevron-down"></i>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                   </button>
                 </div>
                 <ul class="nav-sidebar__sub">
@@ -345,10 +348,11 @@
                 <div class="nav-sidebar__item-row">
                   <a class="nav-sidebar__link" href="project.html">Pages</a>
                   <button
+                    type="button"
                     class="nav-sidebar__arrow"
                     aria-label="Toggle submenu"
                   >
-                    <i class="fa-solid fa-chevron-down"></i>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                   </button>
                 </div>
                 <ul class="nav-sidebar__sub">
@@ -410,6 +414,7 @@
                   viewBox="0 0 15 13"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                 >
                   <path
                     d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
@@ -425,20 +430,20 @@
 
       <!-- Start Common Banner Section -->
       <section class="common-banner common-banner--animated">
-        <video class="common-banner__bg" autoplay muted playsinline poster="assets/img/bg/banner-bg.png">
+        <video class="common-banner__bg" autoplay muted playsinline poster="assets/img/bg/banner-bg.png" aria-hidden="true">
           <source src="assets/img/bg/banner-bg1.mp4" type="video/mp4" />
         </video>
         <div class="common-banner__overlay"></div>
-        <img class="common-banner__element" src="assets/img/bg/bg-element.svg" alt="" />
+        <img class="common-banner__element" src="assets/img/bg/bg-element.svg" alt="Icon" />
         <div class="common-banner__inner">
           <div class="common-banner__content">
             <nav class="common-breadcrumb" aria-label="Breadcrumb">
               <a href="index.html" class="common-breadcrumb__link">HOME</a>
-              <span class="common-breadcrumb__separator">//</span>
-              <span class="common-breadcrumb__current">ABOUT US</span>
+              <span class="common-breadcrumb__separator" aria-hidden="true">//</span>
+              <span class="common-breadcrumb__current">TEAM DETAILS</span>
             </nav>
             <h1 class="common-banner__title">
-              Elegant And Functional Interior Spaces Designed Around Your Vision
+              Arlene McCoy &mdash; Senior Interior Designer &amp; Spatial Lead
             </h1>
           </div>
         </div>
@@ -453,71 +458,74 @@
             <div class="team-details-section__details-col">
               <div class="team-details-section__block">
                 <h2 class="team-details-section__heading">
-                  Biography &amp; Introduce
+                  Biography &amp; Overview
                 </h2>
                 <p class="team-details-section__desc">
-                  At Akest, we specialize in professional consultation services
-                  designed to guide homeowners and businesses through every
-                  stage of construction planning. With practical industry
-                  experience and a strong focus on quality, safety, and
-                  long-term value, our team helps clients make confident any
-                  decisions before starting any project.
+                  At Akest, Arlene leads interior architecture and residential
+                  consultation services designed to guide homeowners and
+                  businesses through every stage of spatial planning. With over
+                  two decades of studio experience and a strong focus on
+                  craftsmanship, comfort, and lasting value, she helps clients
+                  make confident design decisions before work begins.
                 </p>
                 <p class="team-details-section__desc">
-                  Our consultation service is the first step toward a smooth and
-                  successful construction journey on During this session, we
-                  listen is your goals, review your site conditions, and
-                  evaluate key structural and budget factors. We then provide
-                  clear recommendations
+                  Every consultation is the first step toward a smooth and
+                  cohesive interior journey. During each session, she listens
+                  closely to your lifestyle goals, reviews site proportions and
+                  natural light, and evaluates material and budget factors to
+                  provide clear design recommendations.
                 </p>
               </div>
 
               <div class="team-details-section__block">
                 <h2 class="team-details-section__heading">
-                  Our Team Has Resolved The Issue.
+                  Design Philosophy &amp; Expertise
                 </h2>
                 <p class="team-details-section__desc">
-                  Our mission is to empower businesses of all sizes to thrive in
-                  today&apos;s ever-changing marketplace. We committed to
-                  delivering exceptional value through strategic insights,
-                  innovative approaches, and practical solutions. Through our
-                  consulting services,
+                  Her approach unites timeless architectural proportions with
+                  warm, tactile materiality tailored to modern living. Through
+                  collaborative planning and close site coordination, each space
+                  achieves effortless flow, visual calm, and everyday usability.
                 </p>
                 <ul class="team-details-section__checklist">
                   <li class="team-details-section__check-item">
                     <i
                       class="fa-solid fa-circle-check team-details-section__check-icon"
+                      aria-hidden="true"
                     ></i>
                     <span
-                      >Our Team Has Resolved The Issue, And The System Is Now
-                      Working Properly</span
+                      >Comprehensive spatial planning tailored to residential and
+                      commercial interiors</span
                     >
                   </li>
                   <li class="team-details-section__check-item">
                     <i
                       class="fa-solid fa-circle-check team-details-section__check-icon"
+                      aria-hidden="true"
                     ></i>
                     <span
-                      >Our Team Has Resolved The Issue, And All Services Have
-                      Been Fully Restored</span
+                      >Curated finishes, custom millwork detailing, and layered
+                      lighting concepts</span
                     >
                   </li>
                   <li class="team-details-section__check-item">
                     <i
                       class="fa-solid fa-circle-check team-details-section__check-icon"
+                      aria-hidden="true"
                     ></i>
                     <span
-                      >Our Team Has Resolved The Issue. Everything Is Back To
-                      Normal Now Patience</span
+                      >Transparent budget alignment, vendor sourcing, and
+                      contractor coordination</span
                     >
                   </li>
                   <li class="team-details-section__check-item">
                     <i
                       class="fa-solid fa-circle-check team-details-section__check-icon"
+                      aria-hidden="true"
                     ></i>
                     <span
-                      >Our Team Has Resolved The Issue, And We Have Also Taken
-                      Steps To Prevent</span
+                      >Dedicated quality oversight from early concept sketches
+                      to final styling</span
                     >
                   </li>
                 </ul>
@@ -528,9 +536,9 @@
                   Professional Skills
                 </h2>
                 <p class="team-details-section__desc">
-                  Professional skills include strong communication, strategic
-                  thinking, problem-solving, and project management, along with
-                  the ability to analyze challenges, and confidence.
+                  Core strengths include clear client communication, strategic
+                  space planning, creative problem-solving, and end-to-end
+                  project execution backed by hands-on technical knowledge.
                 </p>
                 <div class="team-details-section__skills-wrap">
                   <div class="team-details-section__skill-item">
@@ -599,8 +607,10 @@
                     >
                       <input
                         type="text"
+                        name="name"
                         class="team-details-section__input"
                         placeholder="Your Name*"
+                        aria-label="Your Name"
                         required
                       />
                     </div>
@@ -609,8 +619,10 @@
                     >
                       <input
                         type="tel"
+                        name="phone"
                         class="team-details-section__input"
                         placeholder="Your Phone*"
+                        aria-label="Your Phone"
                         required
                       />
                     </div>
@@ -619,8 +631,10 @@
                   <div class="team-details-section__form-group">
                     <input
                       type="email"
+                      name="email"
                       class="team-details-section__input"
                       placeholder="Your E-Mail Address*"
+                      aria-label="Your Email Address"
                       required
                     />
                   </div>
@@ -628,15 +642,20 @@
                   <div class="team-details-section__form-group">
                     <input
                       type="text"
+                      name="subject"
                       class="team-details-section__input"
                       placeholder="Select Subject"
+                      aria-label="Subject"
                     />
                   </div>
 
                   <div class="team-details-section__form-group">
                     <textarea
+                      name="message"
                       class="team-details-section__textarea"
-                      placeholder="How can we help you? feel free to get in touch!*"
+                      placeholder="How can we help you? Feel free to get in touch!*"
+                      aria-label="Your Message"
+                      required
                     ></textarea>
                   </div>
 
@@ -647,7 +666,7 @@
                     <span>SUBMIT MESSAGE</span>
                     <img
                       src="assets/img/icon/btn-arrow.svg"
-                      alt=""
+                      alt="Icon"
                       class="team-details-section__btn-icon"
                     />
                   </button>
@@ -671,7 +690,7 @@
                     Interior Design
                   </p>
 
-                  <span class="team-details-section__divider"></span>
+                  <span class="team-details-section__divider" aria-hidden="true"></span>
 
                   <div class="team-details-section__meta-list">
                     <div class="team-details-section__meta-item">
@@ -679,11 +698,11 @@
                         >Position:</span
                       >
                       <span class="team-details-section__meta-value"
-                        >Asst. Engineer</span
+                        >Senior Interior Designer</span
                       >
                     </div>
 
-                    <span class="team-details-section__divider"></span>
+                    <span class="team-details-section__divider" aria-hidden="true"></span>
 
                     <div class="team-details-section__meta-item">
                       <span class="team-details-section__meta-label"
@@ -694,29 +713,29 @@
                       >
                     </div>
 
-                    <span class="team-details-section__divider"></span>
+                    <span class="team-details-section__divider" aria-hidden="true"></span>
 
                     <div class="team-details-section__meta-item">
                       <span class="team-details-section__meta-label"
                         >Email</span
                       >
                       <span class="team-details-section__meta-value"
-                        >Leslie Alexander@gmail.com</span
+                        >arlene.mccoy@akest.com</span
                       >
                     </div>
 
-                    <span class="team-details-section__divider"></span>
+                    <span class="team-details-section__divider" aria-hidden="true"></span>
 
                     <div class="team-details-section__meta-item">
                       <span class="team-details-section__meta-label"
                         >Phone</span
                       >
                       <span class="team-details-section__meta-value"
-                        >+02 -258 -5687-363</span
+                        >+02-258-5687-363</span
                       >
                     </div>
 
-                    <span class="team-details-section__divider"></span>
+                    <span class="team-details-section__divider" aria-hidden="true"></span>
 
                     <div class="team-details-section__social-box">
                       <h4 class="team-details-section__social-title">
@@ -728,28 +747,28 @@
                           class="team-details-section__social-link"
                           aria-label="Facebook"
                         >
-                          <i class="fa-brands fa-facebook-f"></i>
+                          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                         </a>
                         <a
                           href="#"
                           class="team-details-section__social-link"
                           aria-label="Twitter"
                         >
-                          <i class="fa-brands fa-twitter"></i>
+                          <i class="fa-brands fa-twitter" aria-hidden="true"></i>
                         </a>
                         <a
                           href="#"
                           class="team-details-section__social-link"
                           aria-label="LinkedIn"
                         >
-                          <i class="fa-brands fa-linkedin-in"></i>
+                          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                         </a>
                         <a
                           href="#"
                           class="team-details-section__social-link"
                           aria-label="YouTube"
                         >
-                          <i class="fa-brands fa-youtube"></i>
+                          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
                         </a>
                       </div>
                     </div>
@@ -762,11 +781,11 @@
         <div class="ak-height-120 ak-height-lg-60"></div>
       </section>
       <!-- End Team Details Section -->
-    </div>
+    </main>
 
     <!-- Start Footer Section -->
     <footer class="footer-dark">
-      <span class="footer-dark__watermark">AKEST</span>
+      <span class="footer-dark__watermark" aria-hidden="true">AKEST</span>
       <div class="ak-height-120 ak-height-lg-60"></div>
       <div class="container">
         <div class="footer-dark__inner">
@@ -779,7 +798,7 @@
                 We're here to answer all your questions. Fill out our contact
                 form and we'll connect you with the people who can help.
               </p>
-              <a href="contact-us.html" class="outline-btn">
+              <a href="contact.html" class="outline-btn">
                 <span class="text">CONTACT US</span>
                 <span class="icon-wrapper">
                   <svg
@@ -788,6 +807,7 @@
                     viewBox="0 0 15 13"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
                   >
                     <path
                       d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
@@ -802,32 +822,32 @@
               <span class="footer-dark__title-bar"></span>
               <ul class="footer-dark__list">
                 <li>
-                  <a href="services-details.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="service-details.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>Space Planning</span>
                   </a>
                 </li>
                 <li>
-                  <a href="services-details.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="service-details.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>Residential Design</span>
                   </a>
                 </li>
                 <li>
-                  <a href="services-details.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="service-details.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>Commercial Interiors</span>
                   </a>
                 </li>
                 <li>
-                  <a href="services-details.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
-                    <span>Furniture & Selection</span>
+                  <a href="service-details.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
+                    <span>Furniture &amp; Selection</span>
                   </a>
                 </li>
                 <li>
-                  <a href="services-details.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="service-details.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>3D Rendering</span>
                   </a>
                 </li>
@@ -840,31 +860,31 @@
               <ul class="footer-dark__list">
                 <li>
                   <a href="index.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>Home</span>
                   </a>
                 </li>
                 <li>
                   <a href="about-us.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>About Us</span>
                   </a>
                 </li>
                 <li>
-                  <a href="services.html" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="service.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>Services</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="project.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>Pages</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" class="footer-dark__link">
-                    <span class="footer-dark__link-icon">&#62;</span>
+                  <a href="blog.html" class="footer-dark__link">
+                    <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                     <span>News</span>
                   </a>
                 </li>
@@ -917,13 +937,14 @@
 
           <div class="footer-dark__newsletter">
             <h3 class="footer-dark__newsletter-title">
-              Sign Up Today To Get The Latest Inspiration & Insights
+              Sign Up Today To Get The Latest Inspiration &amp; Insights
             </h3>
             <form class="footer-dark__newsletter-form" action="#" method="post">
               <input
                 type="email"
                 class="footer-dark__newsletter-input"
                 placeholder="Enter your Email"
+                aria-label="Email address"
                 required
               />
               <button
@@ -931,7 +952,7 @@
                 class="footer-dark__newsletter-btn"
                 aria-label="Subscribe"
               >
-                <img src="assets/img/icon/gmail.svg" alt="Gmail" />
+                <img src="assets/img/icon/gmail.svg" alt="Icon" />
               </button>
             </form>
           </div>
@@ -948,24 +969,24 @@
                 class="footer-dark__social-link"
                 aria-label="Facebook"
               >
-                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
               </a>
               <a href="#" class="footer-dark__social-link" aria-label="Twitter">
-                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-twitter" aria-hidden="true"></i>
               </a>
               <a
                 href="#"
                 class="footer-dark__social-link"
                 aria-label="Instagram"
               >
-                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               </a>
               <a
                 href="#"
                 class="footer-dark__social-link"
                 aria-label="Pinterest"
               >
-                <i class="fa-brands fa-pinterest-p"></i>
+                <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -975,7 +996,7 @@
     <!-- End Footer Section -->
 
     <!-- Start Scrollup -->
-    <span class="ak-scrollup" role="button" tabindex="0" aria-label="Scroll to top">
+    <button type="button" class="ak-scrollup" aria-label="Scroll to top">
       <svg class="ak-scrollup__progress" viewBox="0 0 52 52" aria-hidden="true">
         <circle class="ak-scrollup__track" cx="26" cy="26" r="24" />
         <circle class="ak-scrollup__bar" cx="26" cy="26" r="24" />
@@ -983,7 +1004,7 @@
       <svg class="ak-scrollup__icon" width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M0 10L1.7625 11.7625L8.75 4.7875V20H11.25V4.7875L18.225 11.775L20 10L10 0L0 10Z" fill="currentColor" />
       </svg>
-    </span>
+    </button>
     <!-- End Scrollup -->
 
     <!-- Start Video Popup -->
@@ -994,10 +1015,10 @@
         <div class="ak-video-popup-container">
           <div class="ak-video-popup-align">
             <div class="embed-responsive embed-responsive-16by9">
-              <iframe class="embed-responsive-item" src="about:blank"></iframe>
+              <iframe class="embed-responsive-item" src="about:blank" title="Video player"></iframe>
             </div>
           </div>
-          <div class="ak-video-popup-close"></div>
+          <button type="button" class="ak-video-popup-close" aria-label="Close video modal"></button>
         </div>
       </div>
     </div>

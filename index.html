@@ -21,7 +21,7 @@
 
 <body class="has-footer-parallax">
   <!-- Start Preloader -->
-  <div id="preloader" class="ak-preloader" aria-label="Loading">
+  <div id="preloader" class="ak-preloader" role="status" aria-label="Loading">
     <div class="ak-preloader__inner">
       <div class="ak-preloader__circle">
         <span class="ak-preloader__spinner"></span>
@@ -37,7 +37,7 @@
     </div>
   </div>
   <!-- End Preloader -->
-  <div class="page-reveal-wrap">
+  <main class="page-reveal-wrap">
     <!-- Start Header Section -->
     <header class="tm-site_header tm-style1 tm-sticky_header header-floating">
       <div class="header-floating__box">
@@ -49,11 +49,11 @@
               </a>
             </div>
             <div class="tm-main-header-center">
-              <div class="tm-nav tm-medium">
+              <nav class="tm-nav tm-medium" aria-label="Primary navigation">
                 <ul class="tm-nav_list">
                   <li class="menu-item-has-children">
-                    <a href="index.html">
-                      <span class="roll-text" aria-label="Home +">
+                    <a href="index.html" aria-label="Home">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">H</span><span
                             class="char-bottom">H</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span
@@ -80,8 +80,8 @@
                     </ul>
                   </li>
                   <li>
-                    <a href="about-us.html">
-                      <span class="roll-text" aria-label="About">
+                    <a href="about-us.html" aria-label="About">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">A</span><span
                             class="char-bottom">A</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">b</span><span
@@ -96,8 +96,8 @@
                     </a>
                   </li>
                   <li class="menu-item-has-children">
-                    <a href="service.html">
-                      <span class="roll-text" aria-label="Services +">
+                    <a href="service.html" aria-label="Services">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">S</span><span
                             class="char-bottom">S</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">e</span><span
@@ -129,8 +129,8 @@
                     </ul>
                   </li>
                   <li class="menu-item-has-children">
-                    <a href="project.html">
-                      <span class="roll-text" aria-label="Pages +">
+                    <a href="project.html" aria-label="Pages">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">P</span><span
                             class="char-bottom">P</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">a</span><span
@@ -177,8 +177,8 @@
                     </ul>
                   </li>
                   <li>
-                    <a href="contact.html">
-                      <span class="roll-text" aria-label="Contact">
+                    <a href="contact.html" aria-label="Contact">
+                      <span class="roll-text" aria-hidden="true">
                         <span class="roll-char" style="--char-i: 0;"><span class="char-top">C</span><span
                             class="char-bottom">C</span></span>
                         <span class="roll-char" style="--char-i: 1;"><span class="char-top">o</span><span
@@ -197,21 +197,21 @@
                     </a>
                   </li>
                 </ul>
-              </div>
+              </nav>
             </div>
             <div class="tm-main-header-right">
-              <button class="primary-btn">
-                <span class="text">Get A Quite</span>
+              <a href="contact.html" class="primary-btn">
+                <span class="text">Get A Quote</span>
                 <span class="icon-wrapper">
-                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                       d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
                       fill="#DF5A21" />
                   </svg>
                 </span>
-              </button>
-              <button class="tm-munu_toggle" aria-label="Open navigation menu">
-                <i class="fa-solid fa-bars"></i>
+              </a>
+              <button type="button" class="tm-munu_toggle" aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -228,17 +228,17 @@
           <a href="index.html" class="nav-sidebar__logo">
             <img src="assets/img/logo.svg" alt="Akest" class="nav-sidebar__logo-img" />
           </a>
-          <button class="nav-sidebar__close" id="navSidebarClose" aria-label="Close navigation menu">
-            <i class="fa-solid fa-xmark"></i>
+          <button type="button" class="nav-sidebar__close" id="navSidebarClose" aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
         </div>
-        <nav class="nav-sidebar__nav">
+        <nav class="nav-sidebar__nav" aria-label="Mobile navigation">
           <ul class="nav-sidebar__list">
             <li class="nav-sidebar__item nav-sidebar__item--has-children">
               <div class="nav-sidebar__item-row">
                 <a class="nav-sidebar__link" href="index.html">Home</a>
-                <button class="nav-sidebar__arrow" aria-label="Toggle submenu">
-                  <i class="fa-solid fa-chevron-down"></i>
+                <button type="button" class="nav-sidebar__arrow" aria-label="Toggle submenu">
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </div>
               <ul class="nav-sidebar__sub">
@@ -259,8 +259,8 @@
             <li class="nav-sidebar__item nav-sidebar__item--has-children">
               <div class="nav-sidebar__item-row">
                 <a class="nav-sidebar__link" href="service.html">Services</a>
-                <button class="nav-sidebar__arrow" aria-label="Toggle submenu">
-                  <i class="fa-solid fa-chevron-down"></i>
+                <button type="button" class="nav-sidebar__arrow" aria-label="Toggle submenu">
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </div>
               <ul class="nav-sidebar__sub">
@@ -275,8 +275,8 @@
             <li class="nav-sidebar__item nav-sidebar__item--has-children">
               <div class="nav-sidebar__item-row">
                 <a class="nav-sidebar__link" href="project.html">Pages</a>
-                <button class="nav-sidebar__arrow" aria-label="Toggle submenu">
-                  <i class="fa-solid fa-chevron-down"></i>
+                <button type="button" class="nav-sidebar__arrow" aria-label="Toggle submenu">
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </div>
               <ul class="nav-sidebar__sub">
@@ -318,7 +318,7 @@
           <a href="contact.html" class="primary-btn">
             <span class="text">Get A Quote</span>
             <span class="icon-wrapper">
-              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                   d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
                   fill="#DF5A21" />
@@ -334,7 +334,7 @@
     <section class="hero-interior">
       <div class="hero-interior__wrapper">
         <video class="hero-interior__video" autoplay loop muted playsinline
-          poster="assets/img/hero/interior-hero-bg.png">
+          poster="assets/img/hero/interior-hero-bg.png" aria-hidden="true">
           <source src="assets/video/hero.mp4" type="video/mp4" />
         </video>
         <div class="hero-interior__overlay"></div>
@@ -347,10 +347,10 @@
             <span class="hero-interior__typing-text" data-words='["Spaces", "Homes", "Interiors"]'></span><span
               class="hero-interior__typing-cursor" aria-hidden="true">|</span>
           </h1>
-          <a href="#" class="primary-btn hero-interior__btn">
-            <span class="text">Get A Quite</span>
+          <a href="contact.html" class="primary-btn hero-interior__btn">
+            <span class="text">Get A Quote</span>
             <span class="icon-wrapper">
-              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                   d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z"
                   fill="#DF5A21" />
@@ -368,7 +368,7 @@
         <div class="ak-height-120 ak-height-lg-60"></div>
         <img class="begin-a-brief__bg" src="assets/img/bg/begin-a-brif-bg.png" alt="Background pattern" />
         <div class="begin-a-brief__content">
-          <img class="begin-a-brief__icon" src="assets/img/icon/icon-logo-white.svg" alt="Akest architectural mark" />
+          <img class="begin-a-brief__icon" src="assets/img/icon/icon-logo-white.svg" alt="Icon" />
           <h2 class="begin-a-brief__title">
             <span>Bespoke</span> <span>Spaces</span> <span>Where</span>
             <span>Every</span> <span>Line</span> <span>Honors</span>
@@ -376,10 +376,10 @@
             <span>Every</span> <span>Texture</span> <span>Tells</span>
             <span>A</span> <span>Story.</span>
           </h2>
-          <a href="#" class="outline-btn begin-a-brief__btn">
+          <a href="contact.html" class="outline-btn begin-a-brief__btn">
             <span class="text">BEGIN A BRIEF</span>
             <span class="icon-wrapper">
-              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                   d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z" />
               </svg>
@@ -407,23 +407,23 @@
             <span class="begin-a-brief__marquee-item">
               <img class="begin-a-brief__marquee-img" src="assets/img/client/client-6.png" alt="Client 6" />
             </span>
-            <span class="begin-a-brief__marquee-item">
-              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-1.png" alt="Client 1" />
+            <span class="begin-a-brief__marquee-item" aria-hidden="true">
+              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-1.png" alt="" />
             </span>
-            <span class="begin-a-brief__marquee-item">
-              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-2.png" alt="Client 2" />
+            <span class="begin-a-brief__marquee-item" aria-hidden="true">
+              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-2.png" alt="" />
             </span>
-            <span class="begin-a-brief__marquee-item">
-              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-3.png" alt="Client 3" />
+            <span class="begin-a-brief__marquee-item" aria-hidden="true">
+              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-3.png" alt="" />
             </span>
-            <span class="begin-a-brief__marquee-item">
-              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-4.png" alt="Client 4" />
+            <span class="begin-a-brief__marquee-item" aria-hidden="true">
+              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-4.png" alt="" />
             </span>
-            <span class="begin-a-brief__marquee-item">
-              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-5.png" alt="Client 5" />
+            <span class="begin-a-brief__marquee-item" aria-hidden="true">
+              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-5.png" alt="" />
             </span>
-            <span class="begin-a-brief__marquee-item">
-              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-6.png" alt="Client 6" />
+            <span class="begin-a-brief__marquee-item" aria-hidden="true">
+              <img class="begin-a-brief__marquee-img" src="assets/img/client/client-6.png" alt="" />
             </span>
           </div>
         </div>
@@ -440,13 +440,13 @@
           <div class="about-us__header">
             <div class="about-us__left">
               <div class="section-heading__subtitle section-heading__subtitle--animated">
-                <span class="section-heading__subtitle-line"></span>
+                <span class="section-heading__subtitle-line" aria-hidden="true"></span>
                 <span class="section-heading__subtitle-text">ABOUT OUR INTERIOR DESIGN</span>
               </div>
-              <a href="#" class="primary-btn">
+              <a href="about-us.html" class="primary-btn">
                 <span class="text">ABOUT MORE</span>
                 <span class="icon-wrapper">
-                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                       d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z" />
                   </svg>
@@ -459,7 +459,7 @@
                 Feel Like Home From The Moment You Enter
               </h2>
               <p class="about-us__description">
-                At Akest, we create elegant, functional, and personalized interiors that reflect your lifestyle and vision. Our design team blends creativity, comfort, and innovation to craft beautiful kind residential and commercial spaces that leave a lasting impression.
+                At Akest, we create elegant, functional, and personalized interiors that reflect your lifestyle and vision. Our design team blends creativity, comfort, and innovation to craft beautiful residential and commercial spaces that leave a lasting impression.
               </p>
             </div>
           </div>
@@ -467,53 +467,53 @@
           <div class="about-us__grid">
             <div class="about-us__card">
               <div class="about-us__card-icon">
-                <img class="about-us__card-icon-img" src="assets/img/about-us/about-icon-1.svg" alt="Happy Clients" />
+                <img class="about-us__card-icon-img" src="assets/img/about-us/about-icon-1.svg" alt="Icon" />
               </div>
               <h3 class="about-us__card-number elementor-counter-number" data-duration="2000" data-to-value="56"
                 data-from-value="0" data-suffix="+">
                 56+
               </h3>
               <span class="about-us__card-label">Happy Clients</span>
-              <span class="about-us__card-circle"></span>
+              <span class="about-us__card-circle" aria-hidden="true"></span>
             </div>
 
             <div class="about-us__card">
               <div class="about-us__card-icon">
                 <img class="about-us__card-icon-img" src="assets/img/about-us/about-icon-2.svg"
-                  alt="Countries Served" />
+                  alt="Icon" />
               </div>
               <h3 class="about-us__card-number elementor-counter-number" data-duration="2000" data-to-value="17"
                 data-from-value="0" data-suffix="+">
                 17+
               </h3>
               <span class="about-us__card-label">Countries Served</span>
-              <span class="about-us__card-circle"></span>
+              <span class="about-us__card-circle" aria-hidden="true"></span>
             </div>
 
             <div class="about-us__card">
               <div class="about-us__card-icon">
                 <img class="about-us__card-icon-img" src="assets/img/about-us/about-icon-3.svg"
-                  alt="Years Of Experience" />
+                  alt="Icon" />
               </div>
               <h3 class="about-us__card-number elementor-counter-number" data-duration="1000" data-to-value="12"
                 data-from-value="0" data-suffix="+">
                 12+
               </h3>
               <span class="about-us__card-label">Years Of Experience</span>
-              <span class="about-us__card-circle"></span>
+              <span class="about-us__card-circle" aria-hidden="true"></span>
             </div>
 
             <div class="about-us__card">
               <div class="about-us__card-icon">
                 <img class="about-us__card-icon-img" src="assets/img/about-us/about-icon-4.svg"
-                  alt="Projects Completed" />
+                  alt="Icon" />
               </div>
               <h3 class="about-us__card-number elementor-counter-number" data-duration="2000" data-to-value="846"
                 data-from-value="0" data-suffix="+">
                 846+
               </h3>
               <span class="about-us__card-label">Projects Completed</span>
-              <span class="about-us__card-circle"></span>
+              <span class="about-us__card-circle" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -529,7 +529,7 @@
         <div class="section-heading section-heading--animated">
           <div class="section-heading__left">
             <div class="section-heading__subtitle">
-              <span class="section-heading__subtitle-line"></span>
+              <span class="section-heading__subtitle-line" aria-hidden="true"></span>
               <span class="section-heading__subtitle-text">SPACES WE'VE DESIGNED</span>
             </div>
             <h2 class="section-heading__title section-heading__title--light">
@@ -537,10 +537,10 @@
             </h2>
           </div>
           <div class="section-heading__right">
-            <a href="#" class="primary-btn">
-              <span class="text">VIEW ALL PROJECT</span>
+            <a href="project.html" class="primary-btn">
+              <span class="text">VIEW ALL PROJECTS</span>
               <span class="icon-wrapper">
-                <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path
                     d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z" />
                 </svg>
@@ -554,12 +554,12 @@
             <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-1.png" alt="Living Room Design" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
-                src="assets/img/icon/top-left-overlay.svg" alt="overlay" />
+                src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
               <img class="portfolio__item-corner portfolio__item-corner--bottom-right"
-                src="assets/img/icon/bottom-right-overlay.svg" alt="overlay" />
+                src="assets/img/icon/bottom-right-overlay.svg" alt="Icon" />
               <div class="portfolio__item-info">
                 <div>
-                  <h3 class="portfolio__item-title">Open Planning Plan</h3>
+                  <h3 class="portfolio__item-title">Open Planning Suite</h3>
                   <span class="portfolio__item-category">Interior Planning</span>
                 </div>
                 <span class="portfolio__item-year">2025</span>
@@ -571,9 +571,9 @@
             <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-2.png" alt="Entrance Hall Design" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
-                src="assets/img/icon/top-left-overlay.svg" alt="overlay" />
+                src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
               <img class="portfolio__item-corner portfolio__item-corner--bottom-right"
-                src="assets/img/icon/bottom-right-overlay.svg" alt="overlay" />
+                src="assets/img/icon/bottom-right-overlay.svg" alt="Icon" />
               <div class="portfolio__item-info">
                 <div>
                   <h3 class="portfolio__item-title">
@@ -590,9 +590,9 @@
             <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-3.png" alt="Open Plan Living Space" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
-                src="assets/img/icon/top-left-overlay.svg" alt="overlay" />
+                src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
               <img class="portfolio__item-corner portfolio__item-corner--bottom-right"
-                src="assets/img/icon/bottom-right-overlay.svg" alt="overlay" />
+                src="assets/img/icon/bottom-right-overlay.svg" alt="Icon" />
               <div class="portfolio__item-info">
                 <div>
                   <h3 class="portfolio__item-title">
@@ -609,9 +609,9 @@
             <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-4.png" alt="Home Office Design" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
-                src="assets/img/icon/top-left-overlay.svg" alt="overlay" />
+                src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
               <img class="portfolio__item-corner portfolio__item-corner--bottom-right"
-                src="assets/img/icon/bottom-right-overlay.svg" alt="overlay" />
+                src="assets/img/icon/bottom-right-overlay.svg" alt="Icon" />
               <div class="portfolio__item-info">
                 <div>
                   <h3 class="portfolio__item-title">
@@ -628,9 +628,9 @@
             <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-5.png" alt="Luxury Living Room" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
-                src="assets/img/icon/top-left-overlay.svg" alt="overlay" />
+                src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
               <img class="portfolio__item-corner portfolio__item-corner--bottom-right"
-                src="assets/img/icon/bottom-right-overlay.svg" alt="overlay" />
+                src="assets/img/icon/bottom-right-overlay.svg" alt="Icon" />
               <div class="portfolio__item-info">
                 <div>
                   <h3 class="portfolio__item-title">
@@ -654,9 +654,9 @@
       <div class="container">
         <div class="section-heading section-heading--center section-heading--animated">
           <div class="section-heading__subtitle">
-            <span class="section-heading__subtitle-line"></span>
+            <span class="section-heading__subtitle-line" aria-hidden="true"></span>
             <span class="section-heading__subtitle-text">OUR SERVICES</span>
-            <span class="section-heading__subtitle-line"></span>
+            <span class="section-heading__subtitle-line" aria-hidden="true"></span>
           </div>
           <h2 class="section-heading__title section-heading__title--light">
             Design Solution Made For Living
@@ -669,9 +669,9 @@
               <h3 class="service__item-title">Residential Interiors</h3>
               <div class="service__item-icon-wrap">
                 <img class="service__item-icon service__item-icon--open" src="assets/img/icon/active-accordion.svg"
-                  alt="Expand" />
+                  alt="Icon" />
                 <img class="service__item-icon service__item-icon--close" src="assets/img/icon/accordion.svg"
-                  alt="Collapse" />
+                  alt="Icon" />
               </div>
             </div>
             <div class="service__item-collapse">
@@ -699,9 +699,9 @@
               <h3 class="service__item-title">Commercial Interiors</h3>
               <div class="service__item-icon-wrap">
                 <img class="service__item-icon service__item-icon--open" src="assets/img/icon/active-accordion.svg"
-                  alt="Expand" />
+                  alt="Icon" />
                 <img class="service__item-icon service__item-icon--close" src="assets/img/icon/accordion.svg"
-                  alt="Collapse" />
+                  alt="Icon" />
               </div>
             </div>
             <div class="service__item-collapse">
@@ -729,9 +729,9 @@
               <h3 class="service__item-title">Space Planning</h3>
               <div class="service__item-icon-wrap">
                 <img class="service__item-icon service__item-icon--open" src="assets/img/icon/active-accordion.svg"
-                  alt="Expand" />
+                  alt="Icon" />
                 <img class="service__item-icon service__item-icon--close" src="assets/img/icon/accordion.svg"
-                  alt="Collapse" />
+                  alt="Icon" />
               </div>
             </div>
             <div class="service__item-collapse">
@@ -759,9 +759,9 @@
               <h3 class="service__item-title">Custom Furniture Design</h3>
               <div class="service__item-icon-wrap">
                 <img class="service__item-icon service__item-icon--open" src="assets/img/icon/active-accordion.svg"
-                  alt="Expand" />
+                  alt="Icon" />
                 <img class="service__item-icon service__item-icon--close" src="assets/img/icon/accordion.svg"
-                  alt="Collapse" />
+                  alt="Icon" />
               </div>
             </div>
             <div class="service__item-collapse">
@@ -788,9 +788,9 @@
               <h3 class="service__item-title">3D Visualization</h3>
               <div class="service__item-icon-wrap">
                 <img class="service__item-icon service__item-icon--open" src="assets/img/icon/active-accordion.svg"
-                  alt="Expand" />
+                  alt="Icon" />
                 <img class="service__item-icon service__item-icon--close" src="assets/img/icon/accordion.svg"
-                  alt="Collapse" />
+                  alt="Icon" />
               </div>
             </div>
             <div class="service__item-collapse">
@@ -826,9 +826,9 @@
         <div class="container">
           <div class="section-heading section-heading--center section-heading--light our-approach__heading">
             <div class="section-heading__subtitle">
-              <span class="section-heading__subtitle-line"></span>
+              <span class="section-heading__subtitle-line" aria-hidden="true"></span>
               <span class="section-heading__subtitle-text">OUR APPROACH</span>
-              <span class="section-heading__subtitle-line"></span>
+              <span class="section-heading__subtitle-line" aria-hidden="true"></span>
             </div>
             <h2
               class="section-heading__title section-heading__title--light section-heading__title--white our-approach__title">
@@ -840,7 +840,7 @@
           <div class="our-approach__card">
             <div class="our-approach__card-header">
               <h3 class="our-approach__card-title">Space First</h3>
-              <div class="our-approach__card-slashes">
+              <div class="our-approach__card-slashes" aria-hidden="true">
                 <span>/</span><span class="our-approach__card-slash--muted">/////</span>
               </div>
             </div>
@@ -854,42 +854,42 @@
           <div class="our-approach__card">
             <div class="our-approach__card-header">
               <h3 class="our-approach__card-title">Concept Sketches</h3>
-              <div class="our-approach__card-slashes">
+              <div class="our-approach__card-slashes" aria-hidden="true">
                 <span>//</span><span class="our-approach__card-slash--muted">////</span>
               </div>
             </div>
             <p class="our-approach__card-desc">
-              We observe how natural light, proportions, and flow interact
-              in your space across different times of the day before
-              creating the initial visual layout.
+              We translate early spatial ideas into hand-drawn concepts,
+              zoning studies, and curated mood boards that align layout
+              with your daily routine.
             </p>
           </div>
 
           <div class="our-approach__card">
             <div class="our-approach__card-header">
               <h3 class="our-approach__card-title">Authentic Materials</h3>
-              <div class="our-approach__card-slashes">
+              <div class="our-approach__card-slashes" aria-hidden="true">
                 <span>///</span><span class="our-approach__card-slash--muted">///</span>
               </div>
             </div>
             <p class="our-approach__card-desc">
-              We observe how natural light, proportions, and flow interact
-              in your space across different times of the day before
-              creating the initial visual layout.
+              We select enduring natural stones, warm timber veneers, and
+              tactile textiles that age gracefully and bring depth to
+              every room.
             </p>
           </div>
 
           <div class="our-approach__card">
             <div class="our-approach__card-header">
               <h3 class="our-approach__card-title">Custom Craftsmanship</h3>
-              <div class="our-approach__card-slashes">
+              <div class="our-approach__card-slashes" aria-hidden="true">
                 <span>////</span><span class="our-approach__card-slash--muted">//</span>
               </div>
             </div>
             <p class="our-approach__card-desc">
-              We observe how natural light, proportions, and flow interact
-              in your space across different times of the day before
-              creating the initial visual layout.
+              We collaborate with skilled artisans and joiners to fabricate
+              bespoke cabinetry, architectural millwork, and built-in
+              furniture tailored to your interior.
             </p>
           </div>
 
@@ -898,28 +898,28 @@
               <h3 class="our-approach__card-title">
                 Lighting Architecture
               </h3>
-              <div class="our-approach__card-slashes">
+              <div class="our-approach__card-slashes" aria-hidden="true">
                 <span>/////</span><span class="our-approach__card-slash--muted">/</span>
               </div>
             </div>
             <p class="our-approach__card-desc">
-              We observe how natural light, proportions, and flow interact
-              in your space across different times of the day before
-              creating the initial visual layout.
+              We layer ambient, task, and accent illumination to sculpt
+              architectural volumes, enhance textures, and shift smoothly
+              from day to evening.
             </p>
           </div>
 
           <div class="our-approach__card">
             <div class="our-approach__card-header">
               <h3 class="our-approach__card-title">Seamless Execution</h3>
-              <div class="our-approach__card-slashes">
+              <div class="our-approach__card-slashes" aria-hidden="true">
                 <span>//////</span>
               </div>
             </div>
             <p class="our-approach__card-desc">
-              We observe how natural light, proportions, and flow interact
-              in your space across different times of the day before
-              creating the initial visual layout.
+              We oversee technical documentation, contractor coordination,
+              site supervision, and final styling so your completed space
+              matches every approved detail.
             </p>
           </div>
         </div>
@@ -936,7 +936,7 @@
           <div class="testimonial__heading-wrap">
             <div class="section-heading testimonial__heading section-heading--animated">
               <div class="section-heading__subtitle">
-                <span class="section-heading__subtitle-line"></span>
+                <span class="section-heading__subtitle-line" aria-hidden="true"></span>
                 <span class="section-heading__subtitle-text">TESTIMONIAL</span>
               </div>
               <h2 class="section-heading__title section-heading__title--light">
@@ -948,10 +948,10 @@
             <div class="testimonial__slider">
               <div class="testimonial__slide testimonial__slide--active">
                 <p class="testimonial__quote">
-                  “From Initial Spatial Planning To Final Styling, The
-                  Entire Journey Seamless. They Balanced Luxury Materials
+                  &ldquo;From Initial Spatial Planning To Final Styling, The
+                  Entire Journey Was Seamless. They Balanced Luxury Materials
                   With Function Perfectly And Handed Over Our Home Ahead Of
-                  Schedule.”
+                  Schedule.&rdquo;
                 </p>
                 <div class="testimonial__author-info">
                   <h3 class="testimonial__author-name">Jonaid Islam</h3>
@@ -961,10 +961,10 @@
 
               <div class="testimonial__slide">
                 <p class="testimonial__quote">
-                  “Working With This Team Was A Transformative Experience.
+                  &ldquo;Working With This Team Was A Transformative Experience.
                   Every Detail Was Considered, From The Material Selection
                   To The Final Finish. Our Office Space Now Reflects Our
-                  Brand Perfectly.”
+                  Brand Perfectly.&rdquo;
                 </p>
                 <div class="testimonial__author-info">
                   <h3 class="testimonial__author-name">Sohaib Islam</h3>
@@ -974,10 +974,10 @@
 
               <div class="testimonial__slide">
                 <p class="testimonial__quote">
-                  “Exceptional Craftsmanship And A Truly Collaborative
+                  &ldquo;Exceptional Craftsmanship And A Truly Collaborative
                   Process. They Listened To Our Vision And Delivered Beyond
                   Expectations, Turning Our Space Into Something
-                  Extraordinary.”
+                  Extraordinary.&rdquo;
                 </p>
                 <div class="testimonial__author-info">
                   <h3 class="testimonial__author-name">Jobair Hasan</h3>
@@ -987,7 +987,7 @@
             </div>
 
             <div class="testimonial__author-wrap">
-              <span class="testimonial__divider-line"></span>
+              <span class="testimonial__divider-line" aria-hidden="true"></span>
               <div class="testimonial__dots-btn">
                 <span class="testimonial__dot testimonial__dot--active" data-index="0"></span>
                 <span class="testimonial__dot" data-index="1"></span>
@@ -1009,7 +1009,7 @@
             </div>
             <div class="testimonial__client-card testimonial__client-card--text">
               <p class="testimonial__client-text">
-                TRUSTED BY LEADING REAL ESTATE & LUXURY BOUTIQUES
+                TRUSTED BY LEADING REAL ESTATE &amp; LUXURY BOUTIQUES
               </p>
             </div>
             <div class="testimonial__client-card">
@@ -1039,9 +1039,9 @@
       <div class="container">
         <div class="section-heading section-heading--center section-heading--animated">
           <div class="section-heading__subtitle">
-            <span class="section-heading__subtitle-line"></span>
+            <span class="section-heading__subtitle-line" aria-hidden="true"></span>
             <span class="section-heading__subtitle-text">HOW WE WORK</span>
-            <span class="section-heading__subtitle-line"></span>
+            <span class="section-heading__subtitle-line" aria-hidden="true"></span>
           </div>
           <h2 class="section-heading__title section-heading__title--light">
             Crafting Spaces Elevating Living
@@ -1054,17 +1054,17 @@
             <div class="how-we-work__card-inner">
               <div class="how-we-work__card-top">
                 <span class="how-we-work__step">01 / Listen</span>
-                <h3 class="how-we-work__card-title">Vision & Discovery</h3>
+                <h3 class="how-we-work__card-title">Vision &amp; Discovery</h3>
               </div>
               <div class="how-we-work__card-icon-wrap">
-                <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-1.svg" alt="Vision & Discovery" />
+                <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-1.svg" alt="Icon" />
               </div>
               <div class="how-we-work__card-bottom">
                 <p class="how-we-work__card-desc">
-                  Deep dive into your lifestyle, spatial needs and design
-                  aspirations Site measurement and functional assessment.
+                  Deep dive into your lifestyle, spatial needs, and design
+                  aspirations. Site measurement and functional assessment.
                 </p>
-                <span class="how-we-work__timeline-badge">Weeks 1 — 3</span>
+                <span class="how-we-work__timeline-badge">Weeks 1 &mdash; 3</span>
               </div>
             </div>
           </div>
@@ -1072,17 +1072,17 @@
             <div class="how-we-work__card-inner">
               <div class="how-we-work__card-top">
                 <span class="how-we-work__step">02 / Draw</span>
-                <h3 class="how-we-work__card-title">Concept & Layout</h3>
+                <h3 class="how-we-work__card-title">Concept &amp; Layout</h3>
               </div>
               <div class="how-we-work__card-icon-wrap">
-                <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-2.svg" alt="Concept & Layout" />
+                <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-2.svg" alt="Icon" />
               </div>
               <div class="how-we-work__card-bottom">
                 <p class="how-we-work__card-desc">
                   Mood boards, 3D visualizations, material selection, and
                   custom furniture layouts tailored to your lifestyle.
                 </p>
-                <span class="how-we-work__timeline-badge">Weeks 4 — 8</span>
+                <span class="how-we-work__timeline-badge">Weeks 4 &mdash; 8</span>
               </div>
             </div>
           </div>
@@ -1091,19 +1091,19 @@
               <div class="how-we-work__card-top">
                 <span class="how-we-work__step">03 / Refine</span>
                 <h3 class="how-we-work__card-title">
-                  Technical & Sourcing
+                  Technical &amp; Sourcing
                 </h3>
               </div>
               <div class="how-we-work__card-icon-wrap">
                 <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-3.svg"
-                  alt="Technical & Sourcing" />
+                  alt="Icon" />
               </div>
               <div class="how-we-work__card-bottom">
                 <p class="how-we-work__card-desc">
-                  Architectural drawing lighting plans, bespoke joinery
+                  Architectural drawings, lighting plans, bespoke joinery
                   specs, and direct procurement of premium finishes.
                 </p>
-                <span class="how-we-work__timeline-badge">Weeks 9 — 14</span>
+                <span class="how-we-work__timeline-badge">Weeks 9 &mdash; 14</span>
               </div>
             </div>
           </div>
@@ -1112,19 +1112,19 @@
               <div class="how-we-work__card-top">
                 <span class="how-we-work__step">04 / Transform</span>
                 <h3 class="how-we-work__card-title">
-                  Execution & Handover
+                  Execution &amp; Handover
                 </h3>
               </div>
               <div class="how-we-work__card-icon-wrap">
                 <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-4.svg"
-                  alt="Execution & Handover" />
+                  alt="Icon" />
               </div>
               <div class="how-we-work__card-bottom">
                 <p class="how-we-work__card-desc">
                   On-site management, contractor coordination, final
                   styling, and seamless delivery of your completed space.
                 </p>
-                <span class="how-we-work__timeline-badge">Months 4 — 8</span>
+                <span class="how-we-work__timeline-badge">Months 4 &mdash; 8</span>
               </div>
             </div>
           </div>
@@ -1133,12 +1133,12 @@
               <div class="how-we-work__card-top">
                 <span class="how-we-work__step">05 / Perfect</span>
                 <h3 class="how-we-work__card-title">
-                  Styling & Final Review
+                  Styling &amp; Final Review
                 </h3>
               </div>
               <div class="how-we-work__card-icon-wrap">
                 <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-1.svg"
-                  alt="Styling & Final Review" />
+                  alt="Icon" />
               </div>
               <div class="how-we-work__card-bottom">
                 <p class="how-we-work__card-desc">
@@ -1154,12 +1154,12 @@
               <div class="how-we-work__card-top">
                 <span class="how-we-work__step">06 / Support</span>
                 <h3 class="how-we-work__card-title">
-                  Aftercare & Warranty
+                  Aftercare &amp; Warranty
                 </h3>
               </div>
               <div class="how-we-work__card-icon-wrap">
                 <img class="how-we-work__card-icon" src="assets/img/icon/how-we-work-2.svg"
-                  alt="Aftercare & Warranty" />
+                  alt="Icon" />
               </div>
               <div class="how-we-work__card-bottom">
                 <p class="how-we-work__card-desc">
@@ -1184,18 +1184,18 @@
           <div class="section-heading section-heading--animated">
             <div class="section-heading__left">
               <div class="section-heading__subtitle">
-                <span class="section-heading__subtitle-line"></span>
-                <span class="section-heading__subtitle-text">BLOG & INSIGHTS</span>
+                <span class="section-heading__subtitle-line" aria-hidden="true"></span>
+                <span class="section-heading__subtitle-text">BLOG &amp; INSIGHTS</span>
               </div>
               <h2 class="section-heading__title section-heading__title--light">
-                Latest News & Articles
+                Latest News &amp; Articles
               </h2>
             </div>
             <div class="section-heading__right">
-              <a href="#" class="primary-btn">
-                <span class="text">VIEW ALL BLOG</span>
+              <a href="blog.html" class="primary-btn">
+                <span class="text">VIEW ALL BLOGS</span>
                 <span class="icon-wrapper">
-                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                       d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z" />
                   </svg>
@@ -1212,9 +1212,9 @@
                   alt="Curating Timeless Materials And Bespoke Finishes" />
               </a>
               <div class="blog__featured-overlay"></div>
-              <div class="blog__curl-wrap">
+              <div class="blog__curl-wrap" aria-hidden="true">
                 <span class="blog__curl-arrow">
-                  <img src="assets/img/icon/btn-arrow.svg" alt="arrow" />
+                  <img src="assets/img/icon/btn-arrow.svg" alt="Icon" />
                 </span>
                 <div class="blog__curl"></div>
               </div>
@@ -1224,7 +1224,7 @@
                   <a href="blog-details.html">Curating Timeless Materials And Bespoke Finishes</a>
                 </h3>
                 <div class="blog__meta">
-                  <span class="blog__category">Styling & Decor</span>
+                  <span class="blog__category">Styling &amp; Decor</span>
                   <span class="blog__date">Jul 18, 2026</span>
                 </div>
               </div>
@@ -1236,9 +1236,9 @@
                   aria-label="Luxury Interior Spaces Designed For Living">
                   <img class="blog__card-img" src="assets/img/blog/blog-2.png"
                     alt="Luxury Interior Spaces Designed For Living" />
-                  <div class="blog__curl-wrap">
+                  <div class="blog__curl-wrap" aria-hidden="true">
                     <span class="blog__curl-arrow">
-                      <img src="assets/img/icon/btn-arrow.svg" alt="arrow" />
+                      <img src="assets/img/icon/btn-arrow.svg" alt="Icon" />
                     </span>
                     <div class="blog__curl"></div>
                   </div>
@@ -1259,12 +1259,12 @@
 
               <div class="blog__card">
                 <a href="blog-details.html" class="blog__card-img-wrap"
-                  aria-label="Thoughtful Spatial That Maximize Elegance">
+                  aria-label="Thoughtful Spatial Layouts That Maximize Elegance">
                   <img class="blog__card-img" src="assets/img/blog/blog-3.png"
-                    alt="Thoughtful Spatial That Maximize Elegance" />
-                  <div class="blog__curl-wrap">
+                    alt="Thoughtful Spatial Layouts That Maximize Elegance" />
+                  <div class="blog__curl-wrap" aria-hidden="true">
                     <span class="blog__curl-arrow">
-                      <img src="assets/img/icon/btn-arrow.svg" alt="arrow" />
+                      <img src="assets/img/icon/btn-arrow.svg" alt="Icon" />
                     </span>
                     <div class="blog__curl"></div>
                   </div>
@@ -1273,7 +1273,7 @@
                   <div class="blog__card-top">
                     <span class="blog__author">By Admin</span>
                     <h3 class="blog__card-title">
-                      <a href="blog-details.html">Thoughtful Spatial That Maximize Elegance</a>
+                      <a href="blog-details.html">Thoughtful Spatial Layouts That Maximize Elegance</a>
                     </h3>
                   </div>
                   <div class="blog__meta">
@@ -1289,11 +1289,11 @@
       <div class="ak-height-120 ak-height-lg-60"></div>
     </section>
     <!-- End Blog Section -->
-  </div>
+  </main>
 
   <!-- Start Footer Section -->
   <footer class="footer-dark">
-    <span class="footer-dark__watermark">AKEST</span>
+    <span class="footer-dark__watermark" aria-hidden="true">AKEST</span>
     <div class="ak-height-120 ak-height-lg-60"></div>
     <div class="container">
       <div class="footer-dark__inner">
@@ -1306,10 +1306,10 @@
               We're here to answer all your questions. Fill out our contact
               form and we'll connect you with the people who can help.
             </p>
-            <a href="contact-us.html" class="outline-btn">
+            <a href="contact.html" class="outline-btn">
               <span class="text">CONTACT US</span>
               <span class="icon-wrapper">
-                <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path
                     d="M13.6875 6.8125L8.6875 11.8125C8.3125 12.2188 7.65625 12.2188 7.28125 11.8125C6.875 11.4375 6.875 10.7812 7.28125 10.4062L10.5625 7.09375H1C0.4375 7.09375 0 6.65625 0 6.09375C0 5.5625 0.4375 5.09375 1 5.09375H10.5625L7.28125 1.8125C6.875 1.4375 6.875 0.78125 7.28125 0.40625C7.65625 0 8.3125 0 8.6875 0.40625L13.6875 5.40625C14.0938 5.78125 14.0938 6.4375 13.6875 6.8125Z" />
                 </svg>
@@ -1322,32 +1322,32 @@
             <span class="footer-dark__title-bar"></span>
             <ul class="footer-dark__list">
               <li>
-                <a href="services-details.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="service-details.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>Space Planning</span>
                 </a>
               </li>
               <li>
-                <a href="services-details.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="service-details.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>Residential Design</span>
                 </a>
               </li>
               <li>
-                <a href="services-details.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="service-details.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>Commercial Interiors</span>
                 </a>
               </li>
               <li>
-                <a href="services-details.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
-                  <span>Furniture & Selection</span>
+                <a href="service-details.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
+                  <span>Furniture &amp; Selection</span>
                 </a>
               </li>
               <li>
-                <a href="services-details.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="service-details.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>3D Rendering</span>
                 </a>
               </li>
@@ -1360,31 +1360,31 @@
             <ul class="footer-dark__list">
               <li>
                 <a href="index.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>Home</span>
                 </a>
               </li>
               <li>
                 <a href="about-us.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>About Us</span>
                 </a>
               </li>
               <li>
-                <a href="services.html" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="service.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>Services</span>
                 </a>
               </li>
               <li>
-                <a href="#" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="project.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>Pages</span>
                 </a>
               </li>
               <li>
-                <a href="#" class="footer-dark__link">
-                  <span class="footer-dark__link-icon">&#62;</span>
+                <a href="blog.html" class="footer-dark__link">
+                  <span class="footer-dark__link-icon" aria-hidden="true">&#62;</span>
                   <span>News</span>
                 </a>
               </li>
@@ -1419,12 +1419,12 @@
 
         <div class="footer-dark__newsletter">
           <h3 class="footer-dark__newsletter-title">
-            Sign Up Today To Get The Latest Inspiration & Insights
+            Sign Up Today To Get The Latest Inspiration &amp; Insights
           </h3>
           <form class="footer-dark__newsletter-form" action="#" method="post">
-            <input type="email" class="footer-dark__newsletter-input" placeholder="Enter your Email" required />
+            <input type="email" class="footer-dark__newsletter-input" placeholder="Enter your Email" aria-label="Email address" required />
             <button type="submit" class="footer-dark__newsletter-btn" aria-label="Subscribe">
-              <img src="assets/img/icon/gmail.svg" alt="Gmail" />
+              <img src="assets/img/icon/gmail.svg" alt="Icon" />
             </button>
           </form>
         </div>
@@ -1437,16 +1437,16 @@
           </p>
           <div class="footer-dark__socials">
             <a href="#" class="footer-dark__social-link" aria-label="Facebook">
-              <i class="fa-brands fa-facebook-f"></i>
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
             <a href="#" class="footer-dark__social-link" aria-label="Twitter">
-              <i class="fa-brands fa-twitter"></i>
+              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
             </a>
             <a href="#" class="footer-dark__social-link" aria-label="Instagram">
-              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
             <a href="#" class="footer-dark__social-link" aria-label="Pinterest">
-              <i class="fa-brands fa-pinterest-p"></i>
+              <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -1456,7 +1456,7 @@
   <!-- End Footer Section -->
 
   <!-- Start Scrollup -->
-  <span class="ak-scrollup" role="button" tabindex="0" aria-label="Scroll to top">
+  <button type="button" class="ak-scrollup" aria-label="Scroll to top">
     <svg class="ak-scrollup__progress" viewBox="0 0 52 52" aria-hidden="true">
       <circle class="ak-scrollup__track" cx="26" cy="26" r="24" />
       <circle class="ak-scrollup__bar" cx="26" cy="26" r="24" />
@@ -1465,7 +1465,7 @@
       xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M0 10L1.7625 11.7625L8.75 4.7875V20H11.25V4.7875L18.225 11.775L20 10L10 0L0 10Z" fill="currentColor" />
     </svg>
-  </span>
+  </button>
   <!-- End Scrollup -->
 
   <!-- Start Video Popup -->
@@ -1476,10 +1476,10 @@
       <div class="ak-video-popup-container">
         <div class="ak-video-popup-align">
           <div class="embed-responsive embed-responsive-16by9">
-            <iframe class="embed-responsive-item" src="about:blank"></iframe>
+            <iframe class="embed-responsive-item" src="about:blank" title="Video player"></iframe>
           </div>
         </div>
-        <div class="ak-video-popup-close"></div>
+        <button type="button" class="ak-video-popup-close" aria-label="Close video modal"></button>
       </div>
     </div>
   </div>
