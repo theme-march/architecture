@@ -722,6 +722,8 @@
     var $section = $(".service-construction");
     if (!$section.length) return;
 
+    var $pinWrap = $section.closest(".service-construction-pin");
+    var $triggerEl = $pinWrap.length ? $pinWrap : $section;
     var $imgItems = $section.find(".service-construction__img-item");
     var $listItems = $section.find(".service-construction__list-item");
     var $panels = $section.find(".service-construction__panel");
@@ -733,7 +735,22 @@
     var pendingIndex = null;
     var isClickScrolling = false;
     var st = null;
-    var pinDistance = 900;
+    var pinDistance = 1350;
+
+    function getStickyMetrics() {
+      var sectionH = $section.outerHeight() || 795;
+      var stickyTop = parseFloat($section.css("top"));
+      if (isNaN(stickyTop)) {
+        stickyTop = Math.max(
+          0,
+          Math.round(($window.innerHeight() - sectionH) / 2),
+        );
+      }
+      return {
+        sectionH: sectionH,
+        stickyTop: stickyTop,
+      };
+    }
 
     $section.find(".service-construction__list").attr("role", "tablist");
     $listItems.each(function (i) {
@@ -1054,11 +1071,15 @@
     ) {
       gsap.matchMedia().add("(min-width: 992px)", function () {
         st = ScrollTrigger.create({
-          trigger: $section[0],
-          start: "center center",
-          end: "+=" + pinDistance,
-          pin: true,
-          pinSpacing: true,
+          trigger: $triggerEl[0],
+          start: function () {
+            return "top " + getStickyMetrics().stickyTop + "px";
+          },
+          end: function () {
+            var m = getStickyMetrics();
+            return "bottom " + (m.stickyTop + m.sectionH) + "px";
+          },
+          pin: false,
           invalidateOnRefresh: true,
           onUpdate: function (self) {
             if (isClickScrolling) return;
@@ -1120,8 +1141,9 @@
 
           var targetProgressMap = [0, 0.37, 0.67, 0.95];
           var targetProgress = targetProgressMap[targetIndex] || 0;
+          var activeRange = st.end - st.start;
           var targetScroll = Math.round(
-            st.start + targetProgress * pinDistance,
+            st.start + targetProgress * (activeRange > 0 ? activeRange : pinDistance),
           );
           var clearClickLock = function () {
             setTimeout(function () {

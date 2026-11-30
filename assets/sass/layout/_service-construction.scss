@@ -3,11 +3,29 @@
 /*--------------------------------------------------------------
   39. Service Construction
 ----------------------------------------------------------------*/
+.service-construction-pin {
+  @include respond-min(lg) {
+    position: relative;
+
+    &::after {
+      content: "";
+      display: block;
+      height: 1350px;
+      pointer-events: none;
+    }
+  }
+}
+
 .service-construction {
   display: flex;
   align-items: stretch;
   background-color: var(--title-color);
   position: relative;
+
+  @include respond-min(lg) {
+    position: sticky;
+    top: max(0px, calc(50vh - 397.5px));
+  }
 
   @include respond(lg) {
     flex-direction: column;
