@@ -8,9 +8,6 @@
   align-items: stretch;
   background-color: var(--title-color);
   position: relative;
-  contain: layout style;
-  will-change: transform;
-  backface-visibility: hidden;
 
   @include respond(lg) {
     flex-direction: column;
@@ -249,7 +246,6 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    contain: strict;
   }
 
   &__img-item {
@@ -258,8 +254,7 @@
     left: 0;
     width: 100%;
     overflow: hidden;
-    transform: translateZ(0);
-    will-change: transform, clip-path, opacity;
+    will-change: transform, opacity;
 
     &:first-child {
       top: 0;

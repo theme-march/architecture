@@ -27,7 +27,6 @@
 
   &__item {
     padding: 40px 0 0;
-    container-type: inline-size;
 
     &:first-child {
       border-top: 1px solid var(--border-color);
@@ -103,19 +102,21 @@
   &__image-wrap {
     position: relative;
     overflow: hidden;
-    width: 72%;
+    width: 100%;
     margin-left: auto;
     margin-right: auto;
     height: 520px;
-    border-radius: 6px;
-    will-change: width, border-radius;
+    border-radius: 4px;
+    clip-path: inset(0% 14% 0% 14% round 12px);
+    will-change: clip-path;
     display: flex;
     justify-content: center;
     align-items: center;
 
     @include respond(md) {
-      width: 92%;
-      border-radius: 10px;
+      width: 100%;
+      border-radius: 4px;
+      clip-path: inset(0% 4% 0% 4% round 10px);
       height: 330px;
     }
 
@@ -123,9 +124,15 @@
       height: 220px;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      clip-path: none;
+    }
+
     &:hover {
       .portfolio-architecture__view-btn-wrap {
         opacity: 1;
+        mix-blend-mode: screen;
+        pointer-events: auto;
 
         .circle-btn {
           transform: translate(-50%, -50%) scale(1);
@@ -136,27 +143,12 @@
 
   &__image {
     position: relative;
-    width: calc(100vw - 60px);
-    width: 100cqi;
-    min-width: 100cqi;
-    max-width: none;
+    width: 100%;
     height: 130%;
     object-fit: cover;
     display: block;
     flex-shrink: 0;
     will-change: transform;
-
-    @include respond(md) {
-      width: calc(100vw - 30px);
-      width: 100cqi;
-      min-width: 100cqi;
-    }
-
-    @include respond(sm) {
-      width: calc(100vw - 24px);
-      width: 100cqi;
-      min-width: 100cqi;
-    }
   }
 
   &__view-btn-wrap {
@@ -164,9 +156,8 @@
     top: 0;
     left: 0;
     opacity: 0;
-    mix-blend-mode: screen;
+    pointer-events: none;
     transition: opacity 0.35s ease;
-    will-change: transform;
     z-index: 2;
 
     .circle-btn {

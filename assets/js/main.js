@@ -7,7 +7,7 @@
 |--------------------------------------------------------------------------
 | TABLE OF CONTENTS:
 |--------------------------------------------------------------------------
-| 0. Smooth Scroll (Lenis) & Initialization
+| 0. Initialization & GSAP Registration
 | 1. Preloader
 | 2. Nav Sidebar & Active Navigation State
 | 3. Sticky Header
@@ -33,13 +33,13 @@
   "use strict";
 
   /*--------------------------------------------------------------
-  0. Smooth Scroll (Lenis) & Initialization
+  0. Initialization & GSAP Registration
   --------------------------------------------------------------*/
   var $window = $(window);
   var $document = $(document);
   var $body = $("body");
-  var lenisInstance = null;
   var scrollTicking = false;
+  var cachedMaxScroll = 0;
   var reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
@@ -47,6 +47,10 @@
   $.exists = function (selector) {
     return $(selector).length > 0;
   };
+
+  function syncMaxScroll() {
+    cachedMaxScroll = Math.max(0, $document.height() - $window.height());
+  }
 
   function registerGsapPlugins() {
     if (typeof gsap === "undefined") return;
@@ -66,37 +70,6 @@
     }
   }
 
-  function initLenis() {
-    if (typeof Lenis === "undefined" || reduceMotion) return;
-
-    lenisInstance = new Lenis({
-      lerp: 0.08,
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1.2,
-      smoothTouch: false,
-      infinite: false,
-    });
-
-    if (typeof gsap !== "undefined") {
-      if (typeof ScrollTrigger !== "undefined") {
-        lenisInstance.on("scroll", ScrollTrigger.update);
-      }
-      gsap.ticker.add(function (time) {
-        lenisInstance.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-      return;
-    }
-
-    function raf(time) {
-      lenisInstance.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-
   function initScripts() {
     navSidebar();
     initActiveNav();
@@ -113,20 +86,30 @@
     scrollParallax();
     circleBtnEffects();
     initScrollReveals();
+    initVideoVisibility();
     footerParallax();
     titleAnimation();
     typewriterAnimation();
     navRollingText();
+    syncMaxScroll();
+    if (window.ResizeObserver && document.body) {
+      new ResizeObserver(syncMaxScroll).observe(document.body);
+    }
   }
 
   registerGsapPlugins();
-  initLenis();
 
   if (document.readyState === "loading") {
     $document.on("DOMContentLoaded", initScripts);
   } else {
     initScripts();
   }
+
+  if (typeof ScrollTrigger !== "undefined") {
+    ScrollTrigger.addEventListener("refresh", syncMaxScroll);
+  }
+
+  $window.on("resize.akest", syncMaxScroll);
 
   $window.on("scroll.akest", function () {
     if (scrollTicking) return;
@@ -138,6 +121,7 @@
   });
 
   $window.on("load.akest", function () {
+    syncMaxScroll();
     $window.trigger("scroll");
     $window.trigger("resize");
     preloader();
@@ -359,13 +343,6 @@
 
     handleSticky($window.scrollTop());
 
-    if (lenisInstance) {
-      lenisInstance.on("scroll", function (e) {
-        handleSticky(e.scroll);
-      });
-      return;
-    }
-
     $window.on("scroll.stickyHeader", function () {
       if (stickyTicking) return;
       stickyTicking = true;
@@ -418,9 +395,6 @@
       $popup.removeClass("active").attr("aria-hidden", "true");
       $html.removeClass("overflow-hidden");
       $iframe.attr("src", "about:blank");
-      if (lenisInstance) {
-        lenisInstance.start();
-      }
       if (lastTrigger) {
         $(lastTrigger).trigger("focus");
         lastTrigger = null;
@@ -439,9 +413,6 @@
       $iframe.attr("src", embedUrl);
       $popup.addClass("active").attr("aria-hidden", "false");
       $html.addClass("overflow-hidden");
-      if (lenisInstance) {
-        lenisInstance.stop();
-      }
       $closeBtn.trigger("focus");
     });
 
@@ -466,33 +437,39 @@
   5. Scroll Up
   --------------------------------------------------------------*/
   var $scrollUpBtn = null;
+  var lastScrollProgress = "";
+  var isScrollUpShown = false;
 
   function scrollToTop(e) {
     e.preventDefault();
-    if (lenisInstance) {
-      lenisInstance.scrollTo(0);
-      return;
-    }
     $("html, body")
       .stop(true)
       .animate({ scrollTop: 0 }, reduceMotion ? 0 : 600);
   }
 
-  function showScrollUp(e) {
+  function showScrollUp() {
     if (!$scrollUpBtn || !$scrollUpBtn.length) {
       $scrollUpBtn = $(".ak-scrollup").first();
     }
     if (!$scrollUpBtn.length) return;
 
-    var scrollTop =
-      e && typeof e.scroll === "number" ? e.scroll : $window.scrollTop();
-    var maxScroll = $document.height() - $window.height();
+    var scrollTop = $window.scrollTop();
     var progress =
-      maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+      cachedMaxScroll > 0
+        ? Math.min(Math.max(scrollTop / cachedMaxScroll, 0), 1)
+        : 0;
+    var progressStr = progress.toFixed(4);
+    var shouldShow = scrollTop >= 350;
 
-    $scrollUpBtn
-      .css("--scroll-progress", progress.toFixed(4))
-      .toggleClass("ak-scrollup-show", scrollTop >= 350);
+    if (progressStr !== lastScrollProgress) {
+      lastScrollProgress = progressStr;
+      $scrollUpBtn.css("--scroll-progress", progressStr);
+    }
+
+    if (shouldShow !== isScrollUpShown) {
+      isScrollUpShown = shouldShow;
+      $scrollUpBtn.toggleClass("ak-scrollup-show", shouldShow);
+    }
   }
 
   function scrollUp() {
@@ -503,10 +480,6 @@
       if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
       scrollToTop(e);
     });
-
-    if (lenisInstance) {
-      lenisInstance.on("scroll", showScrollUp);
-    }
   }
 
   /*--------------------------------------------------------------
@@ -1156,16 +1129,9 @@
             }, 40);
           };
 
-          if (lenisInstance) {
-            lenisInstance.scrollTo(targetScroll, {
-              duration: 0.5,
-              onComplete: clearClickLock,
-            });
-          } else {
-            $("html, body")
-              .stop(true)
-              .animate({ scrollTop: targetScroll }, 500, clearClickLock);
-          }
+          $("html, body")
+            .stop(true)
+            .animate({ scrollTop: targetScroll }, 500, clearClickLock);
         } else {
           pendingIndex = null;
           goToTab(targetIndex);
@@ -1411,6 +1377,9 @@
         };
       };
       var bounds = getBounds();
+      ScrollTrigger.addEventListener("refreshInit", function () {
+        bounds = getBounds();
+      });
       var getShift = function ($item) {
         var h = $item.outerHeight();
         var ratio = (h - bounds.min) / Math.max(1, bounds.max - bounds.min);
@@ -1426,7 +1395,6 @@
           $img[0],
           {
             y: function () {
-              bounds = getBounds();
               return -getShift($item);
             },
           },
@@ -1454,11 +1422,11 @@
         bindScrubParallax(
           ".portfolio-architecture__image-wrap",
           null,
-          { width: "72%", borderRadius: "12px" },
-          { width: "100%", borderRadius: "4px" },
+          { clipPath: "inset(0% 14% 0% 14% round 12px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 4px)" },
           "top 96%",
           "top 50%",
-          true,
+          false,
         );
 
         var $hero = $(".hero-architecture");
@@ -1499,11 +1467,11 @@
         bindScrubParallax(
           ".portfolio-architecture__image-wrap",
           null,
-          { width: "92%", borderRadius: "10px" },
-          { width: "100%", borderRadius: "4px" },
+          { clipPath: "inset(0% 4% 0% 4% round 10px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 4px)" },
           "top 96%",
           "top 50%",
-          true,
+          false,
         );
       });
 
@@ -1565,12 +1533,12 @@
           gsap.fromTo(
             $cards.slice(0, 2).toArray(),
             { y: 0 },
-            { y: 160, ease: "none", scrollTrigger: triggerCfg },
+            { y: 160, ease: "none", force3D: true, scrollTrigger: triggerCfg },
           );
           gsap.fromTo(
             $cards.slice(2).toArray(),
             { y: 0 },
-            { y: -160, ease: "none", scrollTrigger: triggerCfg },
+            { y: -160, ease: "none", force3D: true, scrollTrigger: triggerCfg },
           );
         }
 
@@ -1735,6 +1703,8 @@
       current = index;
     }
 
+    var isSliderVisible = true;
+
     function stopAuto() {
       if (autoTimer) {
         clearInterval(autoTimer);
@@ -1744,13 +1714,30 @@
 
     function startAuto() {
       stopAuto();
-      if (reduceMotion || total <= 1) return;
+      if (reduceMotion || total <= 1 || !isSliderVisible) return;
       autoTimer = setInterval(function () {
         goTo((current + 1) % total);
       }, 5000);
     }
 
-    startAuto();
+    if (typeof IntersectionObserver !== "undefined") {
+      var sliderObserver = new IntersectionObserver(
+        function (entries) {
+          $.each(entries, function (_, entry) {
+            isSliderVisible = entry.isIntersecting;
+            if (isSliderVisible) {
+              startAuto();
+            } else {
+              stopAuto();
+            }
+          });
+        },
+        { threshold: 0.05 },
+      );
+      sliderObserver.observe($slider[0]);
+    } else {
+      startAuto();
+    }
 
     $document.on(
       "mouseenter focusin",
@@ -1997,6 +1984,62 @@
         observer.observe(this);
       });
     });
+  }
+
+  function initVideoVisibility() {
+    var $videos = $("video[autoplay]");
+    var $spinners = $(
+      ".choose-us-construction__circle-svg, .begin-a-brief__marquee-track, .play-story-btn__ripple, .play-video-btn__ripple",
+    );
+    if (
+      (!$videos.length && !$spinners.length) ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+
+    if ($videos.length) {
+      var videoObserver = new IntersectionObserver(
+        function (entries) {
+          $.each(entries, function (_, entry) {
+            var video = entry.target;
+            if (entry.isIntersecting) {
+              if (video.paused) {
+                var playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                  playPromise.catch(function () {});
+                }
+              }
+            } else if (!video.paused) {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.05 },
+      );
+
+      $videos.each(function () {
+        videoObserver.observe(this);
+      });
+    }
+
+    if ($spinners.length) {
+      var spinnerObserver = new IntersectionObserver(
+        function (entries) {
+          $.each(entries, function (_, entry) {
+            $(entry.target).css(
+              "animation-play-state",
+              entry.isIntersecting ? "running" : "paused",
+            );
+          });
+        },
+        { threshold: 0.01 },
+      );
+
+      $spinners.each(function () {
+        spinnerObserver.observe(this);
+      });
+    }
   }
 
   /*--------------------------------------------------------------

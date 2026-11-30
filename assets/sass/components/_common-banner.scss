@@ -160,7 +160,6 @@
   .common-breadcrumb {
     opacity: 0;
     transform: translateY(30px);
-    will-change: opacity, transform;
     transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -168,14 +167,12 @@
   .common-banner__title {
     opacity: 0;
     transform: translateY(38px);
-    will-change: opacity, transform;
     transition: opacity 0.85s cubic-bezier(0.25, 1, 0.5, 1),
       transform 0.85s cubic-bezier(0.25, 1, 0.5, 1);
   }
 
   .common-banner__element {
     clip-path: inset(0 100% 0 0);
-    will-change: clip-path;
     transition: clip-path 1.15s cubic-bezier(0.25, 1, 0.5, 1);
   }
 

@@ -1,8 +1,7 @@
-@use "../abstracts" as *;
-
 /*--------------------------------------------------------------
-  18. About Architecture Section
+18. About Architecture Section
 ----------------------------------------------------------------*/
+@use "../abstracts" as *;
 
 .about-architecture {
   position: relative;
@@ -171,7 +170,6 @@
         opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1),
         filter 0.7s cubic-bezier(0.25, 1, 0.5, 1),
         transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-      will-change: opacity, filter, transform;
 
       @for $i from 1 through 30 {
         &:nth-child(#{$i}) {
@@ -216,7 +214,6 @@
       width: fit-content;
       max-width: 100%;
       clip-path: inset(0 100% 0 0);
-      will-change: clip-path;
       transition: clip-path 0.85s cubic-bezier(0.25, 1, 0.5, 1);
 
       &:nth-child(1) {

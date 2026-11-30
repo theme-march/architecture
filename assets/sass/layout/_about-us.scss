@@ -79,7 +79,6 @@
       width: fit-content;
       max-width: 100%;
       clip-path: inset(0 100% 0 0);
-      will-change: clip-path;
       transition: clip-path 0.85s cubic-bezier(0.25, 1, 0.5, 1);
 
       &:nth-child(1) {

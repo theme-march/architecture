@@ -178,7 +178,6 @@
     .hero-construction__badge {
       opacity: 0;
       transform: translateY(-20px);
-      will-change: transform, opacity;
       transition:
         opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
         transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -187,7 +186,6 @@
     .hero-construction__title {
       opacity: 0;
       transform: translateY(35px);
-      will-change: transform, opacity;
       transition:
         opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1),
         transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
@@ -197,7 +195,6 @@
       display: inline-block;
       opacity: 0;
       transform: translateY(15px);
-      will-change: transform, opacity;
       transition:
         opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
         transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
@@ -208,7 +205,6 @@
       width: fit-content;
       max-width: 100%;
       clip-path: inset(0 100% 0 0);
-      will-change: clip-path;
       transition: clip-path 0.85s cubic-bezier(0.25, 1, 0.5, 1);
 
       &:nth-child(1) {
@@ -242,7 +238,6 @@
     .hero-construction__btn {
       opacity: 0;
       transform: translateY(20px);
-      will-change: transform, opacity;
       transition:
         opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
         transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
@@ -250,13 +245,11 @@
 
     .hero-construction__person-bg {
       clip-path: inset(100% 0 0 0);
-      will-change: clip-path;
       transition: clip-path 1.1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .hero-construction__person {
       clip-path: inset(100% 0 0 0);
-      will-change: clip-path;
       transition: clip-path 1.15s cubic-bezier(0.16, 1, 0.3, 1);
     }
 

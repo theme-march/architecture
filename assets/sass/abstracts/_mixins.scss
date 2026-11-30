@@ -60,7 +60,6 @@
       line-height: inherit;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
       transition-delay: calc(var(--char-i, 0) * 0.026s);
-      will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }

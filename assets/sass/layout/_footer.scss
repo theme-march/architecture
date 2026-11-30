@@ -1018,7 +1018,6 @@ body.has-footer-parallax {
     width: 100%;
     z-index: 0;
     transform: translateZ(0);
-    will-change: transform;
     contain: layout paint;
 
     @include respond(md) {
@@ -1026,7 +1025,6 @@ body.has-footer-parallax {
       bottom: auto;
       left: auto;
       transform: none;
-      will-change: auto;
       contain: none;
     }
   }
@@ -1034,6 +1032,7 @@ body.has-footer-parallax {
   .page-reveal-wrap {
     position: relative;
     z-index: 1;
+    isolation: isolate;
     background-color: var(--body-bg-color);
 
     @include respond(md) {
