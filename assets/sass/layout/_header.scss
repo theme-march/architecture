@@ -770,8 +770,10 @@
     margin-left: auto;
     margin-right: auto;
     padding: 0 40px;
-    background-color: color-mix(in srgb, var(--black-color), transparent 58%);
+    background-color: color-mix(in srgb, var(--white-color), transparent 80%);
     border: 1px solid color-mix(in srgb, var(--white-color), transparent 86%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     transition:
       background-color 0.4s ease,
       border-color 0.4s ease,
@@ -792,6 +794,8 @@
     .header-floating__box {
       background-color: var(--black-color);
       border-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       box-shadow: 0 10px 30px
         color-mix(in srgb, var(--black-color), transparent 50%);
     }
