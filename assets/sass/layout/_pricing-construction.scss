@@ -88,6 +88,10 @@
     font-weight: 600;
     line-height: 57px;
     color: var(--heading-color-three);
+    
+    @include respond(md) {
+      font-size: 40px;
+    }
   }
 
   &__amount {
@@ -97,7 +101,7 @@
     color: var(--heading-color-three);
 
     @include respond(md) {
-      font-size: 52px;
+      font-size: 40px;
     }
   }
 
