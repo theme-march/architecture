@@ -68,6 +68,34 @@
     grid-row: 1 / -1;
     position: relative;
     width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(50px);
+    transition:
+      opacity 0.45s cubic-bezier(0.45, 0, 0.55, 1),
+      transform 0.45s cubic-bezier(0.45, 0, 0.55, 1),
+      visibility 0.45s;
+
+    &--prev {
+      transform: translateX(-50px);
+    }
+
+    &--active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+      transition:
+        opacity 0.55s cubic-bezier(0.45, 0, 0.55, 1) 0.15s,
+        transform 0.55s cubic-bezier(0.45, 0, 0.55, 1) 0.15s,
+        visibility 0s linear 0.15s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+      transition: none;
+    }
   }
 
   &__quote {

@@ -2032,7 +2032,10 @@ kbd {
 .ak-video-popup.active {
   left: 0;
   transition-delay: 0s;
-  left: 0;
+}
+
+html:has(.ak-video-popup.active) {
+  overflow: hidden;
 }
 
 .ak-video-popup-overlay {
@@ -7958,6 +7961,27 @@ body.has-footer-parallax .page-reveal-wrap {
   grid-row: 1/-1;
   position: relative;
   width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(50px);
+  transition: opacity 0.45s cubic-bezier(0.45, 0, 0.55, 1), transform 0.45s cubic-bezier(0.45, 0, 0.55, 1), visibility 0.45s;
+}
+.testimonial__slide--prev {
+  transform: translateX(-50px);
+}
+.testimonial__slide--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition: opacity 0.55s cubic-bezier(0.45, 0, 0.55, 1) 0.15s, transform 0.55s cubic-bezier(0.45, 0, 0.55, 1) 0.15s, visibility 0s linear 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial__slide {
+    transform: none;
+    transition: none;
+  }
 }
 .testimonial__quote {
   font-family: var(--heading-font-family);

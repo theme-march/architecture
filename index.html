@@ -550,7 +550,7 @@
 
         <div class="portfolio__grid">
           <a href="project-details.html" class="portfolio__item">
-            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-1.png" alt="Living Room Design" decoding="async" />
+            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-1.png" alt="Living Room Design" decoding="async" data-parallax-y="25" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
                 src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
@@ -567,7 +567,7 @@
           </a>
 
           <a href="project-details.html" class="portfolio__item">
-            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-2.png" alt="Entrance Hall Design" decoding="async" />
+            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-2.png" alt="Entrance Hall Design" decoding="async" data-parallax-y="25" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
                 src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
@@ -586,7 +586,7 @@
           </a>
 
           <a href="project-details.html" class="portfolio__item portfolio__item--wide">
-            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-3.png" alt="Open Plan Living Space" decoding="async" />
+            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-3.png" alt="Open Plan Living Space" decoding="async" data-parallax-y="25" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
                 src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
@@ -605,7 +605,7 @@
           </a>
 
           <a href="project-details.html" class="portfolio__item">
-            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-4.png" alt="Home Office Design" decoding="async" />
+            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-4.png" alt="Home Office Design" decoding="async" data-parallax-y="25" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
                 src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
@@ -624,7 +624,7 @@
           </a>
 
           <a href="project-details.html" class="portfolio__item">
-            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-5.png" alt="Luxury Living Room" decoding="async" />
+            <img class="portfolio__item-img" src="assets/img/portfolio/portfolio-5.png" alt="Luxury Living Room" decoding="async" data-parallax-y="25" />
             <div class="portfolio__item-overlay">
               <img class="portfolio__item-corner portfolio__item-corner--top-left"
                 src="assets/img/icon/top-left-overlay.svg" alt="Icon" />
@@ -819,7 +819,7 @@
 
     <!-- Start Our Approach Section -->
     <section class="our-approach">
-      <img class="our-approach__bg" src="assets/img/bg/our-approach-bg.png" alt="Our Approach Background" decoding="async" />
+      <img class="our-approach__bg" src="assets/img/bg/our-approach-bg.png" alt="Our Approach Background" decoding="async" data-parallax-y="6" data-parallax-start="top 75%" data-parallax-end="bottom 25%" />
       <div class="our-approach__content">
         <div class="ak-height-120 ak-height-lg-60"></div>
         <div class="container">
@@ -945,7 +945,7 @@
           </div>
           <div class="testimonial__content">
             <div class="testimonial__slider">
-              <div class="testimonial__slide testimonial__slide--active">
+              <div class="testimonial__slide testimonial__slide--active" aria-hidden="false">
                 <p class="testimonial__quote">
                   &ldquo;From Initial Spatial Planning To Final Styling, The
                   Entire Journey Was Seamless. They Balanced Luxury Materials
@@ -958,7 +958,7 @@
                 </div>
               </div>
 
-              <div class="testimonial__slide">
+              <div class="testimonial__slide" aria-hidden="true">
                 <p class="testimonial__quote">
                   &ldquo;Working With This Team Was A Transformative Experience.
                   Every Detail Was Considered, From The Material Selection
@@ -971,7 +971,7 @@
                 </div>
               </div>
 
-              <div class="testimonial__slide">
+              <div class="testimonial__slide" aria-hidden="true">
                 <p class="testimonial__quote">
                   &ldquo;Exceptional Craftsmanship And A Truly Collaborative
                   Process. They Listened To Our Vision And Delivered Beyond
@@ -988,9 +988,9 @@
             <div class="testimonial__author-wrap">
               <span class="testimonial__divider-line" aria-hidden="true"></span>
               <div class="testimonial__dots-btn">
-                <span class="testimonial__dot testimonial__dot--active" data-index="0"></span>
-                <span class="testimonial__dot" data-index="1"></span>
-                <span class="testimonial__dot" data-index="2"></span>
+                <span class="testimonial__dot testimonial__dot--active" data-index="0" role="button" tabindex="0" aria-label="Go to testimonial 1" aria-pressed="true"></span>
+                <span class="testimonial__dot" data-index="1" role="button" tabindex="0" aria-label="Go to testimonial 2" aria-pressed="false"></span>
+                <span class="testimonial__dot" data-index="2" role="button" tabindex="0" aria-label="Go to testimonial 3" aria-pressed="false"></span>
               </div>
             </div>
           </div>
@@ -1208,7 +1208,7 @@
               <a href="blog-details.html" class="blog__featured-img-link"
                 aria-label="Curating Timeless Materials And Bespoke Finishes">
                 <img class="blog__featured-img" src="assets/img/blog/blog-1.png"
-                  alt="Curating Timeless Materials And Bespoke Finishes" decoding="async" />
+                  alt="Curating Timeless Materials And Bespoke Finishes" decoding="async" data-parallax-y="10" data-parallax-trigger=".blog__featured-card" />
               </a>
               <div class="blog__featured-overlay"></div>
               <div class="blog__curl-wrap" aria-hidden="true">
@@ -1234,7 +1234,7 @@
                 <a href="blog-details.html" class="blog__card-img-wrap"
                   aria-label="Luxury Interior Spaces Designed For Living">
                   <img class="blog__card-img" src="assets/img/blog/blog-2.png"
-                    alt="Luxury Interior Spaces Designed For Living" decoding="async" />
+                    alt="Luxury Interior Spaces Designed For Living" decoding="async" data-parallax-y="10" />
                   <div class="blog__curl-wrap" aria-hidden="true">
                     <span class="blog__curl-arrow">
                       <img src="assets/img/icon/btn-arrow.svg" alt="Icon" />
@@ -1260,7 +1260,7 @@
                 <a href="blog-details.html" class="blog__card-img-wrap"
                   aria-label="Thoughtful Spatial Layouts That Maximize Elegance">
                   <img class="blog__card-img" src="assets/img/blog/blog-3.png"
-                    alt="Thoughtful Spatial Layouts That Maximize Elegance" decoding="async" />
+                    alt="Thoughtful Spatial Layouts That Maximize Elegance" decoding="async" data-parallax-y="10" />
                   <div class="blog__curl-wrap" aria-hidden="true">
                     <span class="blog__curl-arrow">
                       <img src="assets/img/icon/btn-arrow.svg" alt="Icon" />
@@ -1468,7 +1468,7 @@
   <!-- End Scrollup -->
 
   <!-- Start Video Popup -->
-  <div class="ak-video-popup">
+  <div class="ak-video-popup" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="ak-video-popup-overlay"></div>
     <div class="ak-video-popup-content">
       <div class="ak-video-popup-layer"></div>

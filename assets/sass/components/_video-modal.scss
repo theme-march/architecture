@@ -27,7 +27,10 @@
 .ak-video-popup.active {
   left: 0;
   transition-delay: 0s;
-  left: 0;
+}
+
+html:has(.ak-video-popup.active) {
+  overflow: hidden;
 }
 
 .ak-video-popup-overlay {
