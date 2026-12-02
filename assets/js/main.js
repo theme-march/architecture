@@ -59,9 +59,6 @@
     if (typeof ScrollTrigger !== "undefined") {
       plugins.push(ScrollTrigger);
     }
-    if (typeof ScrollToPlugin !== "undefined") {
-      plugins.push(ScrollToPlugin);
-    }
     if (typeof SplitText !== "undefined") {
       plugins.push(SplitText);
     }
