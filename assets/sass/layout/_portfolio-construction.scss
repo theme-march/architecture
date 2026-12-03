@@ -112,6 +112,7 @@
   &__item {
     position: relative;
     overflow: hidden;
+    will-change: transform;
 
     &--1 {
       grid-column: 1 / 3;

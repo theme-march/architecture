@@ -241,9 +241,13 @@
       $("#navSidebarClose").trigger("focus");
     });
 
-    $document.on("click", "#navSidebarClose, .nav-sidebar__overlay", function () {
-      closeSidebar();
-    });
+    $document.on(
+      "click",
+      "#navSidebarClose, .nav-sidebar__overlay",
+      function () {
+        closeSidebar();
+      },
+    );
 
     $document.on("keydown.navSidebar", function (e) {
       if (e.key === "Escape") {
@@ -714,7 +718,9 @@
     var st = null;
     var pinDistance = 1350;
 
+    var cachedStickyMetrics = null;
     function getStickyMetrics() {
+      if (cachedStickyMetrics) return cachedStickyMetrics;
       var sectionH = $section.outerHeight() || 795;
       var stickyTop = parseFloat($section.css("top"));
       if (isNaN(stickyTop)) {
@@ -723,11 +729,15 @@
           Math.round(($window.innerHeight() - sectionH) / 2),
         );
       }
-      return {
+      cachedStickyMetrics = {
         sectionH: sectionH,
         stickyTop: stickyTop,
       };
+      return cachedStickyMetrics;
     }
+    $window.on("resize.stickyMetrics", function () {
+      cachedStickyMetrics = null;
+    });
 
     $section.find(".service-construction__list").attr("role", "tablist");
     $listItems.each(function (i) {
@@ -815,12 +825,15 @@
       var yExit = isForward ? -35 : 35;
       var yEnter = isForward ? 35 : -35;
 
-      $panels.not($currentActive).not($nextActive).each(function () {
-        gsap.killTweensOf(this);
-        $(this)
-          .removeClass("service-construction__panel--active")
-          .removeAttr("style");
-      });
+      $panels
+        .not($currentActive)
+        .not($nextActive)
+        .each(function () {
+          gsap.killTweensOf(this);
+          $(this)
+            .removeClass("service-construction__panel--active")
+            .removeAttr("style");
+        });
 
       $currentActive.css({
         position: "absolute",
@@ -1120,7 +1133,8 @@
           var targetProgress = targetProgressMap[targetIndex] || 0;
           var activeRange = st.end - st.start;
           var targetScroll = Math.round(
-            st.start + targetProgress * (activeRange > 0 ? activeRange : pinDistance),
+            st.start +
+              targetProgress * (activeRange > 0 ? activeRange : pinDistance),
           );
           var clearClickLock = function () {
             setTimeout(function () {
@@ -1281,7 +1295,7 @@
         trigger: ($trigger.length ? $trigger : $el)[0],
         start: opts.start || "top bottom",
         end: opts.end || "bottom top",
-        scrub: true,
+        scrub: 0.3,
         invalidateOnRefresh: !!opts.invalidate,
       };
       var toVars = $.extend({}, opts.to, { ease: "none", scrollTrigger: st });
@@ -1337,27 +1351,42 @@
         };
       };
       var bounds = getBounds();
+      var shiftCache = new Map();
+
+      function calculateShifts() {
+        shiftCache.clear();
+        $conItems.each(function () {
+          var $item = $(this);
+          var h = $item.outerHeight();
+          var ratio = (h - bounds.min) / Math.max(1, bounds.max - bounds.min);
+          var shift = Math.round(Math.min(h * 0.23, 42 + 48 * ratio));
+          shiftCache.set($item[0], shift);
+        });
+      }
+      calculateShifts();
+
       ScrollTrigger.addEventListener("refreshInit", function () {
         bounds = getBounds();
+        calculateShifts();
       });
 
       $conItems.each(function () {
         var $item = $(this);
         var $img = $item.find(".portfolio-construction__img");
         if (!$img.length) return;
-        var getShift = function () {
-          var h = $item.outerHeight();
-          var ratio = (h - bounds.min) / Math.max(1, bounds.max - bounds.min);
-          return Math.round(Math.min(h * 0.23, 42 + 48 * ratio));
-        };
+        var itemEl = $item[0];
         scrubTo($img, {
           $trigger: $item,
           from: {
             y: function () {
-              return -getShift();
+              return -(shiftCache.get(itemEl) || 0);
             },
           },
-          to: { y: getShift },
+          to: {
+            y: function () {
+              return shiftCache.get(itemEl) || 0;
+            },
+          },
           invalidate: true,
         });
       });
@@ -1449,7 +1478,7 @@
                 end: "top top",
                 pin: true,
                 pinSpacing: false,
-                scrub: true,
+                scrub: 0.3,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
               },
@@ -1477,7 +1506,7 @@
               trigger: $grid[0],
               start: "top 55%",
               end: "bottom 5%",
-              scrub: true,
+              scrub: 0.3,
             };
             var t1 = gsap.fromTo(
               $cards.slice(0, 2).toArray(),
@@ -1566,9 +1595,7 @@
         .removeClass("testimonial__slide--active")
         .attr("aria-hidden", "true");
 
-      $in
-        .addClass("testimonial__slide--active")
-        .attr("aria-hidden", "false");
+      $in.addClass("testimonial__slide--active").attr("aria-hidden", "false");
 
       $dots
         .removeClass("testimonial__dot--active")
@@ -1673,7 +1700,7 @@
         },
         pin: true,
         pinSpacing: true,
-        scrub: true,
+        scrub: 0.3,
         animation: tween,
         invalidateOnRefresh: true,
       });
@@ -1770,12 +1797,16 @@
 
     syncLayoutMode();
 
-    $document.on("click keydown", ".vision-to-structure__text-line", function (e) {
-      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
-      if (e.type === "keydown") e.preventDefault();
-      if (!mobileQuery.matches) return;
-      activateLineOnMobile($(this), true);
-    });
+    $document.on(
+      "click keydown",
+      ".vision-to-structure__text-line",
+      function (e) {
+        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+        if (e.type === "keydown") e.preventDefault();
+        if (!mobileQuery.matches) return;
+        activateLineOnMobile($(this), true);
+      },
+    );
 
     $document.on(
       "mousemove.visionHover",
@@ -2065,9 +2096,7 @@
       var $link = $(this);
       if ($link.find(".roll-text").length) return;
 
-      var $labelSpan = $link
-        .find("span:not(.footer-dark__link-icon)")
-        .first();
+      var $labelSpan = $link.find("span:not(.footer-dark__link-icon)").first();
       if ($labelSpan.length) {
         var spanText = $.trim($labelSpan.text());
         if (!spanText) return;

@@ -11,11 +11,11 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 30px;
     align-items: start;
-    
+
     @include respond(lg) {
       grid-template-columns: repeat(2, 1fr);
     }
-    
+
     @include respond(sm) {
       grid-template-columns: 1fr;
       gap: 30px;
@@ -32,6 +32,7 @@
     overflow: hidden;
     position: relative;
     display: block;
+    will-change: transform;
   }
 
   &__curl-wrap {
@@ -144,7 +145,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    scale: 1.48;
+    transform: scale(1.48);
     will-change: transform;
     @include respond(sm) {
       max-height: 200px;
