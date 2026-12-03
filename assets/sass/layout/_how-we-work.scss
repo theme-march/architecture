@@ -25,6 +25,12 @@
   padding-left: max(15px, calc((100vw - 1320px) / 2 + 15px));
   user-select: none;
   -webkit-user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
 
   @include respond(md) {
     padding-left: 15px;
@@ -158,7 +164,7 @@
   line-height: 26px;
   color: var(--body-color);
   margin-bottom: 30px;
-  
+
   @include respond(lg) {
     margin-bottom: 20px;
   }

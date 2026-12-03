@@ -76,6 +76,7 @@
     initAccordions();
     testimonialSlider();
     howWeWorkHorizontalScroll();
+    howWeWorkDragScroll();
     visionToStructureHover();
     funfactCounter();
     serviceConstructionTabs();
@@ -1709,6 +1710,176 @@
         if (st) st.kill();
         if (tween) tween.kill();
         gsap.set(track, { clearProps: "transform" });
+      };
+    });
+  }
+
+  function howWeWorkDragScroll() {
+    var $track = $(".how-we-work__track");
+    if (!$track.length) return;
+
+    var $wrap = $(".how-we-work__track-wrap");
+    if (!$wrap.length) return;
+
+    if (typeof gsap === "undefined" || typeof gsap.matchMedia !== "function") {
+      return;
+    }
+
+    gsap.matchMedia().add("(max-width: 991px)", function () {
+      var track = $track[0];
+      var wrap = $wrap[0];
+      var trackScrollWidth = track.scrollWidth;
+      var wrapClientWidth = wrap.clientWidth;
+
+      if (trackScrollWidth <= wrapClientWidth) {
+        return;
+      }
+
+      var isDragging = false;
+      var startX = 0;
+      var currentX = 0;
+      var velocityTracker = [];
+      var momentumRAF = null;
+
+      function getMinX() {
+        return -(track.scrollWidth - wrap.clientWidth);
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function updateTransform(x) {
+        currentX = clamp(x, getMinX(), 0);
+        $track.css("transform", "translateX(" + currentX + "px)");
+      }
+
+      function recordVelocity(x, time) {
+        velocityTracker.push({ x: x, time: time });
+        if (velocityTracker.length > 5) {
+          velocityTracker.shift();
+        }
+      }
+
+      function calculateVelocity() {
+        if (velocityTracker.length < 2) return 0;
+        var first = velocityTracker[0];
+        var last = velocityTracker[velocityTracker.length - 1];
+        var deltaX = last.x - first.x;
+        var deltaTime = last.time - first.time;
+        return deltaTime > 0 ? deltaX / deltaTime : 0;
+      }
+
+      function startMomentum(velocity) {
+        if (momentumRAF !== null) {
+          cancelAnimationFrame(momentumRAF);
+        }
+
+        var vel = velocity;
+
+        function momentumStep() {
+          vel *= 0.93;
+          if (Math.abs(vel) < 0.5) {
+            momentumRAF = null;
+            return;
+          }
+          updateTransform(currentX + vel);
+          momentumRAF = requestAnimationFrame(momentumStep);
+        }
+
+        momentumStep();
+      }
+
+      function stopMomentum() {
+        if (momentumRAF !== null) {
+          cancelAnimationFrame(momentumRAF);
+          momentumRAF = null;
+        }
+      }
+
+      function handleStart(clientX) {
+        stopMomentum();
+        isDragging = true;
+        startX = clientX - currentX;
+        velocityTracker = [];
+        recordVelocity(clientX, performance.now());
+      }
+
+      function handleMove(clientX) {
+        if (!isDragging) return;
+        var delta = clientX - startX;
+        updateTransform(delta);
+        recordVelocity(clientX, performance.now());
+        if (!$wrap.hasClass("is-dragging")) {
+          $wrap.addClass("is-dragging");
+        }
+      }
+
+      function handleEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        $wrap.removeClass("is-dragging");
+        var velocity = calculateVelocity();
+        startMomentum(velocity);
+      }
+
+      $document.on(
+        "mousedown.howWeWorkDrag",
+        ".how-we-work__track-wrap",
+        function (e) {
+          e.preventDefault();
+          handleStart(e.clientX);
+        },
+      );
+
+      $document.on("mousemove.howWeWorkDrag", function (e) {
+        if (!isDragging) return;
+        handleMove(e.clientX);
+      });
+
+      $document.on(
+        "mouseup.howWeWorkDrag mouseleave.howWeWorkDrag",
+        function () {
+          handleEnd();
+        },
+      );
+
+      $document.on(
+        "touchstart.howWeWorkDrag",
+        ".how-we-work__track-wrap",
+        function (e) {
+          var touch = e.originalEvent.touches[0];
+          if (!touch) return;
+          handleStart(touch.clientX);
+        },
+      );
+
+      $document.on("touchmove.howWeWorkDrag", function (e) {
+        if (!isDragging) return;
+        var touch = e.originalEvent.touches[0];
+        if (!touch) return;
+        handleMove(touch.clientX);
+      });
+
+      $document.on(
+        "touchend.howWeWorkDrag touchcancel.howWeWorkDrag",
+        function () {
+          handleEnd();
+        },
+      );
+
+      $document.on("keydown.howWeWorkDrag", function (e) {
+        if (e.key === "Escape") {
+          stopMomentum();
+          handleEnd();
+        }
+      });
+
+      return function () {
+        $document.off(".howWeWorkDrag");
+        stopMomentum();
+        $wrap.removeClass("is-dragging");
+        $track.css("transform", "");
       };
     });
   }
