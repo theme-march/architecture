@@ -372,9 +372,12 @@
     font-weight: 600;
     line-height: 46px;
     margin-bottom: 10px;
+    @include respond(lg) {
+      font-size: 30px;
+      line-height: 36px;
+    }
     @include respond(md) {
       font-size: 26px;
-      line-height: 36px;
     }
   }
 

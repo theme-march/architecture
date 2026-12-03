@@ -34,6 +34,9 @@
     line-height: 46px;
     margin-bottom: 10px;
     
+    @include respond(lg) {
+      font-size: 30px;
+    }
     @include respond(md) {
       font-size: 26px;
       line-height: 30px;
@@ -137,9 +140,12 @@
     color: var(--white-color);
     margin-bottom: 10px;
 
+    @include respond(lg) {
+      font-size: 30px;
+      line-height: 30px;
+    }
     @include respond(md) {
       font-size: 26px;
-      line-height: 30px;
     }
   }
 
