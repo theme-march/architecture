@@ -1295,7 +1295,7 @@
         trigger: ($trigger.length ? $trigger : $el)[0],
         start: opts.start || "top bottom",
         end: opts.end || "bottom top",
-        scrub: 0.3,
+        scrub: 0.1,
         invalidateOnRefresh: !!opts.invalidate,
       };
       var toVars = $.extend({}, opts.to, { ease: "none", scrollTrigger: st });
@@ -1478,7 +1478,7 @@
                 end: "top top",
                 pin: true,
                 pinSpacing: false,
-                scrub: 0.3,
+                scrub: 0.1,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
               },
@@ -1506,7 +1506,7 @@
               trigger: $grid[0],
               start: "top 55%",
               end: "bottom 5%",
-              scrub: 0.3,
+              scrub: 0.1,
             };
             var t1 = gsap.fromTo(
               $cards.slice(0, 2).toArray(),
@@ -1700,7 +1700,7 @@
         },
         pin: true,
         pinSpacing: true,
-        scrub: 0.3,
+        scrub: 0.1,
         animation: tween,
         invalidateOnRefresh: true,
       });
