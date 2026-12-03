@@ -8122,11 +8122,15 @@ body.has-footer-parallax .page-reveal-wrap {
   padding-left: max(15px, (100vw - 1320px) / 2 + 15px);
   user-select: none;
   -webkit-user-select: none;
-  cursor: grab;
-  touch-action: pan-y;
 }
-.how-we-work__track-wrap.is-dragging {
-  cursor: grabbing;
+@media (max-width: 992px) {
+  .how-we-work__track-wrap {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .how-we-work__track-wrap.is-dragging {
+    cursor: grabbing;
+  }
 }
 @media (max-width: 768px) {
   .how-we-work__track-wrap {

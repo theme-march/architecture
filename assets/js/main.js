@@ -1856,6 +1856,7 @@
 
       $document.on("touchmove.howWeWorkDrag", function (e) {
         if (!isDragging) return;
+        e.preventDefault();
         var touch = e.originalEvent.touches[0];
         if (!touch) return;
         handleMove(touch.clientX);
