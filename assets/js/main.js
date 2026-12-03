@@ -1854,14 +1854,6 @@
         },
       );
 
-      $document.on("touchmove.howWeWorkDrag", function (e) {
-        if (!isDragging) return;
-        e.preventDefault();
-        var touch = e.originalEvent.touches[0];
-        if (!touch) return;
-        handleMove(touch.clientX);
-      });
-
       $document.on(
         "touchend.howWeWorkDrag touchcancel.howWeWorkDrag",
         function () {
@@ -1876,8 +1868,21 @@
         }
       });
 
+      var touchMoveHandler = function (e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        var touch = e.touches[0];
+        if (!touch) return;
+        handleMove(touch.clientX);
+      };
+
+      document.addEventListener("touchmove", touchMoveHandler, {
+        passive: false,
+      });
+
       return function () {
         $document.off(".howWeWorkDrag");
+        document.removeEventListener("touchmove", touchMoveHandler);
         stopMomentum();
         $wrap.removeClass("is-dragging");
         $track.css("transform", "");
