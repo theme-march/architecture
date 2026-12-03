@@ -113,6 +113,7 @@
     position: relative;
     overflow: hidden;
     will-change: transform;
+    transform: translateZ(0);
 
     &--1 {
       grid-column: 1 / 3;

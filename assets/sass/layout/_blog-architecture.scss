@@ -33,6 +33,7 @@
     position: relative;
     display: block;
     will-change: transform;
+    transform: translateZ(0);
   }
 
   &__curl-wrap {
