@@ -550,6 +550,10 @@
         selector: ".about-architecture__description",
         lineClass: "about-architecture__line",
       },
+      {
+        selector: ".about-construction__desc",
+        lineClass: "about-construction__line",
+      },
     ];
 
     function splitElement($el, lineClass) {
