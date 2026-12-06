@@ -30,6 +30,11 @@
 
     &:first-child {
       border-top: 1px solid var(--border-color);
+
+      @include respond(sm) {
+        border-top: none;
+        padding-top: 0;
+      }
     }
 
     &:last-child {
@@ -62,10 +67,11 @@
     font-weight: 600;
     line-height: 36px;
     padding-top: 10px;
-
+    
     @include respond(md) {
       font-size: 22px;
       line-height: 28px;
+      padding-top: 0;
     }
   }
 

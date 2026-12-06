@@ -128,7 +128,7 @@
     transition: padding 0.3s ease;
 
     &:has(.accordion-button:not(.collapsed)) {
-      padding: 8px;
+      padding: 3px;
 
       .faq-construction__trigger-icon {
         background-color: var(--primary-color);

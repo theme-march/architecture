@@ -287,6 +287,23 @@
       }
     });
 
+    $sidebar.find(".nav-sidebar__item--has-children").each(function () {
+      var $item = $(this);
+      var $sub = $item.find("> .nav-sidebar__sub");
+      if (
+        $item.hasClass("nav-sidebar__item--expanded") ||
+        $item.find(".active").length
+      ) {
+        $item.addClass("nav-sidebar__item--expanded");
+        $item
+          .find("> .nav-sidebar__item-row > .nav-sidebar__arrow")
+          .attr("aria-expanded", "true");
+        $sub.show();
+      } else {
+        $sub.hide();
+      }
+    });
+
     $document.on("click", ".nav-sidebar__arrow", function () {
       var $arrow = $(this);
       var $item = $arrow.closest(".nav-sidebar__item--has-children");
@@ -299,7 +316,11 @@
 
       $item.toggleClass("nav-sidebar__item--expanded", willExpand);
       $arrow.attr("aria-expanded", willExpand ? "true" : "false");
-      $item.find("> .nav-sidebar__sub").slideToggle(220);
+      if (willExpand) {
+        $item.find("> .nav-sidebar__sub").stop(true, true).slideDown(220);
+      } else {
+        $item.find("> .nav-sidebar__sub").stop(true, true).slideUp(220);
+      }
     });
   }
 
