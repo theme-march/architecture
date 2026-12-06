@@ -186,6 +186,7 @@
     height: 2px;
     background-color: color-mix(in srgb, var(--white-color), transparent 80%);
     flex-shrink: 0;
+    transition: width 0.3s ease, background-color 0.3s ease;
 
     &--active {
       width: 19px;
@@ -210,7 +211,16 @@
 
     &--active {
       display: block;
+      animation: servicePanelInForward 0.4s cubic-bezier(0.65, 0, 0.35, 1) both;
     }
+  }
+
+  &--rev &__panel--active {
+    animation-name: servicePanelInBackward;
+  }
+
+  &__number.is-switching {
+    animation: serviceNumberIn 0.35s cubic-bezier(0.65, 0, 0.35, 1) both;
   }
 
   &__title {
@@ -236,6 +246,9 @@
   }
 
   &__images-col {
+    --slot-h1: 480px;
+    --slot-h2: 255px;
+    --slot-gap: 30px;
     position: relative;
     width: 100%;
     max-width: 600px;
@@ -247,6 +260,9 @@
     overflow: hidden;
 
     @include respond(lg) {
+      --slot-h1: 370px;
+      --slot-h2: 210px;
+      --slot-gap: 25px;
       max-width: 100%;
       height: 650px;
       max-height: 650px;
@@ -254,6 +270,9 @@
     }
 
     @include respond(sm) {
+      --slot-h1: 320px;
+      --slot-h2: 180px;
+      --slot-gap: 20px;
       height: 560px;
       max-height: 560px;
     }
@@ -271,44 +290,58 @@
     top: 0;
     left: 0;
     width: 100%;
+    height: var(--slot-h1);
     overflow: hidden;
-    will-change: transform, opacity;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateY(
+      calc(var(--slot-h1) + var(--slot-gap) + var(--slot-h2) + 60px)
+    );
+    clip-path: inset(0px 0px calc(var(--slot-h1) - var(--slot-h2)) 0px);
+    transition:
+      transform 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+      clip-path 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.48s;
+    will-change: transform, clip-path, opacity;
 
-    &:first-child {
-      top: 0;
-      height: 480px;
-      z-index: 2;
-
-      @include respond(lg) {
-        height: 370px;
-      }
-      @include respond(sm) {
-        height: 320px;
-      }
+    &--above {
+      transform: translateY(calc(-1 * (var(--slot-h1) + var(--slot-gap) + 60px)));
+      clip-path: inset(0px 0px 0px 0px);
     }
 
-    &:nth-child(2) {
-      top: 510px;
-      height: 255px;
-      z-index: 2;
-
-      @include respond(lg) {
-        top: 395px;
-        height: 210px;
-      }
-      @include respond(sm) {
-        top: 340px;
-        height: 180px;
-      }
+    &--top {
+      transform: translateY(0);
+      clip-path: inset(0px 0px 0px 0px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 3;
+      transition:
+        transform 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+        clip-path 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+        visibility 0s linear 0s;
     }
 
-    &:nth-child(n+3) {
-      top: 800px;
-      height: 255px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 1;
+    &--bottom {
+      transform: translateY(calc(var(--slot-h1) + var(--slot-gap)));
+      clip-path: inset(0px 0px calc(var(--slot-h1) - var(--slot-h2)) 0px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+      transition:
+        transform 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+        clip-path 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.48s cubic-bezier(0.65, 0, 0.35, 1),
+        visibility 0s linear 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -317,5 +350,47 @@
     height: 100%;
     display: block;
     object-fit: cover;
+  }
+}
+
+@keyframes servicePanelInForward {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes servicePanelInBackward {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes serviceNumberIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 0.1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-construction {
+    &__panel--active,
+    &__number.is-switching {
+      animation: none;
+    }
   }
 }

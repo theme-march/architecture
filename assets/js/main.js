@@ -20,9 +20,9 @@
 | 10. Choose Us Construction Features & Image Slider
 | 11. Scroll Parallax Animations
 | 12. Testimonial Slider
-| 13. How We Work Pinned Horizontal Scroll
+| 13. How We Work Pinned Horizontal Scroll & Mobile Drag
 | 14. Vision To Structure Cursor-Follow & Mobile Tap
-| 15. Scroll Reveal Elements
+| 15. Scroll Reveal Elements & Video Visibility
 | 16. Portfolio Architecture Circle Button Cursor Tracking
 | 17. Footer Parallax
 | 18. Hero Interior Typewriter Animation
@@ -50,6 +50,34 @@
 
   function syncMaxScroll() {
     cachedMaxScroll = Math.max(0, $document.height() - $window.height());
+  }
+
+  function trapDialogTab($container, e) {
+    if (e.key !== "Tab" || !$container.length) return;
+    var $focusable = $container
+      .find(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+      )
+      .filter(":visible");
+
+    if (!$focusable.length) {
+      e.preventDefault();
+      return;
+    }
+
+    var $first = $focusable.first();
+    var $last = $focusable.last();
+    var hasInnerFocus = $container.find(":focus").length > 0;
+
+    if (e.shiftKey) {
+      if ($first.is(":focus") || !hasInnerFocus) {
+        e.preventDefault();
+        $last.trigger("focus");
+      }
+    } else if ($last.is(":focus") || !hasInnerFocus) {
+      e.preventDefault();
+      $first.trigger("focus");
+    }
   }
 
   function registerGsapPlugins() {
@@ -90,8 +118,8 @@
     typewriterAnimation();
     navRollingText();
     syncMaxScroll();
-    if (window.ResizeObserver && document.body) {
-      new ResizeObserver(syncMaxScroll).observe(document.body);
+    if (window.ResizeObserver && $body.length) {
+      new ResizeObserver(syncMaxScroll).observe($body[0]);
     }
   }
 
@@ -251,8 +279,11 @@
     );
 
     $document.on("keydown.navSidebar", function (e) {
+      if (!$sidebar.hasClass("nav-sidebar--open")) return;
       if (e.key === "Escape") {
         closeSidebar();
+      } else if (e.key === "Tab") {
+        trapDialogTab($sidebar.find(".nav-sidebar__panel"), e);
       }
     });
 
@@ -366,6 +397,10 @@
     var $closeBtn = $popup.find(".ak-video-popup-close");
     var lastTrigger = null;
 
+    if (!$popup.attr("role")) {
+      $popup.attr({ role: "dialog", "aria-modal": "true" });
+    }
+
     function getEmbedUrl(url) {
       var yt = url.match(
         /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/,
@@ -411,7 +446,12 @@
     );
 
     $document.on("keydown.modalVideo", function (e) {
-      if (e.key === "Escape") closeModal();
+      if (!$popup.hasClass("active")) return;
+      if (e.key === "Escape") {
+        closeModal();
+      } else if (e.key === "Tab") {
+        trapDialogTab($popup, e);
+      }
     });
   }
 
@@ -500,6 +540,9 @@
       );
     }
 
+    var splitResizeTimer = null;
+    var lastSplitWidth = $window.innerWidth();
+
     function initAllSplits() {
       $.each(splitTargets, function (_, cfg) {
         $(cfg.selector).each(function () {
@@ -508,11 +551,39 @@
       });
     }
 
+    function resplitPending() {
+      var remaining = 0;
+      $.each(splitTargets, function (_, cfg) {
+        $(cfg.selector).each(function () {
+          var $el = $(this);
+          if ($el.hasClass("is-visible")) return;
+          remaining++;
+          var oldSplit = $el.data("akSplit");
+          if (oldSplit && typeof oldSplit.revert === "function") {
+            oldSplit.revert();
+            $el.removeData("akSplit");
+          }
+          splitElement($el, cfg.lineClass);
+        });
+      });
+      if (remaining === 0) {
+        $window.off("resize.titleSplit");
+      }
+    }
+
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(initAllSplits);
     } else {
       initAllSplits();
     }
+
+    $window.on("resize.titleSplit", function () {
+      var currentWidth = $window.innerWidth();
+      if (currentWidth === lastSplitWidth) return;
+      lastSplitWidth = currentWidth;
+      clearTimeout(splitResizeTimer);
+      splitResizeTimer = setTimeout(resplitPending, 200);
+    });
 
     var observer = new IntersectionObserver(
       function (entries) {
@@ -547,7 +618,7 @@
           }
         });
       },
-      { threshold: 0.2 },
+      { threshold: 0.08 },
     );
 
     $titles.each(function () {
@@ -713,11 +784,10 @@
     var maxIndex = Math.max(0, $listItems.length - 1);
 
     var currentIndex = 0;
-    var isAnimating = false;
-    var pendingIndex = null;
     var isClickScrolling = false;
     var st = null;
-    var pinDistance = 1350;
+    var stepThresholds = [0, 0.22, 0.52, 0.82];
+    var stepScrollTargets = [0, 0.37, 0.67, 0.95];
 
     var cachedStickyMetrics = null;
     function getStickyMetrics() {
@@ -730,171 +800,47 @@
           Math.round(($window.innerHeight() - sectionH) / 2),
         );
       }
-      cachedStickyMetrics = {
-        sectionH: sectionH,
-        stickyTop: stickyTop,
-      };
+      cachedStickyMetrics = { sectionH: sectionH, stickyTop: stickyTop };
       return cachedStickyMetrics;
-    }
-    $window.on("resize.stickyMetrics", function () {
-      cachedStickyMetrics = null;
-    });
-
-    $section.find(".service-construction__list").attr("role", "tablist");
-    $listItems.each(function (i) {
-      $(this).attr({
-        role: "tab",
-        tabindex: i === 0 ? "0" : "-1",
-        "aria-selected": i === 0 ? "true" : "false",
-      });
-    });
-    $panels.each(function (i) {
-      $(this).attr({
-        role: "tabpanel",
-        "aria-hidden": i === 0 ? "false" : "true",
-      });
-    });
-
-    function getSlotGeometry() {
-      var w = $window.innerWidth();
-      var h1 = w <= 576 ? 320 : w <= 992 ? 370 : 480;
-      var h2 = w <= 576 ? 180 : w <= 992 ? 210 : 255;
-      var gap = w <= 576 ? 20 : 30;
-      return {
-        h1: h1,
-        h2: h2,
-        top1: 0,
-        top2: h1 + gap,
-        exitTop: -(h1 + gap + 60),
-        exitBottom: h1 + gap + h2 + 60,
-        clipFull: "inset(0px 0px 0px 0px)",
-        clipSlot2: "inset(0px 0px " + Math.max(0, h1 - h2) + "px 0px)",
-      };
     }
 
     function getStepFromProgress(p) {
-      return p >= 0.82 ? 3 : p >= 0.52 ? 2 : p >= 0.22 ? 1 : 0;
-    }
-
-    function setInitialSlots() {
-      var geom = getSlotGeometry();
-      $imgItems.each(function (i) {
-        var isTop = i === currentIndex;
-        var isBottom = i === currentIndex + 1;
-        gsap.set(this, {
-          top: 0,
-          height: geom.h1,
-          y: isTop
-            ? geom.top1
-            : isBottom
-              ? geom.top2
-              : i < currentIndex
-                ? geom.exitTop
-                : geom.exitBottom,
-          clipPath: isTop ? geom.clipFull : geom.clipSlot2,
-          opacity: isTop || isBottom ? 1 : 0,
-          visibility: isTop || isBottom ? "visible" : "hidden",
-          zIndex: isTop ? 3 : isBottom ? 2 : 1,
-        });
-      });
-    }
-
-    if (typeof gsap !== "undefined" && $imgItems.length) {
-      setInitialSlots();
-      $window.on("resize.serviceTabs", function () {
-        if (!isAnimating) {
-          setInitialSlots();
-        }
-      });
-    }
-
-    function switchPanel(targetIndex, isForward) {
-      var $currentActive = $panels.filter(
-        ".service-construction__panel--active",
-      );
-      var $nextActive = $panels.filter('[data-index="' + targetIndex + '"]');
-
-      $panels.attr("aria-hidden", "true");
-      $nextActive.attr("aria-hidden", "false");
-
-      if (typeof gsap === "undefined" || reduceMotion) {
-        $panels.removeClass("service-construction__panel--active");
-        $nextActive.addClass("service-construction__panel--active");
-        return;
+      for (var i = Math.min(maxIndex, stepThresholds.length - 1); i > 0; i--) {
+        if (p >= stepThresholds[i]) return i;
       }
-
-      var yExit = isForward ? -35 : 35;
-      var yEnter = isForward ? 35 : -35;
-
-      $panels
-        .not($currentActive)
-        .not($nextActive)
-        .each(function () {
-          gsap.killTweensOf(this);
-          $(this)
-            .removeClass("service-construction__panel--active")
-            .removeAttr("style");
-        });
-
-      $currentActive.css({
-        position: "absolute",
-        top: 0,
-        left: 0,
-        width: "100%",
-        zIndex: 1,
-      });
-
-      $nextActive
-        .addClass("service-construction__panel--active")
-        .css({ display: "block", position: "relative", zIndex: 2 });
-
-      gsap.to($currentActive, {
-        y: yExit,
-        opacity: 0,
-        duration: 0.4,
-        ease: "power2.inOut",
-        overwrite: true,
-        onComplete: function () {
-          $currentActive
-            .removeClass("service-construction__panel--active")
-            .removeAttr("style");
-        },
-      });
-
-      gsap.fromTo(
-        $nextActive,
-        { y: yEnter, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.4,
-          ease: "power2.inOut",
-          overwrite: true,
-          onComplete: function () {
-            $nextActive.css({ position: "", zIndex: "", transform: "" });
-          },
-        },
-      );
+      return 0;
     }
 
-    function goToTab(targetIndex, onDone) {
+    function syncSlots(index) {
+      $imgItems.each(function (i) {
+        $(this)
+          .removeClass(
+            "service-construction__img-item--above service-construction__img-item--top service-construction__img-item--bottom",
+          )
+          .addClass(
+            i === index
+              ? "service-construction__img-item--top"
+              : i === index + 1
+                ? "service-construction__img-item--bottom"
+                : i < index
+                  ? "service-construction__img-item--above"
+                  : "",
+          );
+      });
+    }
+
+    function goToTab(targetIndex) {
       targetIndex = Math.max(0, Math.min(maxIndex, targetIndex));
       if (targetIndex === currentIndex) return;
-
-      if (isAnimating) {
-        pendingIndex = targetIndex;
-        return;
-      }
 
       var $targetItem = $listItems.filter('[data-index="' + targetIndex + '"]');
       if (!$targetItem.length) return;
 
+      var isForward = targetIndex > currentIndex;
       var numberText =
         $targetItem.attr("data-number") || "0" + (targetIndex + 1) + ".";
-      var isForward = targetIndex > currentIndex;
-      var isSequential = Math.abs(targetIndex - currentIndex) === 1;
 
-      isAnimating = true;
+      $section.toggleClass("service-construction--rev", !isForward);
 
       $listItems
         .removeClass("service-construction__list-item--active")
@@ -909,150 +855,28 @@
         .find(".service-construction__list-dash")
         .addClass("service-construction__list-dash--active");
 
-      if (typeof gsap !== "undefined" && !reduceMotion) {
-        gsap.to($number, {
-          y: -10,
-          opacity: 0,
-          duration: 0.18,
-          overwrite: true,
-          onComplete: function () {
-            $number.text(numberText);
-            gsap.fromTo(
-              $number,
-              { y: 10, opacity: 0 },
-              { y: 0, opacity: 0.1, duration: 0.25 },
-            );
-          },
-        });
-      } else {
-        $number.text(numberText);
+      $number.removeClass("is-switching").text(numberText);
+      if (!reduceMotion && $number.length) {
+        $number.outerWidth();
+        $number.addClass("is-switching");
       }
 
-      switchPanel(targetIndex, isForward);
+      $panels
+        .removeClass("service-construction__panel--active")
+        .attr("aria-hidden", "true")
+        .filter('[data-index="' + targetIndex + '"]')
+        .addClass("service-construction__panel--active")
+        .attr("aria-hidden", "false");
 
-      if (typeof gsap === "undefined" || !$imgItems.length || reduceMotion) {
-        currentIndex = targetIndex;
-        if (typeof gsap !== "undefined" && $imgItems.length) {
-          setInitialSlots();
-        }
-        isAnimating = false;
-        if (onDone) onDone();
-        return;
-      }
-
-      var geom = getSlotGeometry();
-      var dur = 0.48;
-      var ease = "power2.inOut";
-      var outY = isForward ? geom.exitTop : geom.exitBottom;
-      var inY = isForward ? geom.exitBottom : geom.exitTop;
-
-      var $currTop = $imgItems.eq(currentIndex);
-      var $currBottom = $imgItems.eq(currentIndex + 1);
-      var $targetTop = $imgItems.eq(targetIndex);
-      var $targetBottom = $imgItems.eq(targetIndex + 1);
-
-      function finishTransition() {
-        $imgItems.each(function (i) {
-          if (i !== targetIndex && i !== targetIndex + 1) {
-            $(this).css({ visibility: "hidden", opacity: 0 });
-          }
-        });
-        currentIndex = targetIndex;
-        isAnimating = false;
-        if (onDone) onDone();
-
-        if (pendingIndex !== null && pendingIndex !== currentIndex) {
-          var nextTarget = pendingIndex;
-          pendingIndex = null;
-          goToTab(nextTarget);
-        }
-      }
-
-      var $exitItems = isSequential
-        ? isForward
-          ? $currTop
-          : $currBottom
-        : $currTop.add($currBottom);
-
-      gsap.to($exitItems, {
-        y: outY,
-        opacity: 0,
-        duration: dur,
-        ease: ease,
-        overwrite: true,
-        onComplete: function () {
-          $exitItems.css("visibility", "hidden");
-        },
-      });
-
-      if (isSequential) {
-        var $slideItem = isForward ? $targetTop : $currTop;
-        var $enterItem = isForward ? $targetBottom : $targetTop;
-
-        gsap.to($slideItem, {
-          y: isForward ? geom.top1 : geom.top2,
-          clipPath: isForward ? geom.clipFull : geom.clipSlot2,
-          zIndex: isForward ? 3 : 2,
-          duration: dur,
-          ease: ease,
-          overwrite: true,
-          onComplete: $enterItem.length ? null : finishTransition,
-        });
-
-        if ($enterItem.length) {
-          gsap.set($enterItem, {
-            visibility: "visible",
-            y: inY,
-            clipPath: isForward ? geom.clipSlot2 : geom.clipFull,
-            opacity: 0,
-            zIndex: isForward ? 2 : 3,
-          });
-          gsap.to($enterItem, {
-            y: isForward ? geom.top2 : geom.top1,
-            opacity: 1,
-            duration: dur,
-            ease: ease,
-            overwrite: true,
-            onComplete: finishTransition,
-          });
-        }
-        return;
-      }
-
-      gsap.set($targetTop, {
-        visibility: "visible",
-        y: inY,
-        clipPath: geom.clipFull,
-        opacity: 0,
-        zIndex: 3,
-      });
-      gsap.to($targetTop, {
-        y: geom.top1,
-        opacity: 1,
-        duration: dur,
-        ease: ease,
-        overwrite: true,
-        onComplete: $targetBottom.length ? null : finishTransition,
-      });
-
-      if ($targetBottom.length) {
-        gsap.set($targetBottom, {
-          visibility: "visible",
-          y: inY + (isForward ? 80 : -80),
-          clipPath: geom.clipSlot2,
-          opacity: 0,
-          zIndex: 2,
-        });
-        gsap.to($targetBottom, {
-          y: geom.top2,
-          opacity: 1,
-          duration: dur,
-          ease: ease,
-          overwrite: true,
-          onComplete: finishTransition,
-        });
-      }
+      syncSlots(targetIndex);
+      currentIndex = targetIndex;
     }
+
+    syncSlots(currentIndex);
+
+    $window.on("resize.stickyMetrics", function () {
+      cachedStickyMetrics = null;
+    });
 
     if (
       typeof ScrollTrigger !== "undefined" &&
@@ -1073,34 +897,19 @@
           pin: false,
           invalidateOnRefresh: true,
           onUpdate: function (self) {
-            if (isClickScrolling) return;
-            var targetStep = getStepFromProgress(self.progress);
-            if (targetStep !== currentIndex) {
-              if (!isAnimating) {
-                goToTab(targetStep);
-              } else {
-                pendingIndex = targetStep;
-              }
+            if (!isClickScrolling) {
+              goToTab(getStepFromProgress(self.progress));
             }
           },
           onLeave: function () {
-            if (!isClickScrolling && currentIndex !== maxIndex) {
-              pendingIndex = null;
-              goToTab(maxIndex);
-            }
+            if (!isClickScrolling) goToTab(maxIndex);
           },
           onLeaveBack: function () {
-            if (!isClickScrolling && currentIndex !== 0) {
-              pendingIndex = null;
-              goToTab(0);
-            }
+            if (!isClickScrolling) goToTab(0);
           },
           onRefresh: function (self) {
             if (self.isActive && !isClickScrolling) {
-              var targetStep = getStepFromProgress(self.progress);
-              if (targetStep !== currentIndex) {
-                goToTab(targetStep);
-              }
+              goToTab(getStepFromProgress(self.progress));
             }
           },
         });
@@ -1118,36 +927,43 @@
       "click keydown",
       ".service-construction__list-item",
       function (e) {
-        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
-        if (e.type === "keydown") e.preventDefault();
+        var targetIndex = parseInt($(this).attr("data-index"), 10) || 0;
+        if (e.type === "keydown") {
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+            e.preventDefault();
+            targetIndex = (currentIndex + 1) % (maxIndex + 1);
+            $listItems.eq(targetIndex).trigger("focus");
+          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            targetIndex = (currentIndex + maxIndex) % (maxIndex + 1);
+            $listItems.eq(targetIndex).trigger("focus");
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+          } else {
+            return;
+          }
+        }
 
-        var $clicked = $(this);
-        var targetIndex = parseInt($clicked.attr("data-index"), 10) || 0;
         if (targetIndex === currentIndex) return;
 
         if (st && typeof st.start === "number") {
           isClickScrolling = true;
-          pendingIndex = null;
           goToTab(targetIndex);
 
-          var targetProgressMap = [0, 0.37, 0.67, 0.95];
-          var targetProgress = targetProgressMap[targetIndex] || 0;
-          var activeRange = st.end - st.start;
+          var targetProgress = stepScrollTargets[targetIndex] || 0;
+          var activeRange = Math.max(1, st.end - st.start);
           var targetScroll = Math.round(
-            st.start +
-              targetProgress * (activeRange > 0 ? activeRange : pinDistance),
+            st.start + targetProgress * activeRange,
           );
-          var clearClickLock = function () {
-            setTimeout(function () {
-              isClickScrolling = false;
-            }, 40);
-          };
 
           $("html, body")
             .stop(true)
-            .animate({ scrollTop: targetScroll }, 500, clearClickLock);
+            .animate({ scrollTop: targetScroll }, 500, function () {
+              setTimeout(function () {
+                isClickScrolling = false;
+              }, 40);
+            });
         } else {
-          pendingIndex = null;
           goToTab(targetIndex);
         }
       },
@@ -1503,27 +1319,30 @@
           var $grid = $(".choose-us .choose-us__grid");
           var $cards = $grid.find(".choose-us__card");
           if ($grid.length && $cards.length) {
-            var cfg = {
-              trigger: $grid[0],
-              start: "top 55%",
-              end: "bottom 5%",
-              scrub: 0.1,
-            };
-            var t1 = gsap.fromTo(
-              $cards.slice(0, 2).toArray(),
-              { y: 0 },
-              { y: 160, ease: "none", force3D: true, scrollTrigger: cfg },
-            );
-            var t2 = gsap.fromTo(
-              $cards.slice(2).toArray(),
-              { y: 0 },
-              { y: -160, ease: "none", force3D: true, scrollTrigger: cfg },
-            );
+            var cardsTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: $grid[0],
+                start: "top 55%",
+                end: "bottom 5%",
+                scrub: 0.1,
+              },
+            });
+            cardsTl
+              .fromTo(
+                $cards.slice(0, 2).toArray(),
+                { y: 0 },
+                { y: 160, ease: "none", force3D: true },
+                0,
+              )
+              .fromTo(
+                $cards.slice(2).toArray(),
+                { y: 0 },
+                { y: -160, ease: "none", force3D: true },
+                0,
+              );
             cleanups.push(function () {
-              if (t1.scrollTrigger) t1.scrollTrigger.kill();
-              if (t2.scrollTrigger) t2.scrollTrigger.kill();
-              t1.kill();
-              t2.kill();
+              if (cardsTl.scrollTrigger) cardsTl.scrollTrigger.kill();
+              cardsTl.kill();
               gsap.set($cards.toArray(), { clearProps: "transform" });
             });
           }
@@ -1728,21 +1547,17 @@
     gsap.matchMedia().add("(max-width: 991px)", function () {
       var track = $track[0];
       var wrap = $wrap[0];
-      var trackScrollWidth = track.scrollWidth;
-      var wrapClientWidth = wrap.clientWidth;
-
-      if (trackScrollWidth <= wrapClientWidth) {
-        return;
-      }
-
       var isDragging = false;
+      var hasDragged = false;
+      var suppressClick = false;
+      var pointerDownX = 0;
       var startX = 0;
       var currentX = 0;
       var velocityTracker = [];
       var momentumRAF = null;
 
       function getMinX() {
-        return -(track.scrollWidth - wrap.clientWidth);
+        return Math.min(0, wrap.clientWidth - track.scrollWidth);
       }
 
       function clamp(val, min, max) {
@@ -1767,7 +1582,7 @@
         var last = velocityTracker[velocityTracker.length - 1];
         var deltaX = last.x - first.x;
         var deltaTime = last.time - first.time;
-        return deltaTime > 0 ? deltaX / deltaTime : 0;
+        return deltaTime > 0 ? clamp((deltaX / deltaTime) * 16, -60, 60) : 0;
       }
 
       function startMomentum(velocity) {
@@ -1798,8 +1613,11 @@
       }
 
       function handleStart(clientX) {
+        if (getMinX() >= 0) return;
         stopMomentum();
         isDragging = true;
+        hasDragged = false;
+        pointerDownX = clientX;
         startX = clientX - currentX;
         velocityTracker = [];
         recordVelocity(clientX, performance.now());
@@ -1807,10 +1625,12 @@
 
       function handleMove(clientX) {
         if (!isDragging) return;
-        var delta = clientX - startX;
-        updateTransform(delta);
+        if (!hasDragged && Math.abs(clientX - pointerDownX) > 5) {
+          hasDragged = true;
+        }
+        updateTransform(clientX - startX);
         recordVelocity(clientX, performance.now());
-        if (!$wrap.hasClass("is-dragging")) {
+        if (hasDragged && !$wrap.hasClass("is-dragging")) {
           $wrap.addClass("is-dragging");
         }
       }
@@ -1819,8 +1639,13 @@
         if (!isDragging) return;
         isDragging = false;
         $wrap.removeClass("is-dragging");
-        var velocity = calculateVelocity();
-        startMomentum(velocity);
+        if (hasDragged) {
+          suppressClick = true;
+          setTimeout(function () {
+            suppressClick = false;
+          }, 50);
+          startMomentum(calculateVelocity());
+        }
       }
 
       $document.on(
@@ -1861,10 +1686,30 @@
         },
       );
 
+      $document.on(
+        "click.howWeWorkDrag",
+        ".how-we-work__track-wrap a",
+        function (e) {
+          if (suppressClick) {
+            e.preventDefault();
+          }
+        },
+      );
+
       $document.on("keydown.howWeWorkDrag", function (e) {
         if (e.key === "Escape") {
           stopMomentum();
           handleEnd();
+        }
+      });
+
+      $window.on("resize.howWeWorkDrag", function () {
+        if (getMinX() >= 0) {
+          stopMomentum();
+          currentX = 0;
+          $track.css("transform", "");
+        } else {
+          updateTransform(currentX);
         }
       });
 
@@ -1882,6 +1727,7 @@
 
       return function () {
         $document.off(".howWeWorkDrag");
+        $window.off(".howWeWorkDrag");
         document.removeEventListener("touchmove", touchMoveHandler);
         stopMomentum();
         $wrap.removeClass("is-dragging");
@@ -2119,35 +1965,51 @@
   16. Portfolio Architecture Circle Button Cursor Tracking
   --------------------------------------------------------------*/
   function circleBtnEffects() {
-    if (typeof gsap === "undefined" || reduceMotion) return;
+    if (
+      typeof gsap === "undefined" ||
+      reduceMotion ||
+      !$.exists(".portfolio-architecture__image-wrap")
+    ) {
+      return;
+    }
 
-    $(".portfolio-architecture__image-wrap").each(function () {
-      var $wrap = $(this);
-      var $btnWrap = $wrap.find(".portfolio-architecture__view-btn-wrap");
-      if (!$btnWrap.length) return;
+    $document.on(
+      "mouseenter.circleBtn mousemove.circleBtn",
+      ".portfolio-architecture__image-wrap",
+      function (e) {
+        var $wrap = $(this);
+        var $btnWrap = $wrap.find(".portfolio-architecture__view-btn-wrap");
+        if (!$btnWrap.length) return;
 
-      var xTo = gsap.quickTo($btnWrap[0], "x", {
-        duration: 0.28,
-        ease: "power3.out",
-      });
-      var yTo = gsap.quickTo($btnWrap[0], "y", {
-        duration: 0.28,
-        ease: "power3.out",
-      });
-
-      $wrap.on("mouseenter.circleBtn mousemove.circleBtn", function (e) {
         var offset = $wrap.offset();
+        if (!offset) return;
+
+        var quick = $btnWrap.data("circleQuickTo");
+        if (!quick) {
+          quick = {
+            xTo: gsap.quickTo($btnWrap[0], "x", {
+              duration: 0.28,
+              ease: "power3.out",
+            }),
+            yTo: gsap.quickTo($btnWrap[0], "y", {
+              duration: 0.28,
+              ease: "power3.out",
+            }),
+          };
+          $btnWrap.data("circleQuickTo", quick);
+        }
+
         var x = e.pageX - offset.left;
         var y = e.pageY - offset.top;
         if (e.type === "mouseenter") {
-          xTo(x, x);
-          yTo(y, y);
+          quick.xTo(x, x);
+          quick.yTo(y, y);
         } else {
-          xTo(x);
-          yTo(y);
+          quick.xTo(x);
+          quick.yTo(y);
         }
-      });
-    });
+      },
+    );
   }
 
   /*--------------------------------------------------------------
@@ -2208,10 +2070,29 @@
       var wordIndex = 0;
       var currentText = "";
       var isDeleting = false;
+      var timerId = null;
+      var isVisible = true;
 
       $el.text("");
 
+      function stopTimer() {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+
+      function scheduleTick(delay) {
+        stopTimer();
+        if (!isVisible || document.hidden) return;
+        timerId = setTimeout(tick, delay);
+      }
+
       function tick() {
+        if (!isVisible || document.hidden) {
+          timerId = null;
+          return;
+        }
         var targetWord = words[wordIndex];
         currentText = isDeleting
           ? targetWord.substring(0, currentText.length - 1)
@@ -2221,18 +2102,40 @@
         if (isDeleting && currentText.length === 0) {
           isDeleting = false;
           wordIndex = (wordIndex + 1) % words.length;
-          setTimeout(tick, 400);
+          scheduleTick(400);
           return;
         }
         if (!isDeleting && currentText === targetWord) {
           isDeleting = true;
-          setTimeout(tick, 2000);
+          scheduleTick(2000);
           return;
         }
-        setTimeout(tick, isDeleting ? 55 : 100);
+        scheduleTick(isDeleting ? 55 : 100);
       }
 
-      setTimeout(tick, 500);
+      if (typeof IntersectionObserver !== "undefined") {
+        new IntersectionObserver(
+          function (entries) {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible && !document.hidden) {
+              if (timerId === null) scheduleTick(250);
+            } else {
+              stopTimer();
+            }
+          },
+          { threshold: 0.05 },
+        ).observe($el[0]);
+      } else {
+        scheduleTick(500);
+      }
+
+      $document.on("visibilitychange.typewriter", function () {
+        if (document.hidden) {
+          stopTimer();
+        } else if (isVisible && timerId === null) {
+          scheduleTick(250);
+        }
+      });
     });
   }
 

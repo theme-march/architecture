@@ -2387,6 +2387,8 @@ html:has(.ak-video-popup.active) {
   -o-object-fit: cover;
      object-fit: cover;
   z-index: 1;
+  will-change: transform;
+  transform: translateZ(0);
 }
 .common-banner__overlay {
   position: absolute;
@@ -8164,6 +8166,15 @@ body.has-footer-parallax .page-reveal-wrap {
        user-select: none;
   -webkit-user-select: none;
 }
+@media (max-width: 992px) {
+  .how-we-work__track-wrap {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .how-we-work__track-wrap.is-dragging {
+    cursor: grabbing;
+  }
+}
 @media (max-width: 768px) {
   .how-we-work__track-wrap {
     padding-left: 15px;
@@ -8752,6 +8763,8 @@ body.has-footer-parallax .page-reveal-wrap {
   padding: 40px 50px 40px 40px;
   display: flex;
   flex-direction: column;
+  will-change: transform;
+  transform: translateZ(0);
 }
 @media (max-width: 1200px) {
   .choose-us__card {
@@ -9257,6 +9270,8 @@ body.has-footer-parallax .page-reveal-wrap {
   overflow: hidden;
   position: relative;
   display: block;
+  will-change: transform;
+  transform: translateZ(0);
 }
 .blog-architecture__curl-wrap {
   position: absolute;
@@ -9339,7 +9354,7 @@ body.has-footer-parallax .page-reveal-wrap {
   -o-object-fit: cover;
      object-fit: cover;
   display: block;
-  scale: 1.48;
+  transform: scale(1.48);
   will-change: transform;
 }
 @media (max-width: 576px) {
@@ -10525,6 +10540,7 @@ body.has-footer-parallax .page-reveal-wrap {
   height: 2px;
   background-color: color-mix(in srgb, var(--white-color), transparent 80%);
   flex-shrink: 0;
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 .service-construction__list-dash--active {
   width: 19px;
@@ -10545,6 +10561,13 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 .service-construction__panel--active {
   display: block;
+  animation: servicePanelInForward 0.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.service-construction--rev .service-construction__panel--active {
+  animation-name: servicePanelInBackward;
+}
+.service-construction__number.is-switching {
+  animation: serviceNumberIn 0.35s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 .service-construction__title {
   font-size: 30px;
@@ -10568,6 +10591,9 @@ body.has-footer-parallax .page-reveal-wrap {
   max-width: 535px;
 }
 .service-construction__images-col {
+  --slot-h1: 480px;
+  --slot-h2: 255px;
+  --slot-gap: 30px;
   position: relative;
   width: 100%;
   max-width: 600px;
@@ -10580,6 +10606,9 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 @media (max-width: 992px) {
   .service-construction__images-col {
+    --slot-h1: 370px;
+    --slot-h2: 210px;
+    --slot-gap: 25px;
     max-width: 100%;
     height: 650px;
     max-height: 650px;
@@ -10588,6 +10617,9 @@ body.has-footer-parallax .page-reveal-wrap {
 }
 @media (max-width: 576px) {
   .service-construction__images-col {
+    --slot-h1: 320px;
+    --slot-h2: 180px;
+    --slot-gap: 20px;
     height: 560px;
     max-height: 560px;
   }
@@ -10603,48 +10635,43 @@ body.has-footer-parallax .page-reveal-wrap {
   top: 0;
   left: 0;
   width: 100%;
+  height: var(--slot-h1);
   overflow: hidden;
-  will-change: transform, opacity;
-}
-.service-construction__img-item:first-child {
-  top: 0;
-  height: 480px;
-  z-index: 2;
-}
-@media (max-width: 992px) {
-  .service-construction__img-item:first-child {
-    height: 370px;
-  }
-}
-@media (max-width: 576px) {
-  .service-construction__img-item:first-child {
-    height: 320px;
-  }
-}
-.service-construction__img-item:nth-child(2) {
-  top: 510px;
-  height: 255px;
-  z-index: 2;
-}
-@media (max-width: 992px) {
-  .service-construction__img-item:nth-child(2) {
-    top: 395px;
-    height: 210px;
-  }
-}
-@media (max-width: 576px) {
-  .service-construction__img-item:nth-child(2) {
-    top: 340px;
-    height: 180px;
-  }
-}
-.service-construction__img-item:nth-child(n+3) {
-  top: 800px;
-  height: 255px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   z-index: 1;
+  transform: translateY(calc(var(--slot-h1) + var(--slot-gap) + var(--slot-h2) + 60px));
+  clip-path: inset(0px 0px calc(var(--slot-h1) - var(--slot-h2)) 0px);
+  transition: transform 0.48s cubic-bezier(0.65, 0, 0.35, 1), clip-path 0.48s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.48s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.48s;
+  will-change: transform, clip-path, opacity;
+}
+.service-construction__img-item--above {
+  transform: translateY(calc(-1 * (var(--slot-h1) + var(--slot-gap) + 60px)));
+  clip-path: inset(0px 0px 0px 0px);
+}
+.service-construction__img-item--top {
+  transform: translateY(0);
+  clip-path: inset(0px 0px 0px 0px);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 3;
+  transition: transform 0.48s cubic-bezier(0.65, 0, 0.35, 1), clip-path 0.48s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.48s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0s;
+}
+.service-construction__img-item--bottom {
+  transform: translateY(calc(var(--slot-h1) + var(--slot-gap)));
+  clip-path: inset(0px 0px calc(var(--slot-h1) - var(--slot-h2)) 0px);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+  transition: transform 0.48s cubic-bezier(0.65, 0, 0.35, 1), clip-path 0.48s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.48s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-construction__img-item {
+    transition: none;
+  }
 }
 .service-construction__img {
   width: 100%;
@@ -10654,6 +10681,41 @@ body.has-footer-parallax .page-reveal-wrap {
      object-fit: cover;
 }
 
+@keyframes servicePanelInForward {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes servicePanelInBackward {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes serviceNumberIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 0.1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-construction__panel--active, .service-construction__number.is-switching {
+    animation: none;
+  }
+}
 /*--------------------------------------------------------------
 40. Portfolio Construction
 ----------------------------------------------------------------*/
@@ -10776,6 +10838,8 @@ body.has-footer-parallax .page-reveal-wrap {
 .portfolio-construction__item {
   position: relative;
   overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
 }
 .portfolio-construction__item--1 {
   grid-column: 1/3;

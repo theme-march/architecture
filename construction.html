@@ -897,9 +897,14 @@
                 <div class="service-construction__content-top">
                   <span class="service-construction__number">01.</span>
 
-                  <ul class="service-construction__list">
+                  <ul class="service-construction__list" role="tablist">
                     <li
                       class="service-construction__list-item service-construction__list-item--active"
+                      id="scTab0"
+                      role="tab"
+                      tabindex="0"
+                      aria-selected="true"
+                      aria-controls="scPanel0"
                       data-index="0"
                       data-number="01."
                     >
@@ -912,6 +917,11 @@
                     </li>
                     <li
                       class="service-construction__list-item"
+                      id="scTab1"
+                      role="tab"
+                      tabindex="-1"
+                      aria-selected="false"
+                      aria-controls="scPanel1"
                       data-index="1"
                       data-number="02."
                     >
@@ -922,6 +932,11 @@
                     </li>
                     <li
                       class="service-construction__list-item"
+                      id="scTab2"
+                      role="tab"
+                      tabindex="-1"
+                      aria-selected="false"
+                      aria-controls="scPanel2"
                       data-index="2"
                       data-number="03."
                     >
@@ -932,6 +947,11 @@
                     </li>
                     <li
                       class="service-construction__list-item"
+                      id="scTab3"
+                      role="tab"
+                      tabindex="-1"
+                      aria-selected="false"
+                      aria-controls="scPanel3"
                       data-index="3"
                       data-number="04."
                     >
@@ -946,6 +966,10 @@
                 <div class="service-construction__content-bottom">
                   <div
                     class="service-construction__panel service-construction__panel--active"
+                    id="scPanel0"
+                    role="tabpanel"
+                    aria-labelledby="scTab0"
+                    aria-hidden="false"
                     data-index="0"
                   >
                     <div class="service-construction__title-wrap">
@@ -963,7 +987,14 @@
                     </div>
                   </div>
 
-                  <div class="service-construction__panel" data-index="1">
+                  <div
+                    class="service-construction__panel"
+                    id="scPanel1"
+                    role="tabpanel"
+                    aria-labelledby="scTab1"
+                    aria-hidden="true"
+                    data-index="1"
+                  >
                     <div class="service-construction__title-wrap">
                       <h3 class="service-construction__title">
                         Commercial Construction
@@ -979,7 +1010,14 @@
                     </div>
                   </div>
 
-                  <div class="service-construction__panel" data-index="2">
+                  <div
+                    class="service-construction__panel"
+                    id="scPanel2"
+                    role="tabpanel"
+                    aria-labelledby="scTab2"
+                    aria-hidden="true"
+                    data-index="2"
+                  >
                     <div class="service-construction__title-wrap">
                       <h3 class="service-construction__title">
                         Renovation &amp; Remodeling
@@ -994,7 +1032,14 @@
                     </div>
                   </div>
 
-                  <div class="service-construction__panel" data-index="3">
+                  <div
+                    class="service-construction__panel"
+                    id="scPanel3"
+                    role="tabpanel"
+                    aria-labelledby="scTab3"
+                    aria-hidden="true"
+                    data-index="3"
+                  >
                     <div class="service-construction__title-wrap">
                       <h3 class="service-construction__title">
                         Civil Engineering Works
@@ -1033,7 +1078,7 @@
               <div class="service-construction__images-col">
                 <div class="service-construction__img-track">
                   <div
-                    class="service-construction__img-item"
+                    class="service-construction__img-item service-construction__img-item--top"
                     data-img-index="0"
                   >
                     <img
@@ -1044,7 +1089,7 @@
                     />
                   </div>
                   <div
-                    class="service-construction__img-item"
+                    class="service-construction__img-item service-construction__img-item--bottom"
                     data-img-index="1"
                   >
                     <img
