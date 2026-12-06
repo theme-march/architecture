@@ -4145,7 +4145,6 @@ html:has(.ak-video-popup.active) {
   color: var(--primary-color);
 }
 .nav-sidebar__sub {
-  display: none;
   list-style: none;
   margin: 0;
   padding: 0;

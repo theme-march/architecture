@@ -290,29 +290,22 @@
     $sidebar.find(".nav-sidebar__item--has-children").each(function () {
       var $item = $(this);
       var $sub = $item.find("> .nav-sidebar__sub");
-      if (
-        $item.hasClass("nav-sidebar__item--expanded") ||
-        $item.find(".active").length
-      ) {
-        $item.addClass("nav-sidebar__item--expanded");
-        $item
-          .find("> .nav-sidebar__item-row > .nav-sidebar__arrow")
-          .attr("aria-expanded", "true");
-        $sub.show();
-      } else {
-        $sub.hide();
-      }
+      $sub.css("display", "none");
     });
 
     $document.on("click", ".nav-sidebar__arrow", function () {
       var $arrow = $(this);
       var $item = $arrow.closest(".nav-sidebar__item--has-children");
       var willExpand = !$item.hasClass("nav-sidebar__item--expanded");
-      var $otherItems = $(".nav-sidebar__item--has-children").not($item);
+      var $otherItems = $sidebar
+        .find(".nav-sidebar__item--has-children")
+        .not($item);
 
       $otherItems.removeClass("nav-sidebar__item--expanded");
       $otherItems.find(".nav-sidebar__arrow").attr("aria-expanded", "false");
-      $otherItems.find(".nav-sidebar__sub").slideUp(200);
+      $otherItems.each(function () {
+        $(this).find("> .nav-sidebar__sub").stop(true, true).slideUp(200);
+      });
 
       $item.toggleClass("nav-sidebar__item--expanded", willExpand);
       $arrow.attr("aria-expanded", willExpand ? "true" : "false");
@@ -335,6 +328,18 @@
       var href = ($link.attr("href") || "").split(/[?#]/)[0].split("/").pop();
       if (href && href === current) {
         $link.attr("aria-current", "page").closest("li").addClass("active");
+      }
+    });
+
+    $("#navSidebar .nav-sidebar__item--has-children").each(function () {
+      var $item = $(this);
+      var $sub = $item.find("> .nav-sidebar__sub");
+      if ($item.find(".active").length) {
+        $item.addClass("nav-sidebar__item--expanded");
+        $item
+          .find("> .nav-sidebar__item-row > .nav-sidebar__arrow")
+          .attr("aria-expanded", "true");
+        $sub.css("display", "block");
       }
     });
 
