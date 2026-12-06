@@ -1557,7 +1557,7 @@
       var momentumRAF = null;
 
       function getMinX() {
-        return Math.min(0, wrap.clientWidth - track.scrollWidth);
+        return Math.min(0, wrap.clientWidth - track.scrollWidth - 15);
       }
 
       function clamp(val, min, max) {
