@@ -7503,7 +7503,13 @@ body.has-footer-parallax .page-reveal-wrap {
   position: relative;
   overflow: hidden;
   border-top: 1px solid var(--border-color);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: background-color 0.4s ease, border-color 0.4s ease, opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.service__item.service__item--active, .service__item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 .service__item::before {
   content: "";

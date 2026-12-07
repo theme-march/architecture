@@ -25,8 +25,9 @@
 | 15. Scroll Reveal Elements & Video Visibility
 | 16. Portfolio Architecture Circle Button Cursor Tracking
 | 17. Footer Parallax
-| 18. Hero Interior Typewriter Animation
-| 19. Nav & Footer Rolling Text Hover Effect
+| 18. Service Item Stagger Animation
+| 19. Hero Interior Typewriter Animation
+| 20. Nav & Footer Rolling Text Hover Effect
 |--------------------------------------------------------------------------
 */
 (function ($) {
@@ -118,6 +119,7 @@
     typewriterAnimation();
     navRollingText();
     syncMaxScroll();
+    serviceItemStagger();
     if (window.ResizeObserver && $body.length) {
       new ResizeObserver(syncMaxScroll).observe($body[0]);
     }
@@ -2076,7 +2078,41 @@
   }
 
   /*--------------------------------------------------------------
-  18. Hero Interior Typewriter Animation
+  18. Service Item Stagger Animation
+  --------------------------------------------------------------*/
+  function serviceItemStagger() {
+    var $items = $(".service__list .service__item:not(.service__item--active)");
+    if (
+      !$items.length ||
+      reduceMotion ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      $items.addClass("is-visible");
+      return;
+    }
+
+    $items.each(function (i) {
+      $(this).css("transition-delay", i * 0.15 + "s");
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        $.each(entries, function (_, entry) {
+          if (!entry.isIntersecting) return;
+          $(entry.target).addClass("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    $items.each(function () {
+      observer.observe(this);
+    });
+  }
+
+  /*--------------------------------------------------------------
+  19. Hero Interior Typewriter Animation
   --------------------------------------------------------------*/
   function typewriterAnimation() {
     var $targets = $("[data-words]");
@@ -2170,7 +2206,7 @@
   }
 
   /*--------------------------------------------------------------
-  19. Nav & Footer Rolling Text Hover Effect
+  20. Nav & Footer Rolling Text Hover Effect
   --------------------------------------------------------------*/
   function createRollTextNode(text) {
     var $wrapper = $('<span class="roll-text"></span>').attr(
