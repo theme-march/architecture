@@ -1895,12 +1895,12 @@ kbd {
 }
 @media (max-width: 992px) {
   .ak-google-map {
-    height: 400px;
+    height: 500px;
   }
 }
 @media (max-width: 768px) {
   .ak-google-map {
-    height: 350px;
+    height: 400px;
     padding-top: 60px;
   }
 }
@@ -8126,6 +8126,7 @@ body.has-footer-parallax .page-reveal-wrap {
   padding-left: max(15px, (100vw - 1320px) / 2 + 15px);
   user-select: none;
   -webkit-user-select: none;
+  will-change: transform;
 }
 @media (max-width: 992px) {
   .how-we-work__track-wrap {

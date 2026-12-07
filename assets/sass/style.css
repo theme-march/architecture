@@ -8169,6 +8169,7 @@ body.has-footer-parallax .page-reveal-wrap {
   -moz-user-select: none;
        user-select: none;
   -webkit-user-select: none;
+  will-change: transform;
 }
 @media (max-width: 992px) {
   .how-we-work__track-wrap {

@@ -25,6 +25,7 @@
   padding-left: max(15px, calc((100vw - 1320px) / 2 + 15px));
   user-select: none;
   -webkit-user-select: none;
+  will-change: transform;
 
   @include respond(lg) {
     cursor: grab;
