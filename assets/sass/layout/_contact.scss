@@ -51,6 +51,13 @@
       transition:
         opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+      @include respond(md) {
+        right: 20px;
+        bottom: -20px;
+        width: 100%;
+        max-width: 150px;
+      }
     }
 
     &-icon-wrap {
@@ -155,6 +162,10 @@
     position: relative;
     z-index: 2;
     margin-bottom: -120px;
+
+    @include respond(md) {
+      margin-bottom: 0;
+    }
   }
 
   &__field {
@@ -172,7 +183,7 @@
     }
 
     @include respond(md) {
-      padding: 50px 20px 50px;
+      padding: 50px 12px 50px;
     }
   }
 

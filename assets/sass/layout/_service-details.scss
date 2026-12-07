@@ -40,15 +40,21 @@
     }
   }
 
-  &__main-img {
-    width: 100%;
-    height: auto;
-    display: block;
+  &__main-img-wrap {
+    overflow: hidden;
     margin-bottom: 30px;
 
     @include respond(md) {
       margin-bottom: 20px;
     }
+  }
+
+  &__main-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: scale(1.15);
+    will-change: transform;
   }
 
   &__title {
@@ -114,16 +120,27 @@
     }
   }
 
-  &__sub-img {
+  &__sub-img-wrap {
     width: 50%;
-    height: auto;
-    display: block;
-    object-fit: cover;
+    overflow: hidden;
+    flex-shrink: 0;
 
     @include respond(md) {
       width: 100%;
       max-height: 230px;
     }
+    @include respond(sm) {
+      max-height: 200px;
+    }
+  }
+
+  &__sub-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transform: scale(1.15);
+    will-change: transform;
   }
 
   &__list {

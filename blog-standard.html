@@ -587,10 +587,18 @@
                   >Showing 1 - 9 Of 40 Results</span
                 >
                 <div class="blog-standard__sort-wrap">
-                  <button type="button" class="blog-standard__sort-btn">
-                    <span>Sort By Latest</span>
-                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                  </button>
+                  <select
+                    id="blog-sort"
+                    name="sort"
+                    class="blog-standard__sort-select"
+                    aria-label="Sort blog posts"
+                    autocomplete="off"
+                  >
+                    <option value="latest">Sort By Latest</option>
+                    <option value="oldest">Sort By Oldest</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="az">A &ndash; Z</option>
+                  </select>
                 </div>
               </div>
 
@@ -800,7 +808,7 @@
               <div class="blog-standard__pagination">
                 <nav class="ak-pagination" aria-label="Blog pagination">
                   <a
-                    href="blog-standard.html"
+                    href="#"
                     class="ak-pagination__arrow ak-pagination__arrow--prev"
                     aria-label="Previous page"
                   >
@@ -811,16 +819,16 @@
                     />
                   </a>
                   <a
-                    href="blog-standard.html"
+                    href="#"
                     class="ak-pagination__item ak-pagination__item--active"
                     aria-current="page"
                     >1</a
                   >
-                  <a href="blog.html" class="ak-pagination__item">2</a>
-                  <a href="blog.html" class="ak-pagination__item">3</a>
-                  <a href="blog.html" class="ak-pagination__item">4</a>
+                  <a href="#" class="ak-pagination__item">2</a>
+                  <a href="#" class="ak-pagination__item">3</a>
+                  <a href="#" class="ak-pagination__item">4</a>
                   <a
-                    href="blog.html"
+                    href="#"
                     class="ak-pagination__arrow ak-pagination__arrow--next"
                     aria-label="Next page"
                   >

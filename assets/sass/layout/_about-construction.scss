@@ -161,10 +161,10 @@
 
   &__title-badge-img {
     width: 100%;
-    height: calc(100% + 24px);
-    margin-top: -12px;
+    height: auto;
     object-fit: cover;
     display: block;
+    transform: scale(1.2);
     will-change: transform;
   }
 

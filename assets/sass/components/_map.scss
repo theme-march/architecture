@@ -7,10 +7,11 @@
 .ak-google-map {
   height: 740px;
   @include respond(lg) {
-    height: 400px;
+    height: 500px;
   }
   @include respond(md) {
-    height: 350px;
+    height: 400px;
+    padding-top: 60px;
   }
 }
 .ak-google-map iframe {
