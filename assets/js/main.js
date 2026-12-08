@@ -2081,29 +2081,45 @@
   18. Service Item Stagger Animation
   --------------------------------------------------------------*/
   function serviceItemStagger() {
-    var $items = $(".service__list .service__item:not(.service__item--active)");
+    var $allItems = $(".service__list .service__item");
+    if (!$allItems.length) return;
+
+    $allItems.filter(".service__item--active").addClass("is-visible");
+
+    var $items = $allItems.not(".service__item--active");
     if (
       !$items.length ||
       reduceMotion ||
       typeof IntersectionObserver === "undefined"
     ) {
-      $items.addClass("is-visible");
+      $allItems.addClass("is-visible");
       return;
     }
 
     $items.each(function (i) {
-      $(this).css("transition-delay", i * 0.15 + "s");
+      var delay = i * 0.15;
+      $(this)
+        .data("staggerDelay", delay)
+        .css("transition-delay", delay + "s");
     });
 
     var observer = new IntersectionObserver(
       function (entries) {
         $.each(entries, function (_, entry) {
           if (!entry.isIntersecting) return;
-          $(entry.target).addClass("is-visible");
+          var $target = $(entry.target);
+          var delay = parseFloat($target.data("staggerDelay")) || 0;
+          $target.addClass("is-visible");
           observer.unobserve(entry.target);
+          setTimeout(
+            function () {
+              $target.css("transition-delay", "");
+            },
+            Math.round(delay * 1000) + 750,
+          );
         });
       },
-      { threshold: 0.15 },
+      { threshold: 0.08 },
     );
 
     $items.each(function () {
