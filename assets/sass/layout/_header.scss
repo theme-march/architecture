@@ -241,15 +241,18 @@
       -webkit-text-stroke: 0.35px currentColor;
     }
 
-    > li {
+    li {
       > a {
         @include rolling-text;
       }
 
-      &:hover > a,
       > a:hover {
         @include rolling-text-active;
       }
+    }
+
+    > li:hover > a {
+      @include rolling-text-active;
     }
   }
 

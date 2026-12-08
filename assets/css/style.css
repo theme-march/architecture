@@ -3080,7 +3080,7 @@ html:has(.ak-video-popup.active) {
   font-weight: 600;
   -webkit-text-stroke: 0.35px currentColor;
 }
-.tm-nav .tm-nav_list > li > a .roll-text {
+.tm-nav .tm-nav_list li > a .roll-text {
   display: inline-flex;
   align-items: center;
   position: relative;
@@ -3089,7 +3089,7 @@ html:has(.ak-video-popup.active) {
   line-height: 1.3em;
   vertical-align: middle;
 }
-.tm-nav .tm-nav_list > li > a .roll-char {
+.tm-nav .tm-nav_list li > a .roll-char {
   display: inline-block;
   position: relative;
   overflow: hidden;
@@ -3098,11 +3098,11 @@ html:has(.ak-video-popup.active) {
   vertical-align: middle;
   letter-spacing: inherit;
 }
-.tm-nav .tm-nav_list > li > a .roll-char.roll-char--space {
+.tm-nav .tm-nav_list li > a .roll-char.roll-char--space {
   width: 0.28em;
 }
-.tm-nav .tm-nav_list > li > a .roll-char .char-top,
-.tm-nav .tm-nav_list > li > a .roll-char .char-bottom {
+.tm-nav .tm-nav_list li > a .roll-char .char-top,
+.tm-nav .tm-nav_list li > a .roll-char .char-bottom {
   display: block;
   height: 100%;
   line-height: inherit;
@@ -3111,11 +3111,11 @@ html:has(.ak-video-popup.active) {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.tm-nav .tm-nav_list > li > a .roll-char .char-top {
+.tm-nav .tm-nav_list li > a .roll-char .char-top {
   transform: translateY(0%);
   color: inherit;
 }
-.tm-nav .tm-nav_list > li > a .roll-char .char-bottom {
+.tm-nav .tm-nav_list li > a .roll-char .char-bottom {
   position: absolute;
   top: 100%;
   left: 0;
@@ -3124,10 +3124,12 @@ html:has(.ak-video-popup.active) {
   transform: translateY(0%);
   color: var(--primary-color);
 }
+.tm-nav .tm-nav_list li > a:hover .roll-char .char-top,
+.tm-nav .tm-nav_list li > a:hover .roll-char .char-bottom {
+  transform: translateY(-100%);
+}
 .tm-nav .tm-nav_list > li:hover > a .roll-char .char-top,
-.tm-nav .tm-nav_list > li:hover > a .roll-char .char-bottom,
-.tm-nav .tm-nav_list > li > a:hover .roll-char .char-top,
-.tm-nav .tm-nav_list > li > a:hover .roll-char .char-bottom {
+.tm-nav .tm-nav_list > li:hover > a .roll-char .char-bottom {
   transform: translateY(-100%);
 }
 @media (min-width: 1200px) {
@@ -13402,6 +13404,9 @@ body.has-footer-parallax .page-reveal-wrap {
 .blog-standard__card:hover .blog-standard__card-desc {
   color: var(--white-color);
 }
+.blog-standard__card:hover .read-more-btn__label {
+  color: var(--white-color);
+}
 .blog-standard__card-media {
   position: relative;
   overflow: hidden;
@@ -13563,7 +13568,8 @@ body.has-footer-parallax .page-reveal-wrap {
   height: auto;
   display: block;
   object-fit: cover;
-  transition: all 0.3s ease;
+  scale: 1.24;
+  will-change: transform;
 }
 .blog-standard__card-date {
   position: absolute;
@@ -14639,3 +14645,5 @@ body.has-footer-parallax .page-reveal-wrap {
 .contact-section__submit-btn:hover {
   background-color: var(--heading-color);
 }
+
+/*# sourceMappingURL=style.css.map */

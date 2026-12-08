@@ -137,6 +137,10 @@
       .blog-standard__card-desc {
         color: var(--white-color);
       }
+
+      .read-more-btn__label {
+        color: var(--white-color);
+      }
     }
   }
 
@@ -252,7 +256,6 @@
     }
   }
 
-  // Paper Curl Corner Effect
   &__curl-wrap {
     position: absolute;
     inset: 0;
@@ -363,7 +366,8 @@
     height: auto;
     display: block;
     object-fit: cover;
-    @include transition;
+    scale: 1.24;
+    will-change: transform;
   }
 
   &__card-date {
@@ -492,7 +496,7 @@
 
     &:hover {
       .read-more-btn__label {
-        color: var(--white-color);
+        color: var(--heading-color);
       }
 
       .read-more-btn__bg {

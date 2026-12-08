@@ -2248,7 +2248,7 @@
 
   function navRollingText() {
     var selector = [
-      ".tm-nav_list > li > a",
+      ".tm-nav_list li > a",
       ".footer-dark__list a",
       ".footer-architecture__list a",
       ".footer-construction__list a",
