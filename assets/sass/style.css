@@ -9196,7 +9196,7 @@ body.has-footer-parallax .page-reveal-wrap {
   border: none;
   border-radius: 2px;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition: background-color 0.5s ease, transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
 }
 .team-architecture__toggle-btn:hover {
   background-color: var(--primary-color);
@@ -9221,7 +9221,7 @@ body.has-footer-parallax .page-reveal-wrap {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.85);
-  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
   pointer-events: none;
 }
 .team-architecture__social-link {
@@ -9250,6 +9250,7 @@ body.has-footer-parallax .page-reveal-wrap {
   visibility: hidden;
   transform: scale(0.5);
   pointer-events: none;
+  transition: background-color 0.5s ease, transform 0.45s ease, opacity 0.45s ease, visibility 0.45s ease;
 }
 .team-architecture__item:hover .team-architecture__socials {
   opacity: 1;

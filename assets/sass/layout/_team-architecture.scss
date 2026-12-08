@@ -147,9 +147,10 @@
     border-radius: 2px;
     cursor: pointer;
     transition:
-      background-color 0.3s ease,
-      transform 0.3s ease,
-      opacity 0.3s ease;
+      background-color 0.5s ease,
+      transform 0.5s ease,
+      opacity 0.5s ease,
+      visibility 0.5s ease;
 
     &:hover {
       background-color: var(--primary-color);
@@ -179,9 +180,9 @@
     left: 50%;
     transform: translate(-50%, -50%) scale(0.85);
     transition:
-      opacity 0.3s ease,
-      visibility 0.3s ease,
-      transform 0.3s ease;
+      opacity 0.5s ease,
+      visibility 0.5s ease,
+      transform 0.5s ease;
     pointer-events: none;
   }
 
@@ -218,6 +219,11 @@
       visibility: hidden;
       transform: scale(0.5);
       pointer-events: none;
+      transition:
+        background-color 0.5s ease,
+        transform 0.45s ease,
+        opacity 0.45s ease,
+        visibility 0.45s ease;
     }
 
     .team-architecture__socials {
